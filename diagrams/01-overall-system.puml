@@ -1,0 +1,107 @@
+@startuml Smart_Ecotourism_System
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+
+actor "Tourist" as T
+actor "Admin" as A
+actor "Stakeholder" as S
+
+rectangle "Smart Ecotourism System" {
+    
+    usecase "UC-1: Authentication\n& Authorization" as Auth
+    usecase "UC-2: Manage Content\n(Destinations, Tours,\nEducational)" as AdminContent
+    usecase "UC-3: User Management" as UserMgmt
+    usecase "UC-4: View Dashboard" as AdminDash
+    
+    usecase "UC-5: Browse Destinations" as BrowseDest
+    usecase "UC-6: Experience Virtual Tours" as VirtualTours
+    usecase "UC-7: View Educational Content" as EduContent
+    usecase "UC-8: View Interactive Map" as Map
+    usecase "UC-9: Register for Events" as EventReg
+    usecase "UC-10: Volunteer Activities" as VolunteerAct
+    usecase "UC-11: View Environmental Reports" as EnvReports
+    usecase "UC-12: Tourist Dashboard" as TouristDash
+    usecase "UC-13: Update Profile" as ProfileUpdate
+    
+    usecase "UC-14: Create Events" as CreateEvent
+    usecase "UC-15: Create Activities" as CreateActivity
+    usecase "UC-16: Create Reports" as CreateReport
+    usecase "UC-17: Stakeholder Dashboard" as StakeholderDash
+    usecase "UC-18: Content Validation" as Validation
+    usecase "UC-19: Export Data" as Export
+    
+    usecase "UC-20: Search" as Search
+    usecase "UC-21: Filter & Sort" as FilterSort
+    usecase "UC-22: Notifications" as Notifications
+}
+
+T --> Auth
+A --> Auth
+S --> Auth
+
+A --> AdminContent
+A --> UserMgmt
+A --> AdminDash
+
+T --> BrowseDest
+T --> VirtualTours
+T --> EduContent
+T --> Map
+T --> EventReg
+T --> VolunteerAct
+T --> EnvReports
+T --> TouristDash
+T --> ProfileUpdate
+
+S --> CreateEvent
+S --> CreateActivity
+S --> CreateReport
+S --> StakeholderDash
+S --> Validation
+S --> Export
+
+T --> Search
+A --> Search
+S --> Search
+
+T --> FilterSort
+A --> FilterSort
+S --> FilterSort
+
+T --> Notifications
+A --> Notifications
+S --> Notifications
+
+Auth --|> BrowseDest : includes
+Auth --|> EventReg : includes
+Auth --|> VolunteerAct : includes
+Auth --|> TouristDash : includes
+
+Auth --|> AdminContent : includes
+Auth --|> AdminDash : includes
+Auth --|> UserMgmt : includes
+
+Auth --|> StakeholderDash : includes
+Auth --|> CreateEvent : includes
+Auth --|> CreateActivity : includes
+Auth --|> Validation : includes
+
+note right of Auth
+  Core functionality
+  for all users
+end note
+
+note right of AdminContent
+  Content management
+  by administrators
+end note
+
+note right of CreateEvent
+  Tourism events
+  by stakeholders
+end note
+
+@enduml

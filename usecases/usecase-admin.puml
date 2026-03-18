@@ -1,0 +1,205 @@
+@startuml SmartEcotourismUseCaseDiagram_Admin
+!define DIRECTION left to right
+skinparam backgroundColor #FEFEFE
+skinparam actorBackgroundColor #FFE1E1
+skinparam usecaseBackgroundColor #FFF9C4
+skinparam usecaseBorderColor #333333
+skinparam arrowColor #555555
+skinparam fontName "Segoe UI"
+skinparam fontSize 10
+
+title Smart Ecotourism Platform - Use Case Diagram (ADMIN)
+
+' ====================================
+' ACTOR
+' ====================================
+
+actor Admin as admin
+
+' ====================================
+' SYSTEM BOUNDARY
+' ====================================
+
+rectangle "Smart Ecotourism Platform" {
+
+    ' ====================================
+    ' DESTINASI WISATA USECASES
+    ' ====================================
+    package "Manajemen Destinasi" {
+        usecase "Lihat Daftar Destinasi" as UC_ListDest
+        usecase "Tambah Destinasi" as UC_AddDest
+        usecase "Edit Destinasi" as UC_EditDest
+        usecase "Hapus Destinasi" as UC_DeleteDest
+        usecase "Kelola Status Destinasi" as UC_StatusDest
+        usecase "Analitik Destinasi" as UC_AnalyticsDestI
+        usecase "Upload Aset Digital" as UC_UploadAsset
+        usecase "Kelola Galeri" as UC_ManageGallery
+    }
+
+    ' ====================================
+    ' TUR VIRTUAL 3D USECASES
+    ' ====================================
+    package "Tur Virtual 3D" {
+        usecase "Lihat Daftar Tur" as UC_ListTour
+        usecase "Buat Tur Virtual" as UC_CreateTour
+        usecase "Edit Tur Virtual" as UC_EditTour
+        usecase "Hapus Tur Virtual" as UC_DeleteTour
+        usecase "Performa Tur" as UC_TourPerformance
+    }
+
+    ' ====================================
+    ' ACARA WISATA USECASES
+    ' ====================================
+    package "Manajemen Acara Wisata" {
+        usecase "Lihat Daftar Event" as UC_ListEvent
+        usecase "Buat Event Baru" as UC_CreateEvent
+        usecase "Edit Event" as UC_EditEvent
+        usecase "Batalkan Event" as UC_CancelEvent
+        usecase "Verifikasi Kehadiran" as UC_VerifyAttendance
+        usecase "Laporan Event" as UC_EventReport
+    }
+
+    ' ====================================
+    ' AKTIVITAS KONSERVASI USECASES
+    ' ====================================
+    package "Aktivitas Konservasi" {
+        usecase "Lihat Program Konservasi" as UC_ListActivity
+        usecase "Kelola Relawan" as UC_ManageVolunteer
+        usecase "Setujui/Tolak Relawan" as UC_ApproveVolunteer
+    }
+
+    ' ====================================
+    ' KONTEN EDUKATIF USECASES
+    ' ====================================
+    package "Konten Edukatif" {
+        usecase "Lihat Konten Edukatif" as UC_ListContent
+        usecase "Validasi Konten" as UC_ValidateContent
+        usecase "Publikasikan Konten" as UC_PublishContent
+        usecase "Tolak Konten" as UC_RejectContent
+        usecase "Edit Konten" as UC_EditContent
+        usecase "Hapus Konten" as UC_DeleteContent
+        usecase "Kelola Validasi" as UC_ManageValidation
+    }
+
+    ' ====================================
+    ' LAPORAN LINGKUNGAN USECASES
+    ' ====================================
+    package "Laporan Monitoring Lingkungan" {
+        usecase "Lihat Laporan" as UC_ListReport
+        usecase "Kelola Status Laporan" as UC_ManageReportStatus
+        usecase "Investigasi Laporan" as UC_InvestigateReport
+        usecase "Catat Tindakan" as UC_RecordAction
+        usecase "Tandai Selesai" as UC_CloseReport
+        usecase "Analitik Laporan" as UC_AnalyticsReport
+        usecase "Laporan Bulanan" as UC_MonthlyReport
+    }
+
+    ' ====================================
+    ' MANAJEMEN PENGGUNA USECASES
+    ' ====================================
+    package "Manajemen Pengguna" {
+        usecase "Kelola Pengguna" as UC_ManageUsers
+        usecase "Assign Role" as UC_AssignRole
+        usecase "Hapus Pengguna" as UC_DeleteUser
+        usecase "Reset Password" as UC_ResetPassword
+    }
+
+    ' ====================================
+    ' ANALYTICS & REPORTING USECASES
+    ' ====================================
+    package "Analytics & Reporting" {
+        usecase "Dashboard Admin" as UC_Dashboard
+        usecase "Laporan Kunjungan" as UC_VisitReport
+        usecase "Statistik Pengguna" as UC_UserStats
+        usecase "Statistik Event" as UC_EventStats
+        usecase "Statistik Konservasi" as UC_ConservationStats
+        usecase "Export Data" as UC_ExportData
+        usecase "Grafik Analitik" as UC_AnalyticsChart
+    }
+
+    ' ====================================
+    ' SISTEM NOTIFIKASI USECASES
+    ' ====================================
+    package "Sistem Notifikasi" {
+        usecase "Terima Notifikasi" as UC_ReceiveNotif
+        usecase "Kelola Pengaturan Notifikasi" as UC_NotifSettings
+    }
+
+}
+
+' ====================================
+' ADMIN RELATIONSHIPS
+' ====================================
+
+admin --> UC_Dashboard
+admin --> UC_VisitReport
+admin --> UC_UserStats
+admin --> UC_EventStats
+admin --> UC_ConservationStats
+admin --> UC_ExportData
+admin --> UC_AnalyticsChart
+
+admin --> UC_ListDest
+admin --> UC_AddDest
+admin --> UC_EditDest
+admin --> UC_DeleteDest
+admin --> UC_StatusDest
+admin --> UC_AnalyticsDestI
+admin --> UC_UploadAsset
+admin --> UC_ManageGallery
+
+admin --> UC_ListTour
+admin --> UC_CreateTour
+admin --> UC_EditTour
+admin --> UC_DeleteTour
+admin --> UC_TourPerformance
+
+admin --> UC_ListEvent
+admin --> UC_CreateEvent
+admin --> UC_EditEvent
+admin --> UC_CancelEvent
+admin --> UC_VerifyAttendance
+admin --> UC_EventReport
+
+admin --> UC_ListActivity
+admin --> UC_ManageVolunteer
+admin --> UC_ApproveVolunteer
+
+admin --> UC_ListContent
+admin --> UC_ValidateContent
+admin --> UC_PublishContent
+admin --> UC_RejectContent
+admin --> UC_EditContent
+admin --> UC_DeleteContent
+admin --> UC_ManageValidation
+
+admin --> UC_ListReport
+admin --> UC_ManageReportStatus
+admin --> UC_InvestigateReport
+admin --> UC_RecordAction
+admin --> UC_CloseReport
+admin --> UC_AnalyticsReport
+admin --> UC_MonthlyReport
+
+admin --> UC_ManageUsers
+admin --> UC_AssignRole
+admin --> UC_DeleteUser
+admin --> UC_ResetPassword
+
+admin --> UC_ReceiveNotif
+admin --> UC_NotifSettings
+
+' ====================================
+' INCLUDE RELATIONSHIPS
+' ====================================
+
+UC_CancelEvent -.-> UC_RecordAction : include
+
+UC_ManageReportStatus -.-> UC_RecordAction : include
+UC_InvestigateReport -.-> UC_RecordAction : include
+
+@enduml
+
+
+
+

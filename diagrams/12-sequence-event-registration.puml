@@ -1,0 +1,139 @@
+@startuml Event_Registration_Sequence
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+
+actor "Tourist" as T
+participant "Event Controller" as EC
+participant "Event Model" as EM
+participant "EventParticipant Model" as EPM
+participant "Database" as DB
+participant "Notification Service" as NS
+participant "Email Service" as ES
+
+T -> EC: POST /events/{id}/register
+activate EC
+
+EC -> EC: Check authentication
+note right of EC
+  Verify user is logged in
+  using auth middleware
+end note
+
+EC -> EM: Fetch event by ID
+activate EM
+EM -> DB: SELECT * FROM tourism_events WHERE id=?
+activate DB
+DB --> EM: Event record
+deactivate DB
+EM --> EC: Event object
+deactivate EM
+
+EC -> EC: Validate event status
+note right of EC
+  Check if event status
+  is "published" or "ongoing"
+end note
+
+alt Event Not Published
+  EC --> T: 403 Forbidden
+  deactivate EC
+else Event is Valid
+  EC -> EC: Check capacity
+  
+  alt Event at Capacity
+    EC -> EC: Compare current_participants >= expected_participants
+    EC --> T: 422 Event is full
+    deactivate EC
+  else Capacity Available
+    EC -> EPM: Check if tourist already registered
+    activate EPM
+    EPM -> DB: SELECT * FROM event_participants 
+    note right of DB
+      WHERE event_id=? AND user_id=?
+    end note
+    activate DB
+    DB --> EPM: Participant record (if exists)
+    deactivate DB
+    EPM --> EC: Participant or null
+    deactivate EPM
+    
+    alt Already Registered
+      EC --> T: 422 Already registered
+      deactivate EC
+    else Not Yet Registered
+      EC -> EPM: Create new EventParticipant
+      activate EPM
+      EPM -> DB: INSERT INTO event_participants
+      activate DB
+      note right of DB
+        Insert: event_id, user_id,
+        status='active', created_at
+      end note
+      DB --> EPM: Created participant record
+      deactivate DB
+      EPM --> EC: Participant object
+      deactivate EPM
+      
+      EC -> EM: Increment actual_participants
+      activate EM
+      EM -> DB: UPDATE tourism_events 
+      note right of DB
+        SET actual_participants = actual_participants + 1
+      end note
+      activate DB
+      DB --> EM: Updated
+      deactivate DB
+      EM --> EC: Updated event
+      deactivate EM
+      
+      EC -> NS: Send notifications
+      activate NS
+      
+      NS -> ES: Send email to tourist
+      activate ES
+      note right of ES
+        Email: Event registration confirmation
+        Include: Event details, date, location
+      end note
+      ES --> NS: Email queued
+      deactivate ES
+      
+      NS -> NS: Create in-app notification
+      note right of NS
+        Store notification in database
+        For tourist dashboard
+      end note
+      
+      EC <- NS: Notifications sent
+      deactivate NS
+      
+      EC -> NS: Notify stakeholder
+      activate NS
+      NS -> ES: Send email to event organizer
+      activate ES
+      note right of ES
+        Email: New participant registered
+        Include: Participant name, total count
+      end note
+      ES --> NS: Email queued
+      deactivate ES
+      deactivate NS
+      
+      EC --> T: 200 OK - Registration successful
+      note right of T
+        Response includes:
+        - Confirmation message
+        - Event details
+        - Link to dashboard
+      end note
+      deactivate EC
+      
+      T -> T: Redirect to confirmation page
+    end
+  end
+end
+
+@enduml

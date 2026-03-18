@@ -1,0 +1,166 @@
+@startuml Tourist_Features
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+
+actor "Tourist" as T
+
+rectangle "Tourist Features" {
+    usecase "UC-3.1: Browse Destinations" as BrowseDest
+    usecase "UC-3.1.1: View Destination List" as ViewDestList
+    usecase "UC-3.1.2: Search Destinations" as SearchDest
+    usecase "UC-3.1.3: Filter by Category" as FilterDest
+    usecase "UC-3.1.4: Sort Results" as SortDest
+    
+    usecase "UC-3.2: View Destination Detail" as ViewDestDetail
+    usecase "UC-3.2.1: View Images" as ViewImages
+    usecase "UC-3.2.2: View on Map" as ViewMap
+    usecase "UC-3.2.3: Check Events" as CheckEvents
+    usecase "UC-3.2.4: Check Activities" as CheckActivities
+    
+    usecase "UC-3.3: Experience Virtual Tour" as VirtualTour
+    usecase "UC-3.3.1: Load 3D Model" as Load3D
+    usecase "UC-3.3.2: Navigate 360 View" as Navigate360
+    usecase "UC-3.3.3: Interact with Hotspots" as HotSpots
+    usecase "UC-3.3.4: Mark as Complete" as MarkComplete
+    usecase "UC-3.3.5: Track Progress" as TrackProgress
+    
+    usecase "UC-3.4: View Educational Content" as ViewEdu
+    usecase "UC-3.4.1: Read Articles" as ReadArticles
+    usecase "UC-3.4.2: Watch Videos" as WatchVideos
+    usecase "UC-3.4.3: Filter by Category" as FilterEdu
+    usecase "UC-3.4.4: Share Content" as ShareContent
+    
+    usecase "UC-3.5: Register for Events" as RegisterEvent
+    usecase "UC-3.5.1: View Event List" as ViewEventList
+    usecase "UC-3.5.2: View Event Detail" as ViewEventDetail
+    usecase "UC-3.5.3: Submit Registration" as SubmitRegEvent
+    usecase "UC-3.5.4: Get Confirmation" as ConfirmEvent
+    
+    usecase "UC-3.6: Volunteer Activities" as VolunteerAct
+    usecase "UC-3.6.1: View Activity List" as ViewActList
+    usecase "UC-3.6.2: View Activity Detail" as ViewActDetail
+    usecase "UC-3.6.3: Register as Volunteer" as SubmitRegVol
+    usecase "UC-3.6.4: Get Confirmation" as ConfirmVol
+    
+    usecase "UC-3.7: View Environmental Reports" as ViewReports
+    usecase "UC-3.7.1: List Reports" as ListReports
+    usecase "UC-3.7.2: View Report Detail" as ViewReportDetail
+    usecase "UC-3.7.3: View Evidence" as ViewEvidence
+    
+    usecase "UC-3.8: Interactive Map" as InteractiveMap
+    usecase "UC-3.8.1: Display Map" as DisplayMap
+    usecase "UC-3.8.2: Show Markers" as ShowMarkers
+    usecase "UC-3.8.3: Filter Markers" as FilterMarkers
+    usecase "UC-3.8.4: Click to Detail" as ClickDetail
+    
+    usecase "UC-3.9: Tourist Dashboard" as TouristDash
+    usecase "UC-3.9.1: View Profile" as ViewProfile
+    usecase "UC-3.9.2: Tour History" as TourHistory
+    usecase "UC-3.9.3: Event History" as EventHistory
+    usecase "UC-3.9.4: Activity History" as ActHistory
+    usecase "UC-3.9.5: View Achievements" as ViewAchievements
+    
+    usecase "UC-3.10: Update Profile" as UpdateProfile
+    usecase "UC-3.10.1: Edit Personal Info" as EditInfo
+    usecase "UC-3.10.2: Change Avatar" as ChangeAvatar
+    usecase "UC-3.10.3: Validate Changes" as ValidateChanges
+    
+    usecase "Increment View Count" as IncViewCount
+    usecase "Calculate Completion %" as CalcCompletion
+    usecase "Generate Notifications" as GenNotif
+}
+
+T --> BrowseDest
+T --> ViewDestDetail
+T --> VirtualTour
+T --> ViewEdu
+T --> RegisterEvent
+T --> VolunteerAct
+T --> ViewReports
+T --> InteractiveMap
+T --> TouristDash
+T --> UpdateProfile
+
+BrowseDest --> ViewDestList : includes
+BrowseDest --> SearchDest : includes
+BrowseDest --> FilterDest : includes
+BrowseDest --> SortDest : includes
+
+ViewDestDetail --> ViewImages : includes
+ViewDestDetail --> ViewMap : includes
+ViewDestDetail --> CheckEvents : includes
+ViewDestDetail --> CheckActivities : includes
+ViewDestDetail --> IncViewCount : includes
+
+VirtualTour --> Load3D : includes
+VirtualTour --> Navigate360 : includes
+VirtualTour --> HotSpots : includes
+VirtualTour --> MarkComplete : includes
+VirtualTour --> TrackProgress : includes
+VirtualTour --> CalcCompletion : includes
+VirtualTour --> GenNotif : includes
+
+ViewEdu --> ReadArticles : includes
+ViewEdu --> WatchVideos : includes
+ViewEdu --> FilterEdu : includes
+ViewEdu --> ShareContent : includes
+
+RegisterEvent --> ViewEventList : includes
+RegisterEvent --> ViewEventDetail : includes
+RegisterEvent --> SubmitRegEvent : includes
+RegisterEvent --> ConfirmEvent : includes
+RegisterEvent --> GenNotif : includes
+
+VolunteerAct --> ViewActList : includes
+VolunteerAct --> ViewActDetail : includes
+VolunteerAct --> SubmitRegVol : includes
+VolunteerAct --> ConfirmVol : includes
+VolunteerAct --> GenNotif : includes
+
+ViewReports --> ListReports : includes
+ViewReports --> ViewReportDetail : includes
+ViewReports --> ViewEvidence : includes
+
+InteractiveMap --> DisplayMap : includes
+InteractiveMap --> ShowMarkers : includes
+InteractiveMap --> FilterMarkers : includes
+InteractiveMap --> ClickDetail : includes
+
+TouristDash --> ViewProfile : includes
+TouristDash --> TourHistory : includes
+TouristDash --> EventHistory : includes
+TouristDash --> ActHistory : includes
+TouristDash --> ViewAchievements : includes
+
+UpdateProfile --> EditInfo : includes
+UpdateProfile --> ChangeAvatar : includes
+UpdateProfile --> ValidateChanges : includes
+
+ViewDestDetail --|> BrowseDest : extends
+ViewEventDetail --|> RegisterEvent : extends
+ViewActDetail --|> VolunteerAct : extends
+
+note right of VirtualTour
+  3D interactive tour
+  using A-Frame/Three.js
+end note
+
+note right of RegisterEvent
+  Join tourism events
+  organized by stakeholders
+end note
+
+note right of VolunteerAct
+  Participate in
+  conservation activities
+end note
+
+note right of TouristDash
+  Personal dashboard with
+  history and achievements
+end note
+
+@enduml

@@ -1,0 +1,90 @@
+@startuml Tourist_User_Journey
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam activityStartColor #66BB6A
+skinparam activityEndColor #EF5350
+
+start
+:Tourist discovers app;
+:Visit website homepage;
+:Browse featured destinations;
+:Not registered yet;
+decision "Register or\ncontinue as guest?"
+  if "Register" then
+    :Access /register page;
+    :Fill registration form;
+    :Provide email & password;
+    :Submit form;
+    :Account created;
+    :Login with new account;
+  else
+    :Browse as guest;
+  endif
+:View destinations list;
+:Apply filters (location, category);
+:Search for specific destination;
+:Find "Komodo National Park";
+:Click destination card;
+:View destination details;
+:See location on map;
+:Check gallery images;
+:Browse related educational content;
+:Read about Komodo dragons;
+:Check available virtual tours;
+:Click "Start Virtual Tour";
+:Load 3D interactive environment;
+:Explore 360° views;
+:Click hotspots for information;
+:Interact with tour elements;
+:Complete tour;
+:Get completion badge;
+:Check upcoming events;
+:See "Komodo Tour Expedition";
+:View event details;
+:Check date, location, organizer;
+:Confirm attendance;
+:Register for event;
+:Get confirmation email;
+:Volunteer activities available;
+:See "Beach Cleanup - Komodo";
+:Review activity details;
+:Register as volunteer;
+:Receive volunteer confirmation;
+:Check personal dashboard;
+:View registered events;
+:View volunteer activities;
+:See completed tours;
+:Check achievements & badges;
+:View environmental reports;
+:See recent reports from destination;
+:Read condition assessments;
+:Subscribe to updates (future);
+:Check notifications;
+:View event reminders;
+:Receive activity updates;
+:Update profile information;
+:Change avatar;
+:Update contact details;
+:Save changes;
+:Prepare for event;
+:Day of event arrives;
+:Attend Komodo Tour Expedition;
+:Participate in beach cleanup;
+:Share experience (future);
+:Explore other destinations;
+:Repeat journey;
+stop
+
+note right
+  Complete Tourist User Journey
+  - Discovery & Registration
+  - Content Exploration
+  - Virtual Tour Experience
+  - Event Registration
+  - Volunteer Activities
+  - Engagement & Community
+end note
+
+@enduml

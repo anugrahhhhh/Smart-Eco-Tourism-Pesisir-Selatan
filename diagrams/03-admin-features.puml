@@ -1,0 +1,121 @@
+@startuml Admin_Features
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+
+actor "Admin" as A
+
+rectangle "Admin Dashboard & Management" {
+    usecase "UC-2.1: View Admin Dashboard" as AdminDash
+    
+    usecase "UC-2.2: Manage Destinations" as ManageDest
+    usecase "UC-2.2.1: Create Destination" as CreateDest
+    usecase "UC-2.2.2: Edit Destination" as EditDest
+    usecase "UC-2.2.3: Delete Destination" as DeleteDest
+    usecase "UC-2.2.4: View Destination List" as ViewDestList
+    
+    usecase "UC-2.3: Manage Virtual Tours" as ManageTours
+    usecase "UC-2.3.1: Create Virtual Tour" as CreateTour
+    usecase "UC-2.3.2: Edit Virtual Tour" as EditTour
+    usecase "UC-2.3.3: Delete Virtual Tour" as DeleteTour
+    usecase "UC-2.3.4: Upload 3D Models" as Upload3D
+    
+    usecase "UC-2.4: Manage Educational Content" as ManageEdu
+    usecase "UC-2.4.1: Create Content" as CreateEdu
+    usecase "UC-2.4.2: Edit Content" as EditEdu
+    usecase "UC-2.4.3: Delete Content" as DeleteEdu
+    usecase "UC-2.4.4: Assign to Destinations" as AssignEdu
+    
+    usecase "UC-2.5: Manage Users" as ManageUsers
+    usecase "UC-2.5.1: View User List" as ViewUsers
+    usecase "UC-2.5.2: Edit User Role" as EditRole
+    usecase "UC-2.5.3: Deactivate User" as DeactivateUser
+    usecase "UC-2.5.4: View User Activity" as ViewUserActivity
+    
+    usecase "View Dashboard Statistics" as ViewStats
+    usecase "Validate Input Data" as ValidateData
+    usecase "Generate Slug" as GenSlug
+    usecase "Upload & Process Images" as ProcessImages
+}
+
+A --> AdminDash
+A --> ManageDest
+A --> ManageTours
+A --> ManageEdu
+A --> ManageUsers
+
+AdminDash --> ViewStats : includes
+
+ManageDest --> CreateDest : includes
+ManageDest --> EditDest : includes
+ManageDest --> DeleteDest : includes
+ManageDest --> ViewDestList : includes
+
+CreateDest --> ValidateData : includes
+CreateDest --> GenSlug : includes
+CreateDest --> ProcessImages : includes
+
+EditDest --> ValidateData : includes
+EditDest --> ProcessImages : includes
+
+DeleteDest --> ViewDestList : extends
+
+ManageTours --> CreateTour : includes
+ManageTours --> EditTour : includes
+ManageTours --> DeleteTour : includes
+
+CreateTour --> ValidateData : includes
+CreateTour --> Upload3D : includes
+CreateTour --> ProcessImages : includes
+
+EditTour --> ValidateData : includes
+EditTour --> Upload3D : includes
+
+DeleteTour --|> ManageTours : extends
+
+ManageEdu --> CreateEdu : includes
+ManageEdu --> EditEdu : includes
+ManageEdu --> DeleteEdu : includes
+ManageEdu --> AssignEdu : includes
+
+CreateEdu --> ValidateData : includes
+CreateEdu --> ProcessImages : includes
+CreateEdu --> GenSlug : includes
+
+EditEdu --> ValidateData : includes
+
+AssignEdu --> ViewDestList : includes
+
+ManageUsers --> ViewUsers : includes
+ManageUsers --> EditRole : includes
+ManageUsers --> DeactivateUser : includes
+ManageUsers --> ViewUserActivity : includes
+
+EditRole --> ValidateData : includes
+
+note right of AdminDash
+  Overview with statistics:
+  - Total destinations
+  - Total tours
+  - Total content
+  - Total users
+end note
+
+note right of CreateDest
+  Create new destination
+  with metadata and images
+end note
+
+note right of Upload3D
+  Upload 3D models
+  (GLTF, FBX, OBJ formats)
+end note
+
+note right of ManageUsers
+  Manage user roles
+  and permissions
+end note
+
+@enduml

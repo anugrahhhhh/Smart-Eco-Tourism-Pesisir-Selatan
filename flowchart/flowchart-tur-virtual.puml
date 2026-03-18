@@ -1,0 +1,306 @@
+@startuml FlowchartTurVirtual
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 10
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #FF9800
+skinparam ActivityBackgroundColor #FFF3E0
+skinparam ActivityBorderThickness 2
+
+title Flowchart - Virtual Tour 3D Experience
+subtitle User Journey: Browse → Navigate → Learn → Certificate
+
+start
+:Wisatawan buka
+aplikasi/website;
+
+:Lihat menu "Tur
+Virtual 3D";
+
+:Sistem load daftar
+tur virtual dari
+database;
+
+:Tampilkan list tur
+dengan:
+- Thumbnail
+- Nama tur
+- Destinasi
+- Rating & review
+- Progress pembaca
+  (jika sudah pernah
+   mulai);
+
+:User cari/filter tur
+berdasarkan:
+- Destinasi
+- Rating
+- Kategori
+- Durasi;
+
+:User klik tur yang
+ingin dijelajahi;
+
+:Load tur 3D
+(browser render
+dengan Three.js);
+
+note right
+Technology Stack:
+- Frontend: React.js + Three.js
+- Backend: Laravel API
+- Storage: Cloud storage (S3/GCS)
+- Database: MySQL
+end note
+
+:Tampilkan:
+- Info tur singkat
+- Total hotspot
+- Estimated time
+- Audio guide
+- Map hotspot;
+
+:Klik "Mulai Tur";
+
+:Sistem initialize:
+- Load panorama 360°
+- Cache audio
+- Setup kontrol
+- Start tracking
+  progress;
+
+:User masuk ke
+panorama pertama;
+
+note right
+Initial Hotspot:
+✓ Panorama 360° terbuka
+✓ Kontrol: mouse/touch
+  untuk rotate, zoom
+✓ Audio: panduan auto-play
+  atau manual click
+✓ Info panel: detail
+  hotspot
+end note
+
+:Panorama 360°
+terbuka di viewport;
+
+:Audio guide mulai
+otomatis/manual play;
+
+:User bisa:
+a) Rotate panorama
+b) Zoom in/out
+c) Lihat info hotspot
+d) Dengarkan audio
+e) Lihat related
+   content;
+
+if (User ada pertanyaan?) then (Ya)
+    :Klik ikon info;
+    :Buka side panel
+    informasi detail:
+    - Deskripsi hotspot
+    - Fakta menarik
+    - Galeri foto
+    - Related article
+    - QR code link ke
+      konten edukatif;
+else (Tidak)
+    :Lanjut jelajahi;
+endif
+
+:User identifikasi
+hotspot berikutnya;
+
+:Hover/tap pada
+hotspot indicator;
+
+:Tampilkan preview
+lokasi berikutnya;
+
+:Klik untuk navigate;
+
+:Sistem transition
+dengan 3D animation;
+
+:Load panorama
+hotspot berikutnya;
+
+:Update progress bar:
+progress = (hotspot_sekarang
+           / total_hotspot)
+           * 100%;
+
+:Sistem tracking:
+- Waktu di setiap
+  hotspot
+- Hotspot mana
+  saja sudah dikunjungi
+- Total durasi tur;
+
+if (Ada hotspot
+    yang belum
+    dikunjungi?) then (Ya)
+    :Ulangi navigasi
+    hotspot;
+else (Tidak - 100% selesai)
+    :Semua hotspot
+    sudah dikunjungi;
+    
+    :Tampilkan summary:
+    - Total durasi
+    - Semua hotspot
+    - Rating
+    - Share button;
+    
+    :Sistem update
+    database:
+    - user_tur_virtual:
+      * user_id
+      * tur_virtual_id
+      * progress: 100%
+      * waktu_mulai
+      * waktu_selesai
+      * total_durasi
+      * status: "selesai"
+      * rating: (jika ada)
+      * komentar: (jika ada);
+    
+    note right
+    Database Record:
+    
+    user_tur_virtual:
+    ✓ New record atau update
+    ✓ progress = 100%
+    ✓ status = "selesai"
+    ✓ timestamps recorded
+    end note
+    
+    :Sistem generate
+    sertifikat:
+    - Template sertifikat
+    - Data user
+    - Nama tur
+    - Tanggal selesai
+    - Durasi
+    - QR code (untuk
+      verifikasi);
+    
+    :Sertifikat ready
+    untuk download;
+    
+    :User dapat opsi:
+    a) Download sertifikat
+       (PDF format)
+    b) Share ke social media
+    c) Add ke profile
+    d) Lihat tur lain;
+    
+    if (User download?) then (Ya)
+        :Generate PDF
+        sertifikat;
+        
+        :Send file ke user
+        (download otomatis);
+        
+        :Log activity:
+        - sertifikat_downloaded
+        - timestamp;
+    else (Tidak)
+        :Simpan di cloud
+        untuk download
+        nanti;
+    endif
+    
+    if (User share?) then (Ya)
+        :Buka share dialog;
+        
+        :Pilih platform:
+        - Facebook
+        - Instagram
+        - Twitter
+        - WhatsApp
+        - Email;
+        
+        :Siapkan share content:
+        - Title: "Saya baru
+          selesai tur virtual
+          [nama tur]!"
+        - Link ke tur
+        - Sertifikat
+        - Hashtag;
+        
+        :Redirect ke
+        social media;
+        
+        :User post;
+        
+        :Log share activity;
+    else (Tidak)
+        :Selesai;
+    endif
+endif
+
+:Update user
+dashboard:
+- Tambah 1 completed tour
+- Statistik jam tur
+- Achievement badges
+- Next recommendation;
+
+:Send email
+confirmation:
+- Sertifikat attachment
+- Link sharing
+- Rekomendasi tur
+  berikutnya;
+
+:Push notification
+ke user:
+- "Tur selesai! 🎉
+   Sertifikat siap
+   di download";
+
+:Admin/analytics
+track:
+- Tur populer
+- Average completion
+- User engagement
+- Peak usage time;
+
+:End of tour experience;
+
+end
+
+note bottom
+FITUR UNGGULAN TUR VIRTUAL 3D:
+╔════════════════════════════════════════════════════════════╗
+║ USER EXPERIENCE:                                           ║
+║ ✅ Panorama 360° immersive - rasakan destinasi dari rumah  ║
+║ ✅ Audio guide profesional - penjelasan mendalam           ║
+║ ✅ Interactive hotspot - informasi detail setiap lokasi    ║
+║ ✅ Progress tracking - tahu sudah kemana aja               ║
+║ ✅ Sertifikat digital - bukti selesai tur                  ║
+║ ✅ Share capabilities - bagikan achievement               ║
+║                                                            ║
+║ BUSINESS BENEFITS:                                         ║
+║ ✅ Pre-visit experience - visitor lebih prepared           ║
+║ ✅ Data analytics - track user engagement                  ║
+║ ✅ Content marketing - showcase destinasi 24/7             ║
+║ ✅ Monetization - bisa charge premium access               ║
+║ ✅ Accessibility - untuk yang tidak bisa datang langsung   ║
+║ ✅ Environmental impact - reduce overtourism               ║
+╚════════════════════════════════════════════════════════════╝
+
+TEKNOLOGI & TOOLS:
+- Three.js / Babylon.js: 3D rendering
+- Panorama 360°: Insta360 / GoPro Fusion
+- Audio: Professional voiceover dalam bahasa Indonesia
+- Hosting: CDN untuk fast loading
+- Analytics: Google Analytics integration
+end note
+
+@enduml

@@ -1,0 +1,69 @@
+@startuml Virtual_Tour_Experience
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+skinparam activityStartColor #66BB6A
+skinparam activityEndColor #EF5350
+
+start
+:Tourist browse destinations;
+:Tourist visit destination detail;
+:Tourist see available virtual tours;
+:Tourist click on virtual tour;
+:System load tour page;
+:System fetch 3D model file;
+:System initialize A-Frame/Three.js;
+:Display 3D interactive scene;
+:Display tour controls (info panel);
+:Tourist can interact with tour;
+:Tourist pan view (drag/mouse);
+:Tourist rotate view (mouse/keyboard);
+:Tourist zoom in/out (scroll wheel);
+:System detect hotspot hover;
+:Highlight hotspot when hovered;
+:Tourist click hotspot;
+:Display hotspot information popup;
+:Show narration/description;
+:Show photos/additional info;
+:Tourist explore multiple hotspots;
+repeat :Interact with hotspots;
+:Tourist navigate through tour;
+:Tourist reach new tour areas;
+:Continue exploration;
+back to "Tourist pan view"
+:Tourist complete tour exploration;
+:Reach end of tour sequence;
+:System prompt tour completion;
+:Display "Mark as Complete?" dialog;
+:Show tour completion percentage;
+:Tourist choose to mark complete;
+:System record completion;
+:Save to user_virtual_tour table;
+:Record completion timestamp;
+:Update tour progress;
+:Calculate completion percentage;
+:System generate completion certificate (future);
+:Award completion badge;
+:Notify user of achievement;
+:Send in-app notification;
+:Redirect to completion page;
+:Show certificate/badge;
+:Display similar tour recommendations;
+:Tourist can share completion;
+:Tourist can return to tour;
+:Tourist can continue other tours;
+stop
+
+note right
+  Use Cases Covered:
+  - UC-3.3: Experience Virtual Tour
+  - UC-3.3.1: Load 3D Model
+  - UC-3.3.2: Navigate 360 View
+  - UC-3.3.3: Interact with Hotspots
+  - UC-3.3.4: Mark as Complete
+  - UC-3.3.5: Track Progress
+end note
+
+@enduml

@@ -1,0 +1,150 @@
+@startuml Data_Flow_Diagram
+!define DIRECTION left to right
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+
+(Tourist) as Tourist
+(Admin) as Admin
+(Stakeholder) as Stakeholder
+(Email Service) as EmailService
+
+rectangle "Smart Ecotourism Data Flow" {
+    database "Destinations DB" as DestDB
+    database "Users DB" as UsersDB
+    database "Events DB" as EventsDB
+    database "Activities DB" as ActivitiesDB
+    database "Reports DB" as ReportsDB
+    database "Participants DB" as ParticipantsDB
+    database "Cache" as Cache
+    file "File Storage" as FileStorage
+    
+    process "Authentication\nModule" as AuthModule
+    process "Search & Filter\nModule" as SearchModule
+    process "Notification\nModule" as NotifModule
+    process "Validation\nModule" as ValidModule
+    process "Tour Experience\nModule" as TourModule
+    process "Event Management\nModule" as EventModule
+    process "Activity Management\nModule" as ActivityModule
+    process "Export\nModule" as ExportModule
+    
+    flow "View Destination" as ViewDestFlow
+    flow "Register Event" as RegEventFlow
+    flow "Volunteer Activity" as VolunteerFlow
+    flow "Submit Content" as SubmitContentFlow
+    flow "Validate Content" as ValidContentFlow
+    flow "Create Report" as CreateReportFlow
+    flow "Export Data" as ExportDataFlow
+    flow "Experience Tour" as TourFlow
+}
+
+Tourist --> AuthModule : Login credentials
+AuthModule --> UsersDB : Verify user
+UsersDB --> AuthModule : User data
+AuthModule --> Cache : Store session
+AuthModule --> Tourist : Access granted
+
+Tourist --> SearchModule : Search query
+SearchModule --> Cache : Check cache
+Cache --> SearchModule : Cached results
+SearchModule --> DestDB : Query destinations
+SearchModule --> EventsDB : Query events
+DestDB --> SearchModule : Results
+EventsDB --> SearchModule : Results
+SearchModule --> Tourist : Display results
+
+Tourist --> ViewDestFlow : View destination
+ViewDestFlow --> DestDB : Fetch destination
+ViewDestFlow --> Cache : Increment view count
+DestDB --> ViewDestFlow : Destination data
+ViewDestFlow --> FileStorage : Load images
+FileStorage --> ViewDestFlow : Images
+ViewDestFlow --> Tourist : Display detail page
+
+Tourist --> TourFlow : Start virtual tour
+TourFlow --> TourModule : Load 3D model
+TourModule --> FileStorage : Fetch model
+FileStorage --> TourModule : 3D model file
+TourModule --> Tourist : Render tour
+Tourist --> TourFlow : Interact with tour
+TourFlow --> TourModule : Track progress
+TourModule --> Cache : Update progress
+TourFlow --> TourModule : Mark complete
+TourModule --> UsersDB : Save completion
+
+Tourist --> RegEventFlow : Register event
+RegEventFlow --> EventModule : Process registration
+EventModule --> ParticipantsDB : Create participant record
+EventModule --> EventsDB : Increment actual_participants
+EventsDB --> EventModule : Updated event
+ParticipantsDB --> EventModule : Confirmation
+EventModule --> NotifModule : Send notification
+NotifModule --> EmailService : Queue email
+EmailService --> Tourist : Confirmation email
+
+Tourist --> VolunteerFlow : Volunteer activity
+VolunteerFlow --> ActivityModule : Register volunteer
+ActivityModule --> ActivitiesDB : Create volunteer record
+ActivityModule --> NotifModule : Send notification
+NotifModule --> Stakeholder : Notification
+NotifModule --> EmailService : Email
+
+Stakeholder --> EventModule : Create event
+EventModule --> SubmitContentFlow : Event data
+SubmitContentFlow --> EventsDB : Save as draft
+EventsDB --> Cache : Invalidate cache
+Cache --> SearchModule : Refresh search index
+SubmitContentFlow --> NotifModule : Notify admin
+NotifModule --> Admin : Validation request
+NotifModule --> EmailService : Email
+
+Admin --> ValidModule : Review content
+ValidModule --> ValidContentFlow : Validation decision
+ValidContentFlow --> EventsDB : Update status
+ValidContentFlow --> NotifModule : Send decision
+NotifModule --> Stakeholder : Approval/rejection
+NotifModule --> EmailService : Email
+
+Stakeholder --> CreateReportFlow : Create report
+CreateReportFlow --> ReportsDB : Save report
+ReportsDB --> FileStorage : Store evidence photos
+CreateReportFlow --> NotifModule : Notify users
+NotifModule --> Tourist : Report notification
+
+Stakeholder --> ExportFlow : Request export
+ExportFlow --> ExportModule : Generate file
+ExportModule --> EventsDB : Query events
+ExportModule --> ActivitiesDB : Query activities
+ExportModule --> ReportsDB : Query reports
+EventsDB --> ExportModule : Event data
+ActivitiesDB --> ExportModule : Activity data
+ReportsDB --> ExportModule : Report data
+ExportModule --> FileStorage : Store export file
+FileStorage --> Stakeholder : Download file
+
+note right of AuthModule
+  Handles user authentication
+  and session management
+end note
+
+note right of SearchModule
+  Provides search and filtering
+  across all content types
+end note
+
+note right of NotifModule
+  Manages all notifications
+  (email, in-app, SMS)
+end note
+
+note right of ValidModule
+  Content approval workflow
+  quality assurance
+end note
+
+note right of Cache
+  Performance optimization
+  frequent data caching
+end note
+
+@enduml

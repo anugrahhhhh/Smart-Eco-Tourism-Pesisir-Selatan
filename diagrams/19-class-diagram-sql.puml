@@ -1,0 +1,410 @@
+@startuml Class_Diagram_SQL
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #333333
+skinparam arrowColor #555555
+skinparam fontName Segoe UI
+skinparam fontSize 10
+
+title Smart Ecotourism Platform - Class Diagram with SQL Schema
+
+' ====================================
+' CORE CLASSES
+' ====================================
+
+class User {
+    **TABLE: users**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} name: VARCHAR(255) NOT NULL
+    {field} email: VARCHAR(255) NOT NULL UNIQUE
+    {field} roles: JSON
+    {field} password: VARCHAR(255) NOT NULL
+    {field} google_id: VARCHAR(255) NULL
+    {field} phone: VARCHAR(20) NULL
+    {field} address: TEXT NULL
+    {field} avatar: VARCHAR(255) NULL
+    {field} email_verified_at: TIMESTAMP NULL
+    {field} remember_token: VARCHAR(100) NULL
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    --
+    {method} getRole(): string
+    {method} hasRole(role): bool
+    {method} hasAnyRole(...roles): bool
+    {method} addRole(role): void
+    {method} removeRole(role): void
+    {method} isAdmin(): bool
+    {method} isTourist(): bool
+    {method} isStakeholder(): bool
+}
+
+class Destination {
+    **TABLE: destinations**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} name: VARCHAR(255) NOT NULL
+    {field} slug: VARCHAR(255) NOT NULL UNIQUE
+    {field} description: LONGTEXT NOT NULL
+    {field} full_description: LONGTEXT NULL
+    {field} location: VARCHAR(255) NOT NULL
+    {field} latitude: DECIMAL(10, 8) NOT NULL
+    {field} longitude: DECIMAL(11, 8) NOT NULL
+    {field} thumbnail: VARCHAR(255) NULL
+    {field} gallery: JSON NULL
+    {field} status: VARCHAR(50) NOT NULL [active|inactive]
+    {field} view_count: INT DEFAULT 0
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    --
+    {method} incrementViewCount(): void
+}
+
+class VirtualTour {
+    **TABLE: virtual_tours**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} destination_id: BIGINT UNSIGNED FK
+    {field} name: VARCHAR(255) NOT NULL
+    {field} slug: VARCHAR(255) NOT NULL UNIQUE
+    {field} description: LONGTEXT NOT NULL
+    {field} thumbnail: VARCHAR(255) NULL
+    {field} duration: INT [minutes]
+    {field} difficulty: VARCHAR(50) [easy|moderate|hard]
+    {field} status: VARCHAR(50) [active|inactive]
+    {field} completion_count: INT DEFAULT 0
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    --
+    {method} incrementCompletionCount(): void
+}
+
+class TourSpot {
+    **TABLE: tour_spots**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} virtual_tour_id: BIGINT UNSIGNED FK
+    {field} name: VARCHAR(255) NOT NULL
+    {field} order: INT DEFAULT 0
+    {field} description: LONGTEXT NOT NULL
+    {field} panorama_image: VARCHAR(255) NOT NULL
+    {field} position_x: DECIMAL(10, 2) NULL [3D coord]
+    {field} position_y: DECIMAL(10, 2) NULL [3D coord]
+    {field} position_z: DECIMAL(10, 2) NULL [3D coord]
+    {field} hotspots: JSON NULL
+    {field} audio_guide: LONGTEXT NULL
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+}
+
+class Asset {
+    **TABLE: assets**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} destination_id: BIGINT UNSIGNED FK
+    {field} name: VARCHAR(255) NOT NULL
+    {field} type: VARCHAR(100) NOT NULL
+    {field} file_path: VARCHAR(255) NOT NULL
+    {field} file_type: VARCHAR(100) NULL
+    {field} file_size: INT NULL [bytes]
+    {field} description: LONGTEXT NULL
+    {field} metadata: JSON NULL
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    --
+    {method} getDownloadUrl(): string
+}
+
+class EducationalContent {
+    **TABLE: educational_contents**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} destination_id: BIGINT UNSIGNED FK NULL
+    {field} title: VARCHAR(255) NOT NULL
+    {field} slug: VARCHAR(255) NOT NULL UNIQUE
+    {field} type: VARCHAR(100) NULL [article|video]
+    {field} content: LONGTEXT NULL
+    {field} video_url: VARCHAR(500) NULL
+    {field} journal_url: VARCHAR(500) NULL
+    {field} thumbnail: VARCHAR(255) NULL
+    {field} media: JSON NULL
+    {field} status: VARCHAR(50) [published|draft]
+    {field} view_count: INT DEFAULT 0
+    {field} submitted_by_id: BIGINT UNSIGNED FK NULL
+    {field} validated_by_id: BIGINT UNSIGNED FK NULL
+    {field} validation_status: VARCHAR(50) [pending|approved|rejected]
+    {field} validation_notes: LONGTEXT NULL
+    {field} validated_at: TIMESTAMP NULL
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    --
+    {method} incrementViewCount(): void
+    {method} submitForValidation(): void
+    {method} approve(notes): void
+    {method} reject(notes): void
+}
+
+class TourismEvent {
+    **TABLE: tourism_events**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} destination_id: BIGINT UNSIGNED FK
+    {field} stakeholder_id: BIGINT UNSIGNED FK
+    {field} title: VARCHAR(255) NOT NULL
+    {field} description: LONGTEXT NOT NULL
+    {field} start_date: DATETIME NOT NULL
+    {field} end_date: DATETIME NOT NULL
+    {field} location: VARCHAR(255) NULL
+    {field} status: VARCHAR(100) [planning|ongoing|completed|cancelled]
+    {field} expected_participants: INT NULL
+    {field} actual_participants: INT DEFAULT 0
+    {field} outcomes: LONGTEXT NULL
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    --
+    {method} getParticipantCount(): int
+    {method} updateParticipantCount(): void
+}
+
+class EventParticipant {
+    **TABLE: event_participants**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} user_id: BIGINT UNSIGNED FK
+    {field} tourism_event_id: BIGINT UNSIGNED FK
+    {field} status: VARCHAR(100) [pending|confirmed|cancelled]
+    {field} registered_at: TIMESTAMP DEFAULT NOW
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    {field} UNIQUE(user_id, tourism_event_id)
+}
+
+class ConservationActivity {
+    **TABLE: conservation_activities**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} destination_id: BIGINT UNSIGNED FK
+    {field} stakeholder_id: BIGINT UNSIGNED FK
+    {field} title: VARCHAR(255) NOT NULL
+    {field} description: LONGTEXT NOT NULL
+    {field} category: VARCHAR(100) [wildlife|marine|forest|coastal|other]
+    {field} status: VARCHAR(100) [planned|in_progress|completed]
+    {field} start_date: DATETIME NOT NULL
+    {field} end_date: DATETIME NULL
+    {field} volunteers_count: INT DEFAULT 0
+    {field} results: LONGTEXT NULL
+    {field} image: VARCHAR(255) NULL
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    --
+    {method} getVolunteerCount(): int
+    {method} updateVolunteerCount(): void
+}
+
+class Volunteer {
+    **TABLE: volunteers**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} user_id: BIGINT UNSIGNED FK
+    {field} conservation_activity_id: BIGINT UNSIGNED FK
+    {field} status: VARCHAR(100) [pending|active|completed|cancelled]
+    {field} motivation: LONGTEXT NULL
+    {field} hours_contributed: INT DEFAULT 0
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    {field} UNIQUE(user_id, conservation_activity_id)
+    --
+    {method} recordHours(hours): void
+    {method} markComplete(): void
+}
+
+class EnvironmentalReport {
+    **TABLE: environmental_reports**
+    --
+    {field} id: BIGINT UNSIGNED PK
+    {field} destination_id: BIGINT UNSIGNED FK
+    {field} stakeholder_id: BIGINT UNSIGNED FK
+    {field} report_type: VARCHAR(100) [damage|trash|pollution|wildlife|visitor_hotspot|other]
+    {field} description: LONGTEXT NOT NULL
+    {field} impact: LONGTEXT NULL
+    {field} severity: VARCHAR(100) [low|medium|high|critical]
+    {field} status: VARCHAR(100) [reported|investigating|resolved]
+    {field} image: VARCHAR(255) NULL
+    {field} reported_at: DATETIME DEFAULT NOW
+    {field} resolved_at: DATETIME NULL
+    {field} action_taken: LONGTEXT NULL
+    {field} created_at: TIMESTAMP NULL
+    {field} updated_at: TIMESTAMP NULL
+    --
+    {method} markAsInvestigating(): void
+    {method} markAsResolved(action): void
+}
+
+' ====================================
+' RELATIONSHIPS
+' ====================================
+
+User "1" -- "*" TourismEvent : "organizes\n(stakeholder_id)"
+User "1" -- "*" ConservationActivity : "organizes\n(stakeholder_id)"
+User "1" -- "*" EnvironmentalReport : "submits\n(stakeholder_id)"
+User "1" -- "*" EventParticipant : "joins\n(user_id)"
+User "1" -- "*" Volunteer : "participates\n(user_id)"
+User "1" -- "*" EducationalContent : "submits/validates\n(submitted_by_id, validated_by_id)"
+User "1" -- "*" VirtualTour : "completes\n(M2M: user_virtual_tour)"
+
+Destination "1" -- "*" Asset : "contains\n(destination_id)"
+Destination "1" -- "*" VirtualTour : "has\n(destination_id)"
+Destination "1" -- "*" TourismEvent : "hosts\n(destination_id)"
+Destination "1" -- "*" ConservationActivity : "has\n(destination_id)"
+Destination "1" -- "*" EducationalContent : "related to\n(destination_id)"
+Destination "1" -- "*" EnvironmentalReport : "has\n(destination_id)"
+
+VirtualTour "1" -- "*" TourSpot : "contains\n(virtual_tour_id)"
+
+TourismEvent "1" -- "*" EventParticipant : "has\n(tourism_event_id)"
+
+ConservationActivity "1" -- "*" Volunteer : "recruits\n(conservation_activity_id)"
+
+EducationalContent "*" -- "1" User : "submitted_by"
+EducationalContent "*" -- "1" User : "validated_by"
+
+' ====================================
+' NOTES & DOCUMENTATION
+' ====================================
+
+note right of User
+  **Role-Based Access Control (RBAC)**
+  
+  roles: JSON array
+  - "tourist": Browse, join events, volunteer
+  - "admin": Full system management
+  - "stakeholder": Organize events/activities
+  
+  Methods for role management
+  & notification support
+end note
+
+note right of Destination
+  **Main Tourism Entity**
+  
+  Central hub for:
+  • Geo-location (lat/long)
+  • Gallery management
+  • Virtual tours
+  • Events & activities
+  • Educational content
+  • Environmental monitoring
+  
+  Tracks view count for analytics
+end note
+
+note right of VirtualTour
+  **Immersive 3D Experience**
+  
+  Features:
+  • Multiple tour spots (hotspots)
+  • Completion tracking per user
+  • Difficulty levels
+  • Duration information
+  • Completion statistics
+end note
+
+note right of TourSpot
+  **Interactive Hotspot**
+  
+  3D positioning system:
+  • Panoramic 360° images
+  • Position coordinates (x,y,z)
+  • Hotspots (JSON array)
+  • Audio guides
+  • Multi-language support
+end note
+
+note right of EducationalContent
+  **Learning Resources**
+  
+  Type:
+  • Article (text-based)
+  • Video (YouTube/Vimeo)
+  
+  Validation workflow:
+  • Submitted by user/stakeholder
+  • Validated by admin
+  • Published or rejected
+  
+  Tracks views for analytics
+end note
+
+note right of TourismEvent
+  **Event Management**
+  
+  Features:
+  • Stakeholder-organized
+  • Date scheduling
+  • Participant tracking
+  • Outcomes recording
+  • Status workflow
+  
+  Supports multiple participants
+end note
+
+note right of ConservationActivity
+  **Environmental Programs**
+  
+  Types:
+  • Wildlife conservation
+  • Marine protection
+  • Forest restoration
+  • Coastal cleanup
+  
+  Features:
+  • Volunteer coordination
+  • Progress tracking
+  • Results documentation
+  • Impact measurement
+end note
+
+note right of Volunteer
+  **Volunteer Participation**
+  
+  Tracks:
+  • User participation status
+  • Hours contributed
+  • Motivation/notes
+  • Activity completion
+  
+  Unique constraint ensures
+  one volunteer per user/activity
+end note
+
+note right of EnvironmentalReport
+  **Environmental Monitoring**
+  
+  Report types:
+  • Damage/Disaster
+  • Trash/Pollution
+  • Wildlife issues
+  • Visitor hotspots
+  
+  Severity tracking:
+  • Low to Critical
+  
+  Resolution workflow:
+  • Reported → Investigating → Resolved
+end note
+
+note right of EducationalContent
+  **Content Validation System**
+  
+  Statuses:
+  • submitted_by_id: Content creator
+  • validated_by_id: Admin validator
+  
+  Validation states:
+  • pending: Awaiting review
+  • approved: Published
+  • rejected: With feedback
+end note
+
+@enduml

@@ -1,0 +1,229 @@
+@startuml FlowchartSystemArchitecture
+!define DIRECTION left to right
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 10
+skinparam ArrowColor #333333
+skinparam RectangleBorderColor #1976D2
+skinparam RectangleBackgroundColor #BBDEFB
+
+title Smart Ecotourism Platform - System Architecture Flow
+subtitle Backend Process & Data Flow
+
+start
+:User Request
+(dari Client);
+
+' ====================================
+' CLIENT LAYER
+' ====================================
+
+package "CLIENT LAYER" #E3F2FD {
+    rectangle "Web Browser
+    (React.js + Redux)" as web
+    rectangle "Mobile App
+    (Flutter/React Native)" as mobile
+    rectangle "Admin Dashboard
+    (React.js)" as admin
+}
+
+' ====================================
+' API GATEWAY & MIDDLEWARE
+' ====================================
+
+package "API GATEWAY & MIDDLEWARE" #FFFFFF {
+    rectangle "NGINX/Load Balancer
+    - Route requests
+    - Load balancing
+    - SSL/TLS" as gateway
+    
+    rectangle "Authentication
+    - JWT validation
+    - OAuth Google
+    - Session mgmt" as auth
+    
+    rectangle "Authorization
+    - Role-based access
+    - Permission check
+    - Middleware ACL" as authz
+}
+
+' ====================================
+' BACKEND SERVICES
+' ====================================
+
+package "BACKEND SERVICES (Laravel)" #FFFFFF {
+    rectangle "Controller Layer
+    - Handle requests
+    - Input validation
+    - Response formatting" as controller
+    
+    rectangle "Business Logic Layer
+    - Service classes
+    - Repository pattern
+    - Helper functions" as logic
+    
+    rectangle "Model & Database Layer
+    - Eloquent ORM
+    - Query builder
+    - Data validation" as model
+}
+
+' ====================================
+' EXTERNAL SERVICES
+' ====================================
+
+package "EXTERNAL SERVICES" #FFFFFF {
+    rectangle "Payment Gateway
+    - Stripe/Midtrans
+    - Transaction verify
+    - Refund process" as payment
+    
+    rectangle "Email Service
+    - SendGrid/Mailgun
+    - Send notifications
+    - Template engine" as email
+    
+    rectangle "SMS Service
+    - Twilio/Nexmo
+    - Send OTP
+    - Reminder SMS" as sms
+    
+    rectangle "Cloud Storage
+    - AWS S3/GCS
+    - Upload files
+    - CDN delivery" as storage
+}
+
+' ====================================
+' DATABASE LAYER
+' ====================================
+
+package "DATABASE LAYER" #FFF3E0 {
+    rectangle "MySQL Database
+    - Core tables
+    - User data
+    - Transaction data
+    - Historical data" as db
+    
+    rectangle "Redis Cache
+    - Session data
+    - Frequently used data
+    - Rate limiting" as cache
+}
+
+' ====================================
+' QUEUE & BACKGROUND JOBS
+' ====================================
+
+package "QUEUE & BACKGROUND JOBS" #F3E5F5 {
+    rectangle "Job Queue (Laravel Queue)
+    - Email sending
+    - Data processing
+    - Report generation
+    - Image optimization" as queue
+    
+    rectangle "Scheduler (Cron)
+    - Scheduled tasks
+    - Expired token cleanup
+    - Report aggregation
+    - Auto notifications" as scheduler
+}
+
+' ====================================
+' ANALYTICS & MONITORING
+' ====================================
+
+package "ANALYTICS & MONITORING" #F1F8E9 {
+    rectangle "Analytics Engine
+    - Track user actions
+    - Event logging
+    - Session tracking
+    - Conversion tracking" as analytics
+    
+    rectangle "Monitoring & Logging
+    - Error logging (Sentry)
+    - Performance monitoring
+    - Log aggregation (ELK)
+    - Alerts & notifications" as monitoring
+}
+
+' ====================================
+' DATA FLOW CONNECTIONS
+' ====================================
+
+web --> gateway
+mobile --> gateway
+admin --> gateway
+
+gateway --> auth
+auth --> authz
+authz --> controller
+
+controller --> logic
+logic --> model
+model --> db
+
+controller --> payment
+controller --> email
+controller --> sms
+controller --> storage
+
+controller --> queue
+queue --> email
+queue --> storage
+queue --> analytics
+
+scheduler --> db
+scheduler --> queue
+scheduler --> email
+
+db --> cache
+cache <-- controller
+
+model --> analytics
+analytics --> monitoring
+monitoring --> monitoring
+
+note bottom
+╔════════════════════════════════════════════════════════════════════════╗
+║                    DATA FLOW UNTUK SETIAP FITUR                       ║
+╠════════════════════════════════════════════════════════════════════════╣
+║                                                                        ║
+║  1️⃣  DESTINASI WISATA MANAGEMENT:                                    ║
+║     User → Controller → Service → Model → DB → Cache                 ║
+║     Response: List/Detail destinasi + galeri                         ║
+║                                                                        ║
+║  2️⃣  TUR VIRTUAL 3D:                                                  ║
+║     Request → Load panorama (CloudStorage CDN)                       ║
+║     Hotspot navigation → Track progress → Update DB                  ║
+║     Completion → Generate certificate → Send email                   ║
+║                                                                        ║
+║  3️⃣  EVENT BOOKING:                                                   ║
+║     Browse → Register → Payment Gateway → Verify                     ║
+║     Create peserta_event record → Send confirmation                  ║
+║     Queue: Send email, SMS, push notification                        ║
+║                                                                        ║
+║  4️⃣  VOLUNTEER REGISTRATION:                                          ║
+║     Register → Admin approval → Track hours                          ║
+║     Database: Update relawan record + jam_kontribusi                 ║
+║     On completion: Generate certificate                              ║
+║                                                                        ║
+║  5️⃣  KONTEN EDUKATIF:                                                 ║
+║     Submit → Validation queue → Admin review                         ║
+║     Approved → Publish to DB → Update analytics                      ║
+║                                                                        ║
+║  6️⃣  LAPORAN LINGKUNGAN:                                              ║
+║     Create report → Upload photos (Cloud storage)                    ║
+║     Notification to admin → Investigation → Status update            ║
+║     Queue: Email notifications, SMS alerts                           ║
+║                                                                        ║
+║  7️⃣  ANALYTICS & REPORTING:                                           ║
+║     Collect user events → Aggregate data                             ║
+║     Cron job: Process data, generate reports                         ║
+║     Dashboard: Real-time visualization                               ║
+║                                                                        ║
+╚════════════════════════════════════════════════════════════════════════╝
+end note
+
+@enduml

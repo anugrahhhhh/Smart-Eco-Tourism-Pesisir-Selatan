@@ -1,0 +1,439 @@
+@startuml SmartEcotourismClassDiagram
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F5F5F5
+skinparam classBorderColor #333333
+skinparam arrowColor #555555
+skinparam fontName "Segoe UI"
+skinparam fontSize 9
+
+title Smart Ecotourism Platform - Class Diagram (Eloquent Models)
+
+' ====================================
+' CORE MODEL CLASSES
+' ====================================
+
+class User {
+    - id: int
+    - name: string
+    - email: string
+    - roles: array
+    - phone: string
+    - address: string
+    - avatar: string
+    - password: string
+    --
+    + hasRole(role): bool
+    + hasAnyRole(...roles): bool
+    + addRole(role): void
+    + removeRole(role): void
+    + isAdmin(): bool
+    + isTourist(): bool
+    + isStakeholder(): bool
+    + getFullName(): string
+    + getAvatarUrl(): string
+    --
+    ~ hasMany virtualTours (M:N via pivot)
+    ~ hasMany tourismEvents (as organizer)
+    ~ hasMany conservationActivities (as organizer)
+    ~ hasMany eventParticipants
+    ~ hasMany volunteers
+    ~ hasMany educationalContents (submitted/validated)
+    ~ hasMany environmentalReports
+}
+
+class Destination {
+    - id: int
+    - name: string
+    - slug: string
+    - description: string
+    - location: string
+    - latitude: decimal
+    - longitude: decimal
+    - thumbnail: string
+    - gallery: array
+    - status: string
+    - view_count: int
+    --
+    + incrementViewCount(): void
+    + getCoordinates(): array
+    + isActive(): bool
+    + getThumbnailUrl(): string
+    + getGalleryUrls(): array
+    + getStats(): array
+    --
+    ~ hasMany assets
+    ~ hasMany virtualTours
+    ~ hasMany tourismEvents
+    ~ hasMany conservationActivities
+    ~ hasMany educationalContents
+    ~ hasMany environmentalReports
+}
+
+class Asset {
+    - id: int
+    - destination_id: int
+    - name: string
+    - type: string
+    - file_path: string
+    - file_type: string
+    - file_size: int
+    - metadata: array
+    --
+    + getDownloadUrl(): string
+    + getFileSize(): string
+    + isModel3D(): bool
+    + isPanorama(): bool
+    + getMetadata(key): mixed
+    + setMetadata(key, value): void
+    + delete(): bool
+    --
+    ~ belongsTo destination
+}
+
+class VirtualTour {
+    - id: int
+    - destination_id: int
+    - name: string
+    - slug: string
+    - description: string
+    - thumbnail: string
+    - duration: int
+    - difficulty: string
+    - status: string
+    - completion_count: int
+    --
+    + incrementCompletionCount(): void
+    + getCompletionPercentage(user): float
+    + isCompleted(user): bool
+    + getDifficulty(): string
+    + getTourSpots(): array
+    + getThumbnailUrl(): string
+    + getStatus(): string
+    --
+    ~ belongsTo destination
+    ~ hasMany tourSpots
+    ~ belongsToMany users (M:N via pivot)
+}
+
+class TourSpot {
+    - id: int
+    - virtual_tour_id: int
+    - name: string
+    - order_number: int
+    - description: string
+    - panorama_image: string
+    - position_x: decimal
+    - position_y: decimal
+    - position_z: decimal
+    - hotspots: array
+    - audio_guide: string
+    --
+    + getPosition(): array
+    + getPanoramaUrl(): string
+    + getHotspots(): array
+    + getAudioUrl(): string
+    + getNextSpot(): TourSpot
+    + getPreviousSpot(): TourSpot
+    --
+    ~ belongsTo virtualTour
+}
+
+class UserVirtualTour {
+    - id: int
+    - user_id: int
+    - virtual_tour_id: int
+    - completion_percentage: int
+    - last_position: array
+    - hours_spent: int
+    --
+    + markCompleted(): void
+    + updateProgress(percentage): void
+    + saveLastPosition(position): void
+    + getCompletionPercentage(): float
+    --
+    ~ belongsTo user
+    ~ belongsTo virtualTour
+}
+
+class EducationalContent {
+    - id: int
+    - destination_id: int
+    - title: string
+    - slug: string
+    - type: string
+    - content: string
+    - video_url: string
+    - journal_url: string
+    - thumbnail: string
+    - status: string
+    - view_count: int
+    - submitted_by_id: int
+    - validated_by_id: int
+    - validation_status: string
+    - validation_notes: string
+    --
+    + incrementViewCount(): void
+    + submitForValidation(): void
+    + approve(notes): void
+    + reject(notes): void
+    + publish(): void
+    + getValidationStatus(): string
+    + getThumbnailUrl(): string
+    + isApproved(): bool
+    + isPending(): bool
+    + isRejected(): bool
+    --
+    ~ belongsTo destination
+    ~ belongsTo submittedBy (User)
+    ~ belongsTo validatedBy (User)
+}
+
+class TourismEvent {
+    - id: int
+    - destination_id: int
+    - stakeholder_id: int
+    - title: string
+    - description: string
+    - start_date: datetime
+    - end_date: datetime
+    - location: string
+    - status: string
+    - expected_participants: int
+    - actual_participants: int
+    - outcomes: string
+    --
+    + getParticipantCount(): int
+    + updateParticipantCount(): void
+    + getStatus(): string
+    + isUpcoming(): bool
+    + isOngoing(): bool
+    + isCompleted(): bool
+    + getDuration(): int
+    + getEventDates(): array
+    --
+    ~ belongsTo destination
+    ~ belongsTo stakeholder (User)
+    ~ hasMany eventParticipants
+    ~ belongsToMany users (M:N via pivot)
+}
+
+class EventParticipant {
+    - id: int
+    - user_id: int
+    - tourism_event_id: int
+    - status: string
+    - registered_at: timestamp
+    - attendance_verified_at: timestamp
+    --
+    + markAttended(): void
+    + markCancelled(): void
+    + getStatus(): string
+    + isAttended(): bool
+    --
+    ~ belongsTo user
+    ~ belongsTo tourismEvent
+}
+
+class ConservationActivity {
+    - id: int
+    - destination_id: int
+    - stakeholder_id: int
+    - title: string
+    - description: string
+    - category: string
+    - status: string
+    - start_date: datetime
+    - end_date: datetime
+    - volunteers_count: int
+    - results: string
+    - image: string
+    --
+    + getVolunteerCount(): int
+    + updateVolunteerCount(): void
+    + getStatus(): string
+    + isPlanned(): bool
+    + isOngoing(): bool
+    + isCompleted(): bool
+    + getCategory(): string
+    + getImageUrl(): string
+    + calculateImpact(): array
+    --
+    ~ belongsTo destination
+    ~ belongsTo stakeholder (User)
+    ~ hasMany volunteers
+    ~ belongsToMany users (M:N via pivot)
+}
+
+class Volunteer {
+    - id: int
+    - user_id: int
+    - conservation_activity_id: int
+    - status: string
+    - motivation: string
+    - hours_contributed: int
+    - impact_notes: string
+    --
+    + recordHours(hours): void
+    + markComplete(): void
+    + markApproved(): void
+    + getStatus(): string
+    + getTotalHours(): int
+    + getMotivation(): string
+    --
+    ~ belongsTo user
+    ~ belongsTo conservationActivity
+}
+
+class EnvironmentalReport {
+    - id: int
+    - destination_id: int
+    - stakeholder_id: int
+    - report_type: string
+    - description: string
+    - impact: string
+    - severity: string
+    - status: string
+    - image: string
+    - reported_at: datetime
+    - resolved_at: datetime
+    - action_taken: string
+    --
+    + getStatus(): string
+    + markAsInvestigating(): void
+    + markAsResolved(action): void
+    + getSeverity(): string
+    + getImageUrl(): string
+    + getReportAge(): int
+    + isResolved(): bool
+    --
+    ~ belongsTo destination
+    ~ belongsTo stakeholder (User)
+}
+
+' ====================================
+' ONE-TO-MANY RELATIONSHIPS
+' ====================================
+
+Destination "1" -- "*" Asset : "has\n(destination_id)"
+Destination "1" -- "*" VirtualTour : "has\n(destination_id)"
+Destination "1" -- "*" TourismEvent : "hosts\n(destination_id)"
+Destination "1" -- "*" ConservationActivity : "has\n(destination_id)"
+Destination "1" -- "*" EducationalContent : "related to\n(destination_id)"
+Destination "1" -- "*" EnvironmentalReport : "has\n(destination_id)"
+
+VirtualTour "1" -- "*" TourSpot : "contains\n(virtual_tour_id)"
+
+TourismEvent "1" -- "*" EventParticipant : "has\n(tourism_event_id)"
+
+ConservationActivity "1" -- "*" Volunteer : "recruits\n(conservation_activity_id)"
+
+' ====================================
+' MANY-TO-ONE RELATIONSHIPS
+' ====================================
+
+Asset "*" -- "1" Destination : "belongsTo"
+VirtualTour "*" -- "1" Destination : "belongsTo"
+TourSpot "*" -- "1" VirtualTour : "belongsTo"
+EducationalContent "*" -- "1" Destination : "belongsTo"
+EducationalContent "*" -- "1" User : "submittedBy"
+EducationalContent "*" -- "1" User : "validatedBy"
+TourismEvent "*" -- "1" Destination : "belongsTo"
+TourismEvent "*" -- "1" User : "organizedBy\n(stakeholder)"
+EventParticipant "*" -- "1" User : "belongsTo"
+EventParticipant "*" -- "1" TourismEvent : "belongsTo"
+ConservationActivity "*" -- "1" Destination : "belongsTo"
+ConservationActivity "*" -- "1" User : "organizedBy\n(stakeholder)"
+Volunteer "*" -- "1" User : "belongsTo"
+Volunteer "*" -- "1" ConservationActivity : "belongsTo"
+EnvironmentalReport "*" -- "1" Destination : "belongsTo"
+EnvironmentalReport "*" -- "1" User : "submittedBy\n(stakeholder)"
+
+' ====================================
+' MANY-TO-MANY RELATIONSHIPS (PIVOT)
+' ====================================
+
+User "M" -- "N" VirtualTour : "completes (via UserVirtualTour)\nM:N"
+User "M" -- "N" TourismEvent : "joins (via EventParticipant)\nM:N"
+User "M" -- "N" ConservationActivity : "volunteers in (via Volunteer)\nM:N"
+
+' ====================================
+' PIVOT TABLES
+' ====================================
+
+VirtualTour -- UserVirtualTour : "contains"
+User -- UserVirtualTour : "completes"
+
+TourismEvent -- EventParticipant : "has"
+User -- EventParticipant : "joins"
+
+ConservationActivity -- Volunteer : "recruits"
+User -- Volunteer : "participates"
+
+' ====================================
+' NOTES
+' ====================================
+
+note right of User
+  **Role-Based Access Control**
+  
+  roles: ["tourist", "admin", "stakeholder"]
+  
+  Bisa memiliki multiple roles
+  dan setiap role punya akses berbeda
+end note
+
+note right of VirtualTour
+  **Immersive 3D Experience**
+  
+  - Multiple tour spots
+  - Difficulty levels
+  - Completion tracking per user
+  - Enhanced analytics
+end note
+
+note right of EducationalContent
+  **Learning Resources with Validation**
+  
+  - Submitted by user/stakeholder
+  - Validated by admin
+  - Published or rejected
+  - Type: Article, Video, Journal
+  
+  Validation workflow
+end note
+
+note right of TourismEvent
+  **Event Management**
+  
+  - Organized by stakeholders
+  - Participant tracking
+  - Status workflow
+  - Outcomes recording
+  
+  Multiple participants support
+end note
+
+note right of ConservationActivity
+  **Environmental Programs**
+  
+  - Volunteer coordination
+  - Progress tracking
+  - Results documentation
+  - Impact measurement
+  
+  Categories: Wildlife, Marine, Forest, Coastal
+end note
+
+note right of EnvironmentalReport
+  **Environmental Monitoring**
+  
+  - Report types & severity
+  - Investigation workflow
+  - Resolution tracking
+  - Action documentation
+  
+  Critical for environmental protection
+end note
+
+@enduml

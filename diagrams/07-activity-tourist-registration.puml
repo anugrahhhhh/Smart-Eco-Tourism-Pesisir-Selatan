@@ -1,0 +1,53 @@
+@startuml Tourist_Registration_Flow
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+skinparam activityStartColor #66BB6A
+skinparam activityEndColor #EF5350
+
+start
+:Tourist accesses /register;
+:Fill registration form;
+:Enter name, email, password;
+:Enter password confirmation;
+:Submit form;
+:System validates input;
+decision "All fields valid?"
+  if "No" then
+    :Display error messages;
+    :Highlight invalid fields;
+    :Suggest fixes;
+    repeat :Edit form;
+    back to "Submit form"
+  else
+  endif
+:Validate email is unique;
+decision "Email already registered?"
+  if "Yes" then
+    :Display error message;
+    :"Email already in use";
+    repeat :Try different email;
+    back to "Submit form"
+  else
+  endif
+:Hash password with bcrypt;
+:Create user record in database;
+:Set role = [tourist];
+:Generate confirmation email (optional);
+:Store user credentials;
+:Redirect to login page;
+:Display success message;
+:Tourist can now login;
+stop
+
+note right
+  Use Cases Covered:
+  - UC-1.1: Tourist Register
+  - Input Validation
+  - Password Hashing
+  - Database persistence
+end note
+
+@enduml

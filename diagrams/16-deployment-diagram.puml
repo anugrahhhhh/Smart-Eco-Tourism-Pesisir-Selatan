@@ -1,0 +1,187 @@
+@startuml Deployment_Diagram
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+
+node "Client Layer" as ClientLayer {
+    component "Web Browser" as WebBrowser {
+        component "React/Vue Frontend" as Frontend
+        component "Responsive UI" as UI
+    }
+    
+    component "Mobile App (Future)" as MobileApp {
+        component "Native/Cross-platform" as Mobile
+    }
+}
+
+node "CDN & Static Assets" as CDN {
+    component "Image Server" as ImageServer
+    component "CSS/JS Cache" as StaticCache
+    component "3D Model Storage" as ModelStorage
+}
+
+node "Application Server - Laravel" as AppServer {
+    component "Web Routes" as Routes
+    component "Controllers" as Controllers
+    component "Authentication\n(Guards: web, admin)" as Auth
+    
+    package "Tourist Features" as TouristPkg {
+        component "Destination Controller" as DestController
+        component "Virtual Tour Controller" as TourController
+        component "Educational Controller" as EduController
+        component "Event Controller" as EventController
+        component "Activity Controller" as ActivityController
+        component "Report Controller" as ReportController
+    }
+    
+    package "Admin Features" as AdminPkg {
+        component "Dashboard Controller" as DashController
+        component "Admin Destination Controller" as AdminDestController
+        component "Admin User Controller" as AdminUserController
+        component "Content Management" as ContentMgmt
+    }
+    
+    package "Stakeholder Features" as StakeholderPkg {
+        component "Stakeholder Dashboard" as StakeholderDash
+        component "Event Management" as EventMgmt
+        component "Activity Management" as ActivityMgmt
+        component "Validation Controller" as ValidationController
+        component "Export Service" as ExportService
+    }
+    
+    package "Core Services" as CoreServices {
+        component "Search Service" as SearchService
+        component "Filter Service" as FilterService
+        component "Notification Service" as NotificationService
+        component "Image Processing" as ImageProcessing
+        component "Validation Service" as ValidationService
+    }
+}
+
+node "Database Layer" as DBLayer {
+    component "MySQL/SQLite\nDatabase" as MainDB {
+        component "Users Table" as UsersTable
+        component "Destinations Table" as DestTable
+        component "Events Table" as EventsTable
+        component "Activities Table" as ActivitiesTable
+        component "Reports Table" as ReportsTable
+        component "Participants Table" as ParticipantsTable
+        component "Volunteers Table" as VolunteersTable
+        component "Virtual Tours Table" as ToursTable
+        component "Educational Content Table" as ContentTable
+    }
+    
+    component "Cache Layer\n(Redis)" as Cache {
+        component "Session Storage" as Sessions
+        component "Query Cache" as QueryCache
+        component "View Count Cache" as ViewCache
+    }
+}
+
+node "File Storage" as FileStorage {
+    component "Local Storage" as LocalStorage {
+        component "Destination Images" as DestImages
+        component "3D Models" as Models
+        component "User Avatars" as Avatars
+        component "Report Evidence" as Evidence
+    }
+    
+    component "Cloud Storage\n(S3/Google Cloud)" as CloudStorage {
+        component "Backup Images" as BackupImages
+        component "Archive Data" as ArchiveData
+    }
+}
+
+node "Email & Notification Service" as MailService {
+    component "SMTP Server\n(Mailtrap/Gmail)" as SMTPServer
+    component "Email Templates" as EmailTemplates
+    component "Notification Queue" as NotificationQueue
+}
+
+node "External Services" as ExternalServices {
+    component "Google OAuth" as GoogleOAuth
+    component "Map API\n(Leaflet/Mapbox)" as MapAPI
+    component "3D Rendering\n(A-Frame/Three.js)" as RenderEngine
+}
+
+node "Admin Tools" as AdminTools {
+    component "Laravel Artisan" as Artisan
+    component "Database Migrations" as Migrations
+    component "Seeders" as Seeders
+    component "Backups" as Backups
+}
+
+Frontend --> Routes : HTTP/AJAX
+UI --> Controllers : User Actions
+
+Routes --> Auth : Authenticate
+Auth --> TouristPkg : Route to Tourist
+Auth --> AdminPkg : Route to Admin
+Auth --> StakeholderPkg : Route to Stakeholder
+
+TouristPkg --> CoreServices : Use services
+AdminPkg --> CoreServices : Use services
+StakeholderPkg --> CoreServices : Use services
+
+DestController --> SearchService
+EventController --> NotificationService
+ActivityController --> NotificationService
+ValidationController --> ValidationService
+
+CoreServices --> MainDB : Query
+CoreServices --> Cache : Store/Retrieve
+MainDB --> UsersTable
+MainDB --> DestTable
+MainDB --> EventsTable
+MainDB --> ActivitiesTable
+MainDB --> ReportsTable
+MainDB --> ParticipantsTable
+MainDB --> VolunteersTable
+MainDB --> ToursTable
+MainDB --> ContentTable
+
+DestController --> ImageProcessing
+ImageProcessing --> DestImages : Store images
+ImageProcessing --> CloudStorage : Backup
+
+NotificationService --> SMTPServer
+NotificationService --> NotificationQueue
+NotificationQueue --> EmailTemplates
+
+WebBrowser --> ImageServer : Load images
+WebBrowser --> StaticCache : Load static assets
+WebBrowser --> ModelStorage : Load 3D models
+
+WebBrowser --> GoogleOAuth : OAuth flow
+WebBrowser --> MapAPI : Display maps
+WebBrowser --> RenderEngine : Render 3D tours
+
+Artisan -.-> MainDB : Manage schema
+Migrations -.-> MainDB : Apply changes
+Seeders -.-> MainDB : Initial data
+Backups -.-> MainDB : Regular backups
+
+note right of AppServer
+  Laravel Framework
+  - Blade Templates
+  - Eloquent ORM
+  - Middleware
+  - Route Guards
+end note
+
+note right of CoreServices
+  Shared business logic
+  - Reusable services
+  - Common utilities
+  - Cross-cutting concerns
+end note
+
+note right of Cache
+  Performance optimization
+  - Session management
+  - Query result caching
+  - View count tracking
+end note
+
+@enduml

@@ -1,0 +1,236 @@
+@startuml FlowchartDetailBooking
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 10
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #2196F3
+skinparam ActivityBackgroundColor #E3F2FD
+skinparam ActivityBorderThickness 2
+
+title Flowchart Detail - Event Booking & Registration
+subtitle End-to-End Flow: Browse → Register → Verifikasi → Selesai
+
+start
+:Wisatawan lihat
+event di platform;
+
+:Klik detail event
+untuk info lengkap;
+
+:Tampilkan:
+- Nama event
+- Tanggal & waktu
+- Lokasi
+- Deskripsi detail
+- Itinerary/agenda
+- Harga tiket
+- Jumlah slot
+- Peserta sudah daftar
+- Review peserta lain;
+
+if (Minat daftar?) then (Tidak)
+    :Kembali ke list
+    event;
+else (Ya)
+    :Klik tombol
+    "Daftar Event";
+    
+    if (User sudah login?) then (Tidak)
+        :Redirect ke login;
+        :User login;
+    else (Ya)
+        :Lanjut;
+    endif
+    
+    :Sistem validasi:
+    - Slot tersedia?
+    - User sudah pernah
+      daftar event ini?
+    - Konflik jadwal?;
+    
+    if (Validasi OK?) then (Tidak)
+        if (Slot penuh) then
+            :Tampilkan: "Slot event penuh";
+            :Offer: Join waitlist;
+            :User confirm waitlist;
+            :Data waitlist
+            tersimpan;
+        elseif (Sudah daftar) then
+            :Tampilkan: "Anda sudah
+            mendaftar event ini";
+            :Offer: View registration;
+        elseif (Konflik jadwal) then
+            :Tampilkan: "Konflik dengan
+            event lain pada
+            tanggal yang sama";
+            :Biarkan user
+            memilih;
+        endif
+    else (Ya)
+        :Tampilkan form
+        registrasi:
+        - Data pribadi (auto-fill)
+        - Jumlah peserta
+        - Kebutuhan khusus
+        - Kesepakatan syarat;
+        
+        :User isi form;
+        
+        :Klik "Konfirmasi
+        Pendaftaran";
+        
+        :Sistem proses
+        pembayaran:
+        - Generate invoice
+        - Pilih metode pembayaran
+          (Transfer bank/
+           Card/E-wallet);
+        
+        if (User bayar?) then (Timeout/Batal)
+            :Registrasi dibatalkan;
+            :Slot kembali tersedia;
+            :User bisa coba daftar
+            lagi nanti;
+        else (Ya, berhasil)
+            :Pembayaran verified;
+            
+            :Sistem buat record
+            di tabel peserta_event:
+            - user_id
+            - event_id
+            - status: "terkonfirmasi"
+            - tanggal daftar
+            - metode pembayaran
+            - jumlah peserta
+            - total harga;
+            
+            :Update database:
+            - event.peserta_terdaftar++
+            - event.slot_tersisa--;
+            
+            :Generate konfirmasi:
+            - Invoice PDF
+            - E-tiket
+            - QR code;
+            
+            :Kirim email:
+            - Konfirmasi registrasi
+            - Invoice PDF
+            - Panduan event
+            - Reminder otomatis
+              3 hari sebelum;
+            
+            :Kirim push notifikasi;
+            
+            :Update user dashboard;
+            
+            :Notifikasi ke organizer:
+            - "Peserta baru daftar"
+            - Update jumlah peserta;
+            
+            note right
+            Database Updates:
+            peserta_event table:
+            ✓ New record created
+            ✓ Status: terkonfirmasi
+            
+            event_wisata table:
+            ✓ peserta_terdaftar++
+            ✓ slot_tersisa--
+            
+            pengguna table:
+            ✓ Last activity updated
+            end note
+            
+            :Tunggu hari event;
+            
+            :H-1 Event:
+            - Reminder email
+            - Reminder push notif;
+            
+            :Hari event tiba:
+            - User datang ke lokasi
+            - Admin/organizer
+              scan QR code;
+            
+            if (QR scan berhasil?) then (Ya)
+                :Verifikasi kehadiran:
+                - Tandai hadir
+                - Catat waktu check-in
+                - peserta_event.status
+                  = "hadir";
+                :Update database;
+                :Kasih welcome kit;
+            else (Gagal)
+                :Verifikasi manual
+                via nama & email;
+                :Tandai hadir;
+            endif
+            
+            :User ikuti event;
+            
+            :Aktivitas dokumentasi:
+            - Foto/video by organizer
+            - Live update status;
+            
+            :Event selesai;
+            
+            :Organizer buat laporan:
+            - Jumlah hadir
+            - Foto dokumentasi
+            - Highlight aktivitas
+            - Catat kejadian
+              penting;
+            
+            :User terima notifikasi
+            "Event selesai";
+            
+            :User bisa:
+            - Lihat dokumentasi
+            - Rating & review event
+            - Download sertifikat
+            - Share di social media;
+            
+            :Sistem catat:
+            - Rating event
+            - Review text
+            - Photo dari peserta;
+            
+            :Admin approve
+            sertifikat;
+            
+            :User download
+            sertifikat digital
+            (PDF format);
+            
+            :Feedback loop:
+            - Event detail
+            - User performance
+            - Revenue tracking;
+        endif
+    endif
+endif
+
+:End of booking flow;
+
+end
+
+note bottom
+KEY IMPROVEMENTS vs SISTEM LAMA:
+╔════════════════════════════════════════════════════════════╗
+║ Sistem Lama (Manual via WA):          Sistem Baru (Digital):║
+║ ❌ Harus hubungi WA                    ✅ Registrasi online instant
+║ ❌ Tunggu respon pemilik               ✅ Konfirmasi otomatis
+║ ❌ Bayar via transfer manual           ✅ Payment gateway terintegrasi
+║ ❌ Tidak ada e-ticket                  ✅ E-ticket + QR code
+║ ❌ Koordinasi rumit                    ✅ Otomatis via sistem
+║ ❌ Tidak ada record/dokumentasi        ✅ Semua tercatat di database
+║ ❌ Sulit tracking kehadiran            ✅ Scan QR code otomatis
+║ ❌ Sertifikat manual (jika ada)        ✅ Sertifikat digital instant
+║ ❌ Review/feedback tidak terorganisir  ✅ Review terstruktur + analytics
+║ ❌ Refund jika batal rumit             ✅ Proses refund otomatis
+╚════════════════════════════════════════════════════════════╝
+end note
+
+@enduml

@@ -1,0 +1,441 @@
+@startuml SmartEcotourismClassDiagram
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F5F5F5
+skinparam classBorderColor #333333
+skinparam arrowColor #555555
+skinparam fontName "Segoe UI"
+skinparam fontSize 9
+
+title Smart Ecotourism Platform - Diagram Kelas (Model Eloquent Laravel)
+
+' ====================================
+' KELAS MODEL INTI
+' ====================================
+
+class Pengguna {
+    - id: int
+    - nama: string
+    - email: string
+    - peran: array
+    - telepon: string
+    - alamat: string
+    - avatar: string
+    - password: string (terenkripsi)
+    --
+    + memilikiPeran(peran): bool
+    + memilikiPeranApa(...peran): bool
+    + tambahPeran(peran): void
+    + hapusPeran(peran): void
+    + adalahAdmin(): bool
+    + adalahWisatawan(): bool
+    + adalahPemangkuKepentingan(): bool
+    + getNamaLengkap(): string
+    + getURLAvatar(): string
+    --
+    ~ banyakKe turVirtual (M:N via pivot)
+    ~ banyakKe eventWisata (sebagai penyelenggara)
+    ~ banyakKe aktivitasKonservasi (sebagai penyelenggara)
+    ~ banyakKe pesertaEvent
+    ~ banyakKe relawan
+    ~ banyakKe kontenEdukasi (dikirim/divalidasi)
+    ~ banyakKe laporanLingkungan
+}
+
+class Destinasi {
+    - id: int
+    - nama: string
+    - slug: string
+    - deskripsi: string
+    - lokasi: string
+    - lintang: decimal
+    - bujur: decimal
+    - gambarUtama: string
+    - galeri: array
+    - status: string
+    - jumlahTampilan: int
+    --
+    + tambahJumlahTampilan(): void
+    + ambilKoordinat(): array
+    + aktifKah(): bool
+    + ambilURLGambarUtama(): string
+    + ambilURLGaleri(): array
+    + ambilStatistik(): array
+    + ambilJumlahTur(): int
+    + ambilJumlahEvent(): int
+    --
+    ~ banyakKe aset
+    ~ banyakKe turVirtual
+    ~ banyakKe eventWisata
+    ~ banyakKe aktivitasKonservasi
+    ~ banyakKe kontenEdukasi
+    ~ banyakKe laporanLingkungan
+}
+
+class Aset {
+    - id: int
+    - destinasi_id: int
+    - nama: string
+    - tipe: string
+    - pathFile: string
+    - tipeFile: string
+    - ukuranFile: int
+    - metadata: array
+    --
+    + ambilURLUnduh(): string
+    + ambilUkuranFile(): string
+    + adalaModel3D(): bool
+    + adalahPanorama(): bool
+    + ambilMetadata(kunci): mixed
+    + tetapkanMetadata(kunci, nilai): void
+    + hapus(): bool
+    --
+    ~ miliknya destinasi
+}
+
+class TurVirtual {
+    - id: int
+    - destinasi_id: int
+    - nama: string
+    - slug: string
+    - deskripsi: string
+    - gambarUtama: string
+    - durasi: int
+    - tingkatKesulitan: string
+    - status: string
+    - jumlahPenyelesai: int
+    --
+    + tambahJumlahPenyelesai(): void
+    + ambilPersentaseSelesai(pengguna): float
+    + sudahSelesai(pengguna): bool
+    + ambilTingkatKesulitan(): string
+    + ambilHotspot(): array
+    + ambilURLGambarUtama(): string
+    + ambilStatus(): string
+    --
+    ~ miliknya destinasi
+    ~ banyakKe hotspotTur
+    ~ banyakBanyuKe pengguna (M:N via pivot)
+}
+
+class HotspotTur {
+    - id: int
+    - turVirtual_id: int
+    - nama: string
+    - nomorUrutan: int
+    - deskripsi: string
+    - gambarpanorama: string
+    - posisiX: decimal
+    - posisiY: decimal
+    - posisiZ: decimal
+    - hotspot: array
+    - pandoAudio: string
+    --
+    + ambilPosisi(): array
+    + ambilURLPanorama(): string
+    + ambilHotspot(): array
+    + ambilURLAudio(): string
+    + ambilHotspotBerikutnya(): HotspotTur
+    + ambilHotspotSebelumnya(): HotspotTur
+    --
+    ~ miliknya turVirtual
+}
+
+class PengganaHotspotTur {
+    - id: int
+    - pengguna_id: int
+    - turVirtual_id: int
+    - persentaseSelesai: int
+    - posisiTerakhir: array
+    - jamDigunaKan: int
+    --
+    + tandaiSelesai(): void
+    + perbarhuiProgres(persentase): void
+    + simpanPosisiTerakhir(posisi): void
+    + ambilPersentaseSelesai(): float
+    --
+    ~ miliknya pengguna
+    ~ miliknya turVirtual
+}
+
+class KontenEdukasi {
+    - id: int
+    - destinasi_id: int
+    - judul: string
+    - slug: string
+    - tipe: string
+    - konten: string
+    - urlVideo: string
+    - urlJurnal: string
+    - gambarUtama: string
+    - status: string
+    - jumlahTampilan: int
+    - dikirimOleh_id: int
+    - divalidasiOleh_id: int
+    - statusValidasi: string
+    - catatanValidasi: string
+    --
+    + tambahJumlahTampilan(): void
+    + kirimUntukValidasi(): void
+    + setujui(catatan): void
+    + tolak(catatan): void
+    + terbitkan(): void
+    + ambilStatusValidasi(): string
+    + ambilURLGambarUtama(): string
+    + sudahDisetujui(): bool
+    + sedangMenunggu(): bool
+    + sudahDitolak(): bool
+    --
+    ~ miliknya destinasi
+    ~ miliknya pengguna (dikirim)
+    ~ miliknya pengguna (divalidasi)
+}
+
+class EventWisata {
+    - id: int
+    - destinasi_id: int
+    - pemangkuKepentingan_id: int
+    - judul: string
+    - deskripsi: string
+    - tanggalMulai: datetime
+    - tanggalSelesai: datetime
+    - lokasi: string
+    - status: string
+    - pesertaDiharapkan: int
+    - pesertaSebenarnya: int
+    - hasilAkhir: string
+    --
+    + ambilJumlahPeserta(): int
+    + perbarhuiJumlahPeserta(): void
+    + ambilStatus(): string
+    + sudahDatang(): bool
+    + sedangBerlangsung(): bool
+    + sudahSelesai(): bool
+    + ambilDurasi(): int
+    + ambilTanggalEvent(): array
+    --
+    ~ miliknya destinasi
+    ~ miliknya pemangkuKepentingan (pengguna)
+    ~ banyakKe pesertaEvent
+    ~ banyakBanyuKe pengguna (M:N via pivot)
+}
+
+class PesertaEvent {
+    - id: int
+    - pengguna_id: int
+    - eventWisata_id: int
+    - status: string
+    - terdaftarPada: timestamp
+    - verifikasiKehadiran: timestamp
+    --
+    + tandaiHadir(): void
+    + tandaiBatal(): void
+    + ambilStatus(): string
+    + sudahHadir(): bool
+    --
+    ~ miliknya pengguna
+    ~ miliknya eventWisata
+}
+
+class AktivitasKonservasi {
+    - id: int
+    - destinasi_id: int
+    - pemangkuKepentingan_id: int
+    - judul: string
+    - deskripsi: string
+    - kategori: string
+    - status: string
+    - tanggalMulai: datetime
+    - tanggalSelesai: datetime
+    - jumlahRelawan: int
+    - hasilAkhir: string
+    - gambar: string
+    --
+    + ambilJumlahRelawan(): int
+    + perbarhuiJumlahRelawan(): void
+    + ambilStatus(): string
+    + sudahDirencanakan(): bool
+    + sedangBerlangsung(): bool
+    + sudahSelesai(): bool
+    + ambilKategori(): string
+    + ambilURLGambar(): string
+    + hitungDampaK(): array
+    --
+    ~ miliknya destinasi
+    ~ miliknya pemangkuKepentingan (pengguna)
+    ~ banyakKe relawan
+    ~ banyakBanyuKe pengguna (M:N via pivot)
+}
+
+class Relawan {
+    - id: int
+    - pengguna_id: int
+    - aktivitasKonservasi_id: int
+    - status: string
+    - motivasi: string
+    - jamDikontribusikan: int
+    - catatanDampak: string
+    --
+    + catatJam(jam): void
+    + tandaiSelesai(): void
+    + tandaiDisetujui(): void
+    + ambilStatus(): string
+    + ambilTotalJam(): int
+    + ambilMotivasi(): string
+    --
+    ~ miliknya pengguna
+    ~ miliknya aktivitasKonservasi
+}
+
+class LaporanLingkungan {
+    - id: int
+    - destinasi_id: int
+    - pemangkuKepentingan_id: int
+    - tipeeLaporan: string
+    - deskripsi: string
+    - dampak: string
+    - tingkatKeparahan: string
+    - status: string
+    - gambar: string
+    - dilaporkanPada: datetime
+    - diselesaikanPada: datetime
+    - tindakanDilakukan: string
+    --
+    + ambilStatus(): string
+    + tandaiSedangDiselidiki(): void
+    + tandaiSelesai(tindakan): void
+    + ambilTingkatKeparahan(): string
+    + ambilURLGambar(): string
+    + ambilUmurLaporan(): int
+    + sudahDiselesaikan(): bool
+    --
+    ~ miliknya destinasi
+    ~ miliknya pemangkuKepentingan (pengguna)
+}
+
+' ====================================
+' RELASI 1:N (SATU KE BANYAK)
+' ====================================
+
+Destinasi "1" -- "*" Aset : "memiliki\n(destinasi_id)"
+Destinasi "1" -- "*" TurVirtual : "memiliki\n(destinasi_id)"
+Destinasi "1" -- "*" EventWisata : "menjadi tuan rumah\n(destinasi_id)"
+Destinasi "1" -- "*" AktivitasKonservasi : "memiliki\n(destinasi_id)"
+Destinasi "1" -- "*" KontenEdukasi : "terkait dengan\n(destinasi_id)"
+Destinasi "1" -- "*" LaporanLingkungan : "memiliki\n(destinasi_id)"
+
+TurVirtual "1" -- "*" HotspotTur : "berisi\n(turVirtual_id)"
+
+EventWisata "1" -- "*" PesertaEvent : "memiliki\n(eventWisata_id)"
+
+AktivitasKonservasi "1" -- "*" Relawan : "merekrut\n(aktivitasKonservasi_id)"
+
+' ====================================
+' RELASI N:1 (BANYAK KE SATU)
+' ====================================
+
+Aset "*" -- "1" Destinasi : "miliknya"
+TurVirtual "*" -- "1" Destinasi : "miliknya"
+HotspotTur "*" -- "1" TurVirtual : "miliknya"
+KontenEdukasi "*" -- "1" Destinasi : "miliknya"
+KontenEdukasi "*" -- "1" Pengguna : "dikirim oleh"
+KontenEdukasi "*" -- "1" Pengguna : "divalidasi oleh"
+EventWisata "*" -- "1" Destinasi : "miliknya"
+EventWisata "*" -- "1" Pengguna : "diselenggarakan oleh\n(pemangkuKepentingan)"
+PesertaEvent "*" -- "1" Pengguna : "miliknya"
+PesertaEvent "*" -- "1" EventWisata : "miliknya"
+AktivitasKonservasi "*" -- "1" Destinasi : "miliknya"
+AktivitasKonservasi "*" -- "1" Pengguna : "diselenggarakan oleh\n(pemangkuKepentingan)"
+Relawan "*" -- "1" Pengguna : "miliknya"
+Relawan "*" -- "1" AktivitasKonservasi : "miliknya"
+LaporanLingkungan "*" -- "1" Destinasi : "miliknya"
+LaporanLingkungan "*" -- "1" Pengguna : "dilaporkan oleh\n(pemangkuKepentingan)"
+
+' ====================================
+' RELASI M:N (BANYAK KE BANYAK VIA PIVOT)
+' ====================================
+
+Pengguna "M" -- "N" TurVirtual : "menyelesaikan\n(via PengganaHotspotTur)\nM:N"
+Pengguna "M" -- "N" EventWisata : "mengikuti\n(via PesertaEvent)\nM:N"
+Pengguna "M" -- "N" AktivitasKonservasi : "menjadi relawan di\n(via Relawan)\nM:N"
+
+' ====================================
+' TABEL PIVOT
+' ====================================
+
+TurVirtual -- PengganaHotspotTur : "berisi"
+Pengguna -- PengganaHotspotTur : "menyelesaikan"
+
+EventWisata -- PesertaEvent : "memiliki"
+Pengguna -- PesertaEvent : "mengikuti"
+
+AktivitasKonservasi -- Relawan : "merekrut"
+Pengguna -- Relawan : "berpartisipasi"
+
+' ====================================
+' CATATAN DOKUMENTASI
+' ====================================
+
+note right of Pengguna
+  **Kontrol Akses Berbasis Peran (RBAC)**
+  
+  peran: ["wisatawan", "admin", "pemangkuKepentingan"]
+  
+  Bisa memiliki multiple peran
+  dan setiap peran punya akses berbeda
+end note
+
+note right of TurVirtual
+  **Pengalaman 3D yang Mendalam**
+  
+  - Banyak hotspot tur
+  - Tingkat kesulitan
+  - Pelacakan penyelesaian per pengguna
+  - Analitik yang ditingkatkan
+end note
+
+note right of KontenEdukasi
+  **Sumber Daya Pembelajaran\ndengan Validasi**
+  
+  - Dikirim oleh pengguna/pemangkuKepentingan
+  - Divalidasi oleh admin
+  - Diterbitkan atau ditolak
+  - Tipe: Artikel, Video, Jurnal
+  
+  Alur kerja validasi
+end note
+
+note right of EventWisata
+  **Manajemen Acara**
+  
+  - Diselenggarakan oleh pemangkuKepentingan
+  - Pelacakan peserta
+  - Alur kerja status
+  - Pencatatan hasil
+  
+  Dukungan peserta berganda
+end note
+
+note right of AktivitasKonservasi
+  **Program Lingkungan**
+  
+  - Koordinasi relawan
+  - Pelacakan kemajuan
+  - Dokumentasi hasil
+  - Pengukuran dampak
+  
+  Kategori: Satwa Liar, Laut, Hutan, Pantai
+end note
+
+note right of LaporanLingkungan
+  **Pemantauan Lingkungan**
+  
+  - Jenis & tingkat keparahan laporan
+  - Alur kerja investigasi
+  - Pelacakan resolusi
+  - Dokumentasi tindakan
+  
+  Kritis untuk perlindungan lingkungan
+end note
+
+@enduml

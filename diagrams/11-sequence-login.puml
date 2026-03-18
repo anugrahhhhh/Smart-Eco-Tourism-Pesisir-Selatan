@@ -1,0 +1,93 @@
+@startuml Login_Sequence
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+
+actor "Tourist" as T
+participant "Login Controller" as LC
+participant "Auth Guard" as AG
+participant "User Model" as UM
+participant "Database" as DB
+participant "Session Manager" as SM
+
+T -> LC: POST /login (email, password)
+activate LC
+
+LC -> AG: Validate credentials
+activate AG
+
+AG -> UM: Find user by email
+activate UM
+
+UM -> DB: SELECT * FROM users WHERE email=?
+activate DB
+DB --> UM: User record (hashed password)
+deactivate DB
+
+UM --> AG: User object
+deactivate UM
+
+AG -> AG: Hash input password
+AG -> AG: Compare hashes
+note right of AG
+  Using bcrypt comparison
+  to validate password
+end note
+
+alt Password Invalid
+  AG --> LC: Invalid credentials error
+  deactivate AG
+  LC --> T: 401 Unauthorized\n(Email or password incorrect)
+  deactivate LC
+else Password Valid
+  AG -> AG: Check user role
+  AG -> AG: Get role from user.roles
+  
+  alt Admin User
+    AG --> LC: Admin authenticated
+  else Stakeholder User
+    AG --> LC: Stakeholder authenticated
+  else Tourist User
+    AG --> LC: Tourist authenticated
+  end
+  
+  deactivate AG
+  
+  LC -> SM: Create session
+  activate SM
+  
+  SM -> SM: Generate session ID
+  SM -> DB: Store session data
+  activate DB
+  note right of DB
+    Store: user_id, role, 
+    created_at, expires_at
+  end note
+  DB --> SM: Session stored
+  deactivate DB
+  
+  SM --> LC: Session created successfully
+  deactivate SM
+  
+  LC -> LC: Set session cookie
+  note right of LC
+    Set HttpOnly, Secure cookies
+    for session management
+  end note
+  
+  LC --> T: 302 Redirect to dashboard
+  note right of T
+    Redirect target depends on role:
+    - Admin: /admin/dashboard
+    - Tourist: /dashboard
+    - Stakeholder: /stakeholder/dashboard
+  end note
+  
+  deactivate LC
+  
+  T -> T: Navigate to dashboard
+end
+
+@enduml

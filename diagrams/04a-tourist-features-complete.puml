@@ -1,0 +1,274 @@
+@startuml Tourist Features Complete
+!define DIRECTION top to bottom
+!include https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v14.0/dist/Networking.puml
+!include https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v14.0/dist/Database.puml
+
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #E8F4F8
+skinparam classBorderColor #0277BD
+skinparam arrowColor #0277BD
+skinparam fontName Arial
+skinparam fontSize 11
+
+title Tourist Features - Complete Use Case Diagram\nWisatawan (Turis) - Fitur Lengkap
+
+' ============================================
+' ACTOR
+' ============================================
+:Wisatawan: as tourist
+
+' ============================================
+' AUTHENTICATION
+' ============================================
+rectangle "🔐 AUTENTIKASI" {
+    (Daftar Akun) as uc_register
+    (Masuk dengan Email/Password) as uc_login
+    (Masuk dengan Google OAuth) as uc_google
+    (Reset Password) as uc_reset_pwd
+    (Keluar dari Sistem) as uc_logout
+}
+
+' ============================================
+' EXPLORATION & DISCOVERY
+' ============================================
+rectangle "🌍 PENJELAJAHAN & DISCOVERY" {
+    rectangle "Jelajahi Destinasi" {
+        (Lihat Daftar Destinasi) as uc_browse_dest
+        (Cari Destinasi) as uc_search_dest
+        (Filter Destinasi) as uc_filter_dest
+        (Urutkan Destinasi) as uc_sort_dest
+    }
+    
+    rectangle "Detail Destinasi" {
+        (Lihat Detail Lengkap) as uc_view_dest_detail
+        (Lihat Galeri Gambar) as uc_view_gallery
+        (Lihat Lokasi di Peta) as uc_view_map_dest
+    }
+}
+
+' ============================================
+' VIRTUAL TOURS
+' ============================================
+rectangle "🎮 TUR VIRTUAL 3D" {
+    rectangle "Pengalaman Tur" {
+        (Mulai Tur Virtual) as uc_start_tour
+        (Muat Model 3D) as uc_load_3d
+        (Navigasi 360°) as uc_navigate_360
+        (Zoom In/Out) as uc_zoom
+    }
+    
+    rectangle "Interaksi Tur" {
+        (Klik Hotspot) as uc_click_hotspot
+        (Dengarkan Narasi) as uc_listen_audio
+        (Lihat Info Tour Spot) as uc_view_hotspot_info
+        (Tandai Selesai) as uc_mark_complete
+    }
+}
+
+' ============================================
+' EDUCATIONAL CONTENT
+' ============================================
+rectangle "📚 KONTEN EDUKATIF" {
+    rectangle "Browsing Konten" {
+        (Lihat Daftar Konten) as uc_view_edu_list
+        (Filter Konten) as uc_filter_edu
+        (Cari Konten) as uc_search_edu
+    }
+    
+    rectangle "Konsumsi Konten" {
+        (Baca Artikel) as uc_read_article
+        (Tonton Video) as uc_watch_video
+        (Akses Konten Interaktif) as uc_interactive_content
+        (Lihat Progress Belajar) as uc_learning_progress
+    }
+}
+
+' ============================================
+' EVENTS & ACTIVITIES
+' ============================================
+rectangle "🎪 ACARA & AKTIVITAS" {
+    rectangle "Acara Wisata" {
+        (Jelajahi Acara) as uc_browse_events
+        (Lihat Detail Acara) as uc_view_event_detail
+        (Daftar untuk Acara) as uc_register_event
+        (Lihat Acara Terdaftar) as uc_view_my_events
+    }
+    
+    rectangle "Aktivitas Konservasi" {
+        (Jelajahi Aktivitas) as uc_browse_activities
+        (Lihat Detail Aktivitas) as uc_view_activity_detail
+        (Daftar sebagai Relawan) as uc_register_volunteer
+        (Lihat Relawan Terdaftar) as uc_view_my_volunteer
+    }
+}
+
+' ============================================
+' ENVIRONMENTAL REPORTS
+' ============================================
+rectangle "🌱 LAPORAN LINGKUNGAN" {
+    (Lihat Daftar Laporan) as uc_view_reports_list
+    (Lihat Detail Laporan) as uc_view_report_detail
+    (Filter Laporan per Destinasi) as uc_filter_reports
+}
+
+' ============================================
+' PERSONAL DASHBOARD
+' ============================================
+rectangle "👤 DASBOR PERSONAL" {
+    rectangle "Profil & Pengaturan" {
+        (Lihat Dasbor Wisatawan) as uc_view_dashboard
+        (Lihat Profil Saya) as uc_view_profile
+        (Perbarui Profil) as uc_update_profile
+        (Ganti Avatar) as uc_change_avatar
+    }
+    
+    rectangle "Riwayat & Pencapaian" {
+        (Lihat Riwayat Tur) as uc_tour_history
+        (Lihat Riwayat Acara) as uc_event_history
+        (Lihat Riwayat Relawan) as uc_volunteer_history
+        (Lihat Lencana/Sertifikat) as uc_view_badges
+    }
+}
+
+' ============================================
+' INTERACTIVE MAP
+' ============================================
+rectangle "🗺️ PETA INTERAKTIF" {
+    (Buka Peta Interaktif) as uc_open_map
+    (Zoom/Pan Peta) as uc_map_navigation
+    (Klik Penanda Destinasi) as uc_click_marker
+    (Lihat Info Popup) as uc_view_popup
+}
+
+' ============================================
+' SHARED FEATURES
+' ============================================
+rectangle "🔄 FITUR BERSAMA" {
+    (Search Global) as uc_search_global
+    (Filter & Sort) as uc_filter_sort
+    (Terima Notifikasi) as uc_notifications
+    (Responsive Design) as uc_responsive
+    (Error Handling) as uc_error_handling
+}
+
+' ============================================
+' RELATIONSHIPS - Authentication
+' ============================================
+tourist --> uc_register : register
+tourist --> uc_login : login
+tourist --> uc_google : oauth login
+uc_register ..|> uc_login : <<include>>
+uc_login ..|> uc_browse_dest : <<include>>
+
+' ============================================
+' RELATIONSHIPS - Exploration
+' ============================================
+tourist --> uc_browse_dest : browse
+uc_browse_dest --> uc_search_dest : <<include>>
+uc_browse_dest --> uc_filter_dest : <<include>>
+uc_browse_dest --> uc_sort_dest : <<include>>
+uc_browse_dest --> uc_view_dest_detail : navigate
+uc_view_dest_detail --> uc_view_gallery : <<include>>
+uc_view_dest_detail --> uc_view_map_dest : <<include>>
+
+' ============================================
+' RELATIONSHIPS - Virtual Tours
+' ============================================
+tourist --> uc_start_tour : experience
+uc_start_tour --> uc_load_3d : <<include>>
+uc_start_tour --> uc_navigate_360 : <<include>>
+uc_start_tour --> uc_zoom : <<include>>
+uc_start_tour --> uc_click_hotspot : <<extend>>
+uc_click_hotspot --> uc_view_hotspot_info : <<include>>
+uc_start_tour --> uc_listen_audio : <<extend>>
+uc_start_tour --> uc_mark_complete : finalize
+
+' ============================================
+' RELATIONSHIPS - Educational Content
+' ============================================
+tourist --> uc_view_edu_list : learn
+uc_view_edu_list --> uc_filter_edu : <<include>>
+uc_view_edu_list --> uc_search_edu : <<include>>
+uc_view_edu_list --> uc_read_article : access
+uc_view_edu_list --> uc_watch_video : access
+uc_view_edu_list --> uc_interactive_content : access
+
+' ============================================
+' RELATIONSHIPS - Events & Activities
+' ============================================
+tourist --> uc_browse_events : participate
+tourist --> uc_browse_activities : volunteer
+uc_browse_events --> uc_view_event_detail : select
+uc_view_event_detail --> uc_register_event : action
+uc_register_event --> uc_view_my_events : <<include>>
+
+uc_browse_activities --> uc_view_activity_detail : select
+uc_view_activity_detail --> uc_register_volunteer : action
+uc_register_volunteer --> uc_view_my_volunteer : <<include>>
+
+' ============================================
+' RELATIONSHIPS - Environmental Reports
+' ============================================
+tourist --> uc_view_reports_list : monitor
+uc_view_reports_list --> uc_filter_reports : <<include>>
+uc_view_reports_list --> uc_view_report_detail : access
+
+' ============================================
+' RELATIONSHIPS - Personal Dashboard
+' ============================================
+tourist --> uc_view_dashboard : manage profile
+uc_view_dashboard --> uc_view_profile : <<include>>
+uc_view_dashboard --> uc_tour_history : <<include>>
+uc_view_dashboard --> uc_event_history : <<include>>
+uc_view_dashboard --> uc_volunteer_history : <<include>>
+uc_view_dashboard --> uc_view_badges : <<include>>
+uc_view_profile --> uc_update_profile : edit
+uc_update_profile --> uc_change_avatar : <<extend>>
+
+' ============================================
+' RELATIONSHIPS - Map
+' ============================================
+tourist --> uc_open_map : discover
+uc_open_map --> uc_map_navigation : <<include>>
+uc_open_map --> uc_click_marker : <<include>>
+uc_click_marker --> uc_view_popup : <<include>>
+
+' ============================================
+' RELATIONSHIPS - Shared Features
+' ============================================
+uc_browse_dest --> uc_search_global : <<extend>>
+uc_browse_dest --> uc_filter_sort : <<extend>>
+uc_browse_events --> uc_search_global : <<extend>>
+uc_browse_activities --> uc_search_global : <<extend>>
+uc_view_edu_list --> uc_filter_sort : <<extend>>
+uc_view_reports_list --> uc_filter_sort : <<extend>>
+
+uc_register_event --> uc_notifications : <<include>>
+uc_register_volunteer --> uc_notifications : <<include>>
+uc_mark_complete --> uc_notifications : <<include>>
+
+uc_view_dashboard --> uc_responsive : <<extend>>
+uc_view_profile --> uc_responsive : <<extend>>
+uc_browse_dest --> uc_error_handling : <<extend>>
+
+' ============================================
+' LEGEND
+' ============================================
+note bottom
+  🟢 Authentication: Green - Must complete before other features
+  🔵 Exploration: Blue - Core feature for discovering destinations
+  🎮 Virtual Tours: Purple - Interactive 3D experience
+  📚 Educational: Orange - Learning resources
+  🎪 Events: Pink - Participation & volunteer opportunities
+  🌱 Reports: Brown - Environmental monitoring
+  👤 Personal: Gray - User profile & history
+  🗺️ Map: Teal - Interactive discovery map
+  
+  Legend:
+  ➝ actor uses/accesses feature
+  ➡️ <<include>> - mandatory flow
+  ➡️ <<extend>> - optional/conditional flow
+  ➡️ <<<<extend>> >> - alternative scenario
+end note
+
+@enduml

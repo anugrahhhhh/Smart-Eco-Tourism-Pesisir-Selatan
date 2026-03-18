@@ -1,0 +1,522 @@
+@startuml Smart_Ecotourism_Comprehensive_System
+!define DIRECTION top to bottom
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #E8F4F8
+skinparam classBorderColor #004B7A
+skinparam arrowColor #004B7A
+skinparam fontName Arial
+
+' ============================================
+' ACTORS
+' ============================================
+actor "🌍 Tourist/Traveler" as Tourist
+actor "👨‍💼 Admin/Manager" as Admin
+actor "🤝 Stakeholder\n(NGO/Operator)" as Stakeholder
+actor "📧 Email Service" as EmailService
+actor "🔐 Google OAuth" as GoogleOAuth
+actor "🗺️ Map Service" as MapService
+actor "🎬 3D Engine\n(A-Frame/Three.js)" as RenderEngine
+
+' ============================================
+' MAIN SYSTEM RECTANGLE
+' ============================================
+rectangle "🌿 SMART ECOTOURISM SYSTEM" {
+    
+    ' ============================================
+    ' AUTHENTICATION & SECURITY LAYER
+    ' ============================================
+    package "🔐 AUTHENTICATION & AUTHORIZATION" {
+        usecase "UC-1.1: Tourist Registration" as UC_REG_TOURIST
+        usecase "UC-1.2: User Login\n(Tourist/Admin/Stakeholder)" as UC_LOGIN
+        usecase "UC-1.3: Google OAuth Login" as UC_GOOGLE_LOGIN
+        usecase "UC-1.4: Logout" as UC_LOGOUT
+        usecase "UC-1.5: Reset Password" as UC_RESET_PWD
+        usecase "Validate Credentials" as OP_VALIDATE_CREDS
+        usecase "Hash Password (bcrypt)" as OP_HASH_PWD
+        usecase "Generate Session Token" as OP_GEN_TOKEN
+        usecase "Check User Role" as OP_CHECK_ROLE
+        usecase "Verify OAuth Token" as OP_VERIFY_OAUTH
+    }
+    
+    ' ============================================
+    ' ADMIN MANAGEMENT SECTION
+    ' ============================================
+    package "👨‍💼 ADMIN DASHBOARD & CONTENT MANAGEMENT" {
+        usecase "UC-2.1: View Admin Dashboard" as UC_ADMIN_DASH
+        
+        package "🏖️ Destination Management" {
+            usecase "UC-2.2: Manage Destinations" as UC_MANAGE_DEST
+            usecase "  • Create Destination" as UC_CREATE_DEST
+            usecase "  • Edit Destination" as UC_EDIT_DEST
+            usecase "  • Delete Destination" as UC_DELETE_DEST
+            usecase "  • View Destination List" as UC_LIST_DEST
+        }
+        
+        package "🎬 Virtual Tour Management" {
+            usecase "UC-2.3: Manage Virtual Tours" as UC_MANAGE_TOURS
+            usecase "  • Create Virtual Tour" as UC_CREATE_TOUR
+            usecase "  • Edit Virtual Tour" as UC_EDIT_TOUR
+            usecase "  • Delete Virtual Tour" as UC_DELETE_TOUR
+            usecase "  • Upload 3D Models" as UC_UPLOAD_3D
+        }
+        
+        package "📚 Educational Content" {
+            usecase "UC-2.4: Manage Educational Content" as UC_MANAGE_EDU
+            usecase "  • Create Content" as UC_CREATE_EDU
+            usecase "  • Edit Content" as UC_EDIT_EDU
+            usecase "  • Delete Content" as UC_DELETE_EDU
+            usecase "  • Assign to Destinations" as UC_ASSIGN_EDU
+        }
+        
+        package "👥 User Management" {
+            usecase "UC-2.5: Manage Users" as UC_MANAGE_USERS
+            usecase "  • View User List" as UC_VIEW_USERS
+            usecase "  • Edit User Roles" as UC_EDIT_ROLES
+            usecase "  • Deactivate Users" as UC_DEACTIVATE_USER
+            usecase "  • View User Activity" as UC_VIEW_USER_ACT
+        }
+        
+        usecase "View Dashboard Statistics" as OP_VIEW_STATS
+        usecase "Generate Slug" as OP_GEN_SLUG
+        usecase "Upload & Process Images" as OP_PROCESS_IMG
+    }
+    
+    ' ============================================
+    ' TOURIST MAIN FEATURES
+    ' ============================================
+    package "🌍 TOURIST FEATURES - EXPLORATION" {
+        usecase "UC-3.1: Browse Destinations" as UC_BROWSE_DEST
+        usecase "  • View Destination List" as UC_VIEW_DEST_LIST
+        usecase "  • Search Destinations" as UC_SEARCH_DEST
+        usecase "  • Filter by Category" as UC_FILTER_DEST
+        usecase "  • Sort Results" as UC_SORT_DEST
+        
+        usecase "UC-3.2: View Destination Detail" as UC_VIEW_DEST_DETAIL
+        usecase "  • View Gallery Images" as UC_VIEW_IMAGES
+        usecase "  • Check Location on Map" as UC_VIEW_LOCATION
+        usecase "  • View Related Events" as UC_VIEW_EVENTS_DEST
+        usecase "  • View Related Activities" as UC_VIEW_ACT_DEST
+        
+        usecase "UC-3.3: Experience Virtual Tour" as UC_VIRT_TOUR
+        usecase "  • Load 3D Model" as UC_LOAD_3D
+        usecase "  • Navigate 360° View" as UC_NAVIGATE_360
+        usecase "  • Interact with Hotspots" as UC_HOTSPOTS
+        usecase "  • Mark as Complete" as UC_MARK_COMPLETE
+        usecase "  • Track Progress" as UC_TRACK_PROGRESS
+        
+        usecase "UC-3.4: View Educational Content" as UC_VIEW_EDU
+        usecase "  • Read Articles" as UC_READ_ARTICLES
+        usecase "  • Watch Videos" as UC_WATCH_VIDEOS
+        usecase "  • Filter by Category" as UC_FILTER_EDU
+        usecase "  • Share Content" as UC_SHARE_CONTENT
+        
+        usecase "UC-3.8: Interactive Map" as UC_INTERACTIVE_MAP
+        usecase "  • Display Map" as UC_DISPLAY_MAP
+        usecase "  • Show Destination Markers" as UC_SHOW_MARKERS
+        usecase "  • Filter by Location" as UC_FILTER_MARKERS
+        usecase "  • Click to View Details" as UC_CLICK_DETAIL
+        
+        usecase "Increment View Count" as OP_INC_VIEW
+        usecase "Calculate Completion %" as OP_CALC_COMPLETION
+    }
+    
+    ' ============================================
+    ' TOURIST EVENT & ACTIVITY FEATURES
+    ' ============================================
+    package "🎉 TOURIST FEATURES - ENGAGEMENT" {
+        usecase "UC-3.5: Register for Events" as UC_REG_EVENT
+        usecase "  • View Event List" as UC_VIEW_EVENT_LIST
+        usecase "  • View Event Detail" as UC_VIEW_EVENT_DETAIL
+        usecase "  • Submit Registration" as UC_SUBMIT_REG_EVENT
+        usecase "  • Get Confirmation" as UC_CONFIRM_EVENT
+        usecase "  • View Registered Events" as UC_VIEW_REG_EVENTS
+        
+        usecase "UC-3.6: Volunteer for Activities" as UC_VOLUNTEER_ACT
+        usecase "  • View Activity List" as UC_VIEW_ACT_LIST
+        usecase "  • View Activity Detail" as UC_VIEW_ACT_DETAIL
+        usecase "  • Register as Volunteer" as UC_REG_VOLUNTEER
+        usecase "  • Get Confirmation" as UC_CONFIRM_VOLUNTEER
+        usecase "  • View Volunteer Activities" as UC_VIEW_VOL_ACT
+        
+        usecase "UC-3.7: View Environmental Reports" as UC_VIEW_REPORTS
+        usecase "  • List Reports" as UC_LIST_REPORTS
+        usecase "  • View Report Detail" as UC_VIEW_REPORT_DETAIL
+        usecase "  • View Evidence Photos" as UC_VIEW_EVIDENCE
+        
+        usecase "Generate Notifications" as OP_GEN_NOTIF
+        usecase "Validate Capacity" as OP_VALIDATE_CAP
+        usecase "Check Duplicate Registration" as OP_CHECK_DUP
+    }
+    
+    ' ============================================
+    ' TOURIST PERSONAL FEATURES
+    ' ============================================
+    package "👤 TOURIST FEATURES - PERSONAL" {
+        usecase "UC-3.9: Tourist Dashboard" as UC_TOURIST_DASH
+        usecase "  • View Profile" as UC_VIEW_PROFILE
+        usecase "  • Tour Completion History" as UC_TOUR_HISTORY
+        usecase "  • Event Registration History" as UC_EVENT_HISTORY
+        usecase "  • Activity Participation History" as UC_ACT_HISTORY
+        usecase "  • View Achievements & Badges" as UC_VIEW_BADGES
+        
+        usecase "UC-3.10: Update Profile" as UC_UPDATE_PROFILE
+        usecase "  • Edit Personal Info" as UC_EDIT_INFO
+        usecase "  • Change Avatar" as UC_CHANGE_AVATAR
+        usecase "  • Validate Changes" as UC_VALIDATE_CHANGES
+    }
+    
+    ' ============================================
+    ' STAKEHOLDER MANAGEMENT FEATURES
+    ' ============================================
+    package "🤝 STAKEHOLDER FEATURES - OPERATIONS" {
+        usecase "UC-4.1: Stakeholder Dashboard" as UC_STAKEHOLDER_DASH
+        usecase "  • View Statistics" as UC_STAKE_VIEW_STATS
+        usecase "  • Recent Activities" as UC_STAKE_RECENT
+        usecase "  • Pending Validations" as UC_STAKE_PENDING
+        
+        package "📅 Event Management" {
+            usecase "UC-4.2: Create Event" as UC_CREATE_EVENT
+            usecase "  • Fill Event Form" as UC_FILL_EVENT_FORM
+            usecase "  • Select Destination" as UC_SELECT_DEST_EVENT
+            usecase "  • Set Date & Time" as UC_SET_DATE_EVENT
+            usecase "  • Submit for Validation" as UC_SUBMIT_EVENT
+            
+            usecase "UC-4.3: Edit Event" as UC_EDIT_EVENT
+            usecase "  • Update Event Info" as UC_UPDATE_EVENT_INFO
+            usecase "  • Notify Participants" as UC_NOTIFY_PART
+            
+            usecase "UC-4.4: Delete Event" as UC_DELETE_EVENT
+            usecase "  • Cancel Event" as UC_CANCEL_EVENT
+        }
+        
+        package "🌱 Activity Management" {
+            usecase "UC-4.5: Create Activity" as UC_CREATE_ACTIVITY
+            usecase "  • Fill Activity Form" as UC_FILL_ACT_FORM
+            usecase "  • Select Category" as UC_SELECT_CAT
+            usecase "  • Set Goals" as UC_SET_GOALS
+            usecase "  • Upload Images" as UC_UPLOAD_ACT_IMG
+            usecase "  • Submit for Validation" as UC_SUBMIT_ACTIVITY
+            
+            usecase "UC-4.6: Update Activity Progress" as UC_UPDATE_ACT
+            usecase "  • Complete Activity" as UC_COMPLETE_ACT
+            usecase "  • Add Results" as UC_ADD_RESULTS
+            usecase "  • Upload Evidence" as UC_UPLOAD_EVIDENCE
+            usecase "  • Notify Volunteers" as UC_NOTIFY_VOL
+        }
+        
+        package "📊 Reporting" {
+            usecase "UC-4.7: Create Report" as UC_CREATE_REPORT
+            usecase "  • Select Destination" as UC_SELECT_DEST_REPORT
+            usecase "  • Report Observations" as UC_REPORT_OBS
+            usecase "  • Set Status" as UC_SET_REPORT_STATUS
+            usecase "  • Upload Evidence" as UC_UPLOAD_REPORT_PHOTO
+            usecase "  • Publish Report" as UC_PUBLISH_REPORT
+            
+            usecase "UC-4.8: Manage Destinations" as UC_MANAGE_DEST_STAKE
+            usecase "  • View Related Destinations" as UC_VIEW_REL_DEST
+            usecase "  • Request Updates" as UC_REQUEST_UPD
+            usecase "  • Suggest Features" as UC_SUGGEST_FEAT
+        }
+    }
+    
+    ' ============================================
+    ' STAKEHOLDER VALIDATION & EXPORT
+    ' ============================================
+    package "✅ STAKEHOLDER FEATURES - VALIDATION & EXPORT" {
+        usecase "UC-4.9: Content Validation" as UC_VALIDATION
+        usecase "  • View Pending Content" as UC_VIEW_PENDING
+        usecase "  • Review Content" as UC_REVIEW_CONTENT
+        usecase "  • Approve Content" as UC_APPROVE_CONTENT
+        usecase "  • Reject Content" as UC_REJECT_CONTENT
+        usecase "  • Request Changes" as UC_REQUEST_CHANGES
+        usecase "  • Send Feedback" as UC_SEND_FEEDBACK
+        
+        usecase "UC-4.10: Validation History" as UC_VALIDATION_HIST
+        usecase "  • View Approved Items" as UC_VIEW_APPROVED
+        usecase "  • View Rejected Items" as UC_VIEW_REJECTED
+        usecase "  • Filter by Date" as UC_FILTER_DATE
+        usecase "  • Filter by Type" as UC_FILTER_TYPE
+        
+        usecase "UC-4.11: Export Reports" as UC_EXPORT
+        usecase "  • Export Events" as UC_EXPORT_EVENTS
+        usecase "  • Export Activities" as UC_EXPORT_ACT
+        usecase "  • Export Reports" as UC_EXPORT_REPORTS
+        usecase "  • Select Filters" as UC_SELECT_FILTERS
+        usecase "  • Generate File" as UC_GEN_FILE
+        
+        usecase "Update Content Status" as OP_UPDATE_STATUS
+        usecase "Generate PDF/Excel" as OP_GEN_FILE_FORMAT
+    }
+    
+    ' ============================================
+    ' SHARED CROSS-PLATFORM FEATURES
+    ' ============================================
+    package "🌐 SHARED FEATURES - ALL USERS" {
+        usecase "UC-5.1: Global Search" as UC_SEARCH
+        usecase "  • Search Destinations" as UC_SEARCH_DEST_GLB
+        usecase "  • Search Events" as UC_SEARCH_EVENTS
+        usecase "  • Search Activities" as UC_SEARCH_ACT
+        usecase "  • Search Content" as UC_SEARCH_CONTENT
+        usecase "  • Display Results" as UC_DISPLAY_RESULTS
+        usecase "  • Relevance Scoring" as UC_RELEVANCE_SCORE
+        
+        usecase "UC-5.2: Advanced Filter & Sort" as UC_FILTER_SORT
+        usecase "  • Filter by Location" as UC_FILTER_LOC
+        usecase "  • Filter by Category" as UC_FILTER_CAT
+        usecase "  • Filter by Status" as UC_FILTER_STATUS
+        usecase "  • Sort by Multiple Fields" as UC_SORT_FIELDS
+        usecase "  • Apply Filters" as UC_APPLY_FILTER
+        
+        usecase "UC-5.3: Notification System" as UC_NOTIFICATIONS
+        usecase "  • In-App Notifications" as UC_INAPP_NOTIF
+        usecase "  • Email Notifications" as UC_EMAIL_NOTIF
+        usecase "  • Notification Preferences" as UC_NOTIF_PREF
+        usecase "  • Mark as Read" as UC_MARK_READ
+        usecase "  • Delete Notifications" as UC_DEL_NOTIF
+        
+        usecase "UC-5.4: Responsive Design" as UC_RESPONSIVE
+        usecase "  • Desktop Layout" as UC_DESKTOP
+        usecase "  • Tablet Layout" as UC_TABLET
+        usecase "  • Mobile Layout" as UC_MOBILE
+        usecase "  • Touch-Friendly UI" as UC_TOUCH_UI
+        usecase "  • Image Optimization" as UC_IMG_OPT
+        
+        usecase "UC-5.5: Error Handling" as UC_ERROR_HANDLING
+        usecase "  • Input Validation" as UC_INPUT_VALID
+        usecase "  • Server Error Handling" as UC_SERVER_ERROR
+        usecase "  • Display Error Messages" as UC_DISPLAY_ERROR
+        usecase "  • Error Logging" as UC_LOG_ERROR
+        
+        usecase "Queue Notification" as OP_QUEUE_NOTIF
+        usecase "Cache Management" as OP_CACHE_MGT
+        usecase "Pagination" as OP_PAGINATION
+    }
+    
+    ' ============================================
+    ' RELATIONSHIPS & DEPENDENCIES
+    ' ============================================
+    
+    ' Authentication relationships
+    UC_REG_TOURIST --> OP_HASH_PWD : includes
+    UC_LOGIN --> OP_VALIDATE_CREDS : includes
+    UC_LOGIN --> OP_CHECK_ROLE : includes
+    UC_LOGIN --> OP_GEN_TOKEN : includes
+    UC_GOOGLE_LOGIN --> OP_VERIFY_OAUTH : includes
+    UC_GOOGLE_LOGIN --> OP_GEN_TOKEN : includes
+    UC_RESET_PWD --> OP_HASH_PWD : includes
+    UC_LOGOUT --> OP_GEN_TOKEN : removes
+    
+    ' Admin relationships
+    UC_ADMIN_DASH --> OP_VIEW_STATS : includes
+    UC_MANAGE_DEST --> UC_CREATE_DEST : includes
+    UC_MANAGE_DEST --> UC_EDIT_DEST : includes
+    UC_MANAGE_DEST --> UC_DELETE_DEST : includes
+    UC_MANAGE_DEST --> UC_LIST_DEST : includes
+    UC_CREATE_DEST --> OP_GEN_SLUG : includes
+    UC_CREATE_DEST --> OP_PROCESS_IMG : includes
+    UC_MANAGE_TOURS --> UC_CREATE_TOUR : includes
+    UC_MANAGE_TOURS --> UC_UPLOAD_3D : includes
+    UC_MANAGE_EDU --> UC_CREATE_EDU : includes
+    UC_MANAGE_EDU --> UC_ASSIGN_EDU : includes
+    UC_MANAGE_USERS --> UC_VIEW_USERS : includes
+    UC_MANAGE_USERS --> UC_EDIT_ROLES : includes
+    
+    ' Tourist exploration relationships
+    UC_BROWSE_DEST --> UC_VIEW_DEST_LIST : includes
+    UC_BROWSE_DEST --> UC_SEARCH_DEST : includes
+    UC_BROWSE_DEST --> UC_FILTER_DEST : includes
+    UC_BROWSE_DEST --> UC_SORT_DEST : includes
+    UC_VIEW_DEST_DETAIL --> UC_VIEW_IMAGES : includes
+    UC_VIEW_DEST_DETAIL --> UC_VIEW_LOCATION : includes
+    UC_VIEW_DEST_DETAIL --> UC_VIEW_EVENTS_DEST : includes
+    UC_VIEW_DEST_DETAIL --> OP_INC_VIEW : includes
+    UC_VIRT_TOUR --> UC_LOAD_3D : includes
+    UC_VIRT_TOUR --> UC_NAVIGATE_360 : includes
+    UC_VIRT_TOUR --> UC_HOTSPOTS : includes
+    UC_VIRT_TOUR --> UC_MARK_COMPLETE : includes
+    UC_VIRT_TOUR --> UC_TRACK_PROGRESS : includes
+    UC_VIRT_TOUR --> OP_CALC_COMPLETION : includes
+    UC_VIEW_EDU --> UC_READ_ARTICLES : includes
+    UC_VIEW_EDU --> UC_WATCH_VIDEOS : includes
+    UC_VIEW_EDU --> UC_SHARE_CONTENT : includes
+    UC_INTERACTIVE_MAP --> UC_DISPLAY_MAP : includes
+    UC_INTERACTIVE_MAP --> UC_SHOW_MARKERS : includes
+    
+    ' Tourist engagement relationships
+    UC_REG_EVENT --> UC_VIEW_EVENT_LIST : includes
+    UC_REG_EVENT --> UC_VIEW_EVENT_DETAIL : includes
+    UC_REG_EVENT --> UC_SUBMIT_REG_EVENT : includes
+    UC_REG_EVENT --> UC_CONFIRM_EVENT : includes
+    UC_REG_EVENT --> OP_VALIDATE_CAP : includes
+    UC_REG_EVENT --> OP_CHECK_DUP : includes
+    UC_REG_EVENT --> OP_GEN_NOTIF : includes
+    UC_VOLUNTEER_ACT --> UC_VIEW_ACT_LIST : includes
+    UC_VOLUNTEER_ACT --> UC_VIEW_ACT_DETAIL : includes
+    UC_VOLUNTEER_ACT --> UC_REG_VOLUNTEER : includes
+    UC_VOLUNTEER_ACT --> OP_GEN_NOTIF : includes
+    UC_VIEW_REPORTS --> UC_LIST_REPORTS : includes
+    UC_VIEW_REPORTS --> UC_VIEW_REPORT_DETAIL : includes
+    UC_VIEW_REPORTS --> UC_VIEW_EVIDENCE : includes
+    
+    ' Tourist personal relationships
+    UC_TOURIST_DASH --> UC_VIEW_PROFILE : includes
+    UC_TOURIST_DASH --> UC_TOUR_HISTORY : includes
+    UC_TOURIST_DASH --> UC_EVENT_HISTORY : includes
+    UC_TOURIST_DASH --> UC_VIEW_BADGES : includes
+    UC_UPDATE_PROFILE --> UC_EDIT_INFO : includes
+    UC_UPDATE_PROFILE --> UC_CHANGE_AVATAR : includes
+    UC_UPDATE_PROFILE --> UC_VALIDATE_CHANGES : includes
+    
+    ' Stakeholder relationships
+    UC_STAKEHOLDER_DASH --> UC_STAKE_VIEW_STATS : includes
+    UC_STAKEHOLDER_DASH --> UC_STAKE_PENDING : includes
+    UC_CREATE_EVENT --> UC_FILL_EVENT_FORM : includes
+    UC_CREATE_EVENT --> UC_SUBMIT_EVENT : includes
+    UC_SUBMIT_EVENT --> OP_UPDATE_STATUS : includes
+    UC_SUBMIT_EVENT --> OP_GEN_NOTIF : includes
+    UC_EDIT_EVENT --> UC_UPDATE_EVENT_INFO : includes
+    UC_EDIT_EVENT --> UC_NOTIFY_PART : includes
+    UC_DELETE_EVENT --> UC_NOTIFY_PART : includes
+    UC_CREATE_ACTIVITY --> UC_FILL_ACT_FORM : includes
+    UC_CREATE_ACTIVITY --> UC_SUBMIT_ACTIVITY : includes
+    UC_UPDATE_ACT --> UC_COMPLETE_ACT : includes
+    UC_UPDATE_ACT --> UC_ADD_RESULTS : includes
+    UC_UPDATE_ACT --> UC_NOTIFY_VOL : includes
+    UC_CREATE_REPORT --> UC_REPORT_OBS : includes
+    UC_CREATE_REPORT --> UC_PUBLISH_REPORT : includes
+    UC_MANAGE_DEST_STAKE --> UC_VIEW_REL_DEST : includes
+    UC_VALIDATION --> UC_VIEW_PENDING : includes
+    UC_VALIDATION --> UC_REVIEW_CONTENT : includes
+    UC_VALIDATION --> UC_APPROVE_CONTENT : includes
+    UC_VALIDATION --> UC_REJECT_CONTENT : includes
+    UC_VALIDATION --> UC_REQUEST_CHANGES : includes
+    UC_APPROVE_CONTENT --> UC_SEND_FEEDBACK : includes
+    UC_APPROVE_CONTENT --> OP_UPDATE_STATUS : includes
+    UC_APPROVE_CONTENT --> OP_GEN_NOTIF : includes
+    UC_REJECT_CONTENT --> UC_SEND_FEEDBACK : includes
+    UC_REJECT_CONTENT --> OP_GEN_NOTIF : includes
+    UC_VALIDATION_HIST --> UC_VIEW_APPROVED : includes
+    UC_VALIDATION_HIST --> UC_VIEW_REJECTED : includes
+    UC_EXPORT --> UC_EXPORT_EVENTS : includes
+    UC_EXPORT --> UC_EXPORT_ACT : includes
+    UC_EXPORT --> UC_EXPORT_REPORTS : includes
+    UC_EXPORT --> UC_SELECT_FILTERS : includes
+    UC_EXPORT --> UC_GEN_FILE : includes
+    UC_GEN_FILE --> OP_GEN_FILE_FORMAT : includes
+    
+    ' Shared features relationships
+    UC_SEARCH --> UC_SEARCH_DEST_GLB : includes
+    UC_SEARCH --> UC_SEARCH_EVENTS : includes
+    UC_SEARCH --> UC_SEARCH_ACT : includes
+    UC_SEARCH --> UC_DISPLAY_RESULTS : includes
+    UC_SEARCH --> UC_RELEVANCE_SCORE : includes
+    UC_FILTER_SORT --> UC_FILTER_LOC : includes
+    UC_FILTER_SORT --> UC_FILTER_CAT : includes
+    UC_FILTER_SORT --> UC_FILTER_STATUS : includes
+    UC_FILTER_SORT --> UC_SORT_FIELDS : includes
+    UC_FILTER_SORT --> UC_APPLY_FILTER : includes
+    UC_NOTIFICATIONS --> UC_INAPP_NOTIF : includes
+    UC_NOTIFICATIONS --> UC_EMAIL_NOTIF : includes
+    UC_NOTIFICATIONS --> UC_NOTIF_PREF : includes
+    UC_RESPONSIVE --> UC_DESKTOP : includes
+    UC_RESPONSIVE --> UC_TABLET : includes
+    UC_RESPONSIVE --> UC_MOBILE : includes
+    UC_ERROR_HANDLING --> UC_INPUT_VALID : includes
+    UC_ERROR_HANDLING --> UC_SERVER_ERROR : includes
+    UC_ERROR_HANDLING --> UC_DISPLAY_ERROR : includes
+    UC_INAPP_NOTIF --> OP_QUEUE_NOTIF : includes
+    UC_EMAIL_NOTIF --> OP_QUEUE_NOTIF : includes
+    
+    ' Extended relationships
+    UC_LOGIN --|> UC_BROWSE_DEST : extends
+    UC_LOGIN --|> UC_REG_EVENT : extends
+    UC_LOGIN --|> UC_VOLUNTEER_ACT : extends
+    UC_LOGIN --|> UC_TOURIST_DASH : extends
+    UC_LOGIN --|> UC_CREATE_EVENT : extends
+    UC_LOGIN --|> UC_VALIDATION : extends
+    
+    ' Cross-feature shared services
+    UC_BROWSE_DEST --> UC_SEARCH : uses
+    UC_BROWSE_DEST --> UC_FILTER_SORT : uses
+    UC_VIEW_EDU --> UC_SEARCH : uses
+    UC_REG_EVENT --> UC_NOTIFICATIONS : uses
+    UC_VOLUNTEER_ACT --> UC_NOTIFICATIONS : uses
+    UC_CREATE_EVENT --> UC_NOTIFICATIONS : uses
+    UC_CREATE_ACTIVITY --> UC_NOTIFICATIONS : uses
+    UC_VALIDATION --> UC_NOTIFICATIONS : uses
+    UC_EXPORT --> OP_PAGINATION : uses
+}
+
+' ============================================
+' EXTERNAL ACTORS & SERVICES
+' ============================================
+Tourist --> UC_LOGIN : Login
+Admin --> UC_LOGIN : Admin Login
+Stakeholder --> UC_LOGIN : Stakeholder Login
+
+GoogleOAuth ..> UC_GOOGLE_LOGIN : OAuth Service
+EmailService ..> OP_QUEUE_NOTIF : Send Email
+MapService ..> UC_DISPLAY_MAP : Render Map
+RenderEngine ..> UC_LOAD_3D : Render 3D
+
+' ============================================
+' NOTES & LEGENDS
+' ============================================
+note right of Tourist
+  **Tourist/Traveler**
+  - Browse destinations
+  - Experience tours
+  - Register events
+  - Volunteer activities
+  - Track achievements
+  - Manage profile
+end note
+
+note right of Admin
+  **Administrator**
+  - Manage all content
+  - User management
+  - System configuration
+  - Dashboard analytics
+  - Content approval
+end note
+
+note right of Stakeholder
+  **Stakeholder**
+  (NGO, Operator, Org)
+  - Create events
+  - Manage activities
+  - Submit reports
+  - Validate content
+  - Export analytics
+end note
+
+note bottom
+  **SYSTEM OVERVIEW**
+  Total Use Cases: 95+
+  Total Operations: 25+
+  Total Actors: 7
+  
+  **KEY FEATURES:**
+  ✓ Role-Based Access Control
+  ✓ Multi-Channel Notifications
+  ✓ Content Validation Workflow
+  ✓ 3D Virtual Tours
+  ✓ Environmental Monitoring
+  ✓ Volunteer Management
+  ✓ Advanced Search & Filter
+  ✓ Data Export (PDF/Excel)
+  ✓ Responsive Design
+  ✓ Google OAuth Integration
+  
+  **TECHNOLOGY STACK:**
+  - Backend: Laravel 11
+  - Frontend: React/Vue + Vite
+  - Database: MySQL/SQLite
+  - 3D: A-Frame/Three.js
+  - Maps: Leaflet/Mapbox
+  - Cache: Redis
+  - Authentication: Guards (web, admin)
+end note
+
+@enduml

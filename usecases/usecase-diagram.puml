@@ -1,0 +1,389 @@
+@startuml SmartEcotourismUseCaseDiagram
+!define DIRECTION left to right
+skinparam backgroundColor #FEFEFE
+skinparam actorBackgroundColor #E1F5FF
+skinparam usecaseBackgroundColor #FFF9C4
+skinparam usecaseBorderColor #333333
+skinparam arrowColor #555555
+skinparam fontName "Segoe UI"
+skinparam fontSize 10
+
+title Smart Ecotourism Platform - Use Case Diagram
+
+' ====================================
+' ACTORS (AKTOR)
+' ====================================
+
+actor Wisatawan as tourist
+actor Admin as admin
+actor PemangkuKepentingan as stakeholder
+
+' ====================================
+' SYSTEM BOUNDARY
+' ====================================
+
+rectangle "Smart Ecotourism Platform" {
+
+    ' ====================================
+    ' DESTINASI WISATA USECASES
+    ' ====================================
+    package "Manajemen Destinasi" {
+        usecase "Lihat Daftar Destinasi" as UC_ListDest
+        usecase "Lihat Detail Destinasi" as UC_DetailDest
+        usecase "Lihat Galeri Destinasi" as UC_GaleriDest
+        usecase "Lihat Koordinat Peta" as UC_MapDest
+        usecase "Tambah Destinasi" as UC_AddDest
+        usecase "Edit Destinasi" as UC_EditDest
+        usecase "Hapus Destinasi" as UC_DeleteDest
+        usecase "Kelola Status Destinasi" as UC_StatusDest
+        usecase "Analitik Destinasi" as UC_AnalyticsDestI
+        usecase "Upload Aset Digital" as UC_UploadAsset
+        usecase "Kelola Galeri" as UC_ManageGallery
+    }
+
+    ' ====================================
+    ' TUR VIRTUAL 3D USECASES
+    ' ====================================
+    package "Tur Virtual 3D" {
+        usecase "Lihat Daftar Tur" as UC_ListTour
+        usecase "Buka Tur Virtual" as UC_OpenTour
+        usecase "Navigasi Hotspot" as UC_NavHotspot
+        usecase "Dengarkan Panduan Audio" as UC_AudioGuide
+        usecase "Lihat Informasi Hotspot" as UC_InfoHotspot
+        usecase "Riwayat Progres Tur" as UC_ProgressTour
+        usecase "Dapatkan Sertifikat" as UC_CertificateTour
+        usecase "Buat Tur Virtual" as UC_CreateTour
+        usecase "Edit Tur Virtual" as UC_EditTour
+        usecase "Tambah Hotspot" as UC_AddHotspot
+        usecase "Upload Panorama" as UC_UploadPanorama
+        usecase "Set Audio Guide" as UC_SetAudio
+    }
+
+    ' ====================================
+    ' ACARA WISATA USECASES
+    ' ====================================
+    package "Manajemen Acara Wisata" {
+        usecase "Lihat Daftar Event" as UC_ListEvent
+        usecase "Lihat Detail Event" as UC_DetailEvent
+        usecase "Daftar Event" as UC_RegisterEvent
+        usecase "Batalkan Registrasi" as UC_CancelEventReg
+        usecase "Verifikasi Kehadiran" as UC_VerifyAttendance
+        usecase "Buat Event Baru" as UC_CreateEvent
+        usecase "Edit Event" as UC_EditEvent
+        usecase "Batalkan Event" as UC_CancelEvent
+        usecase "Riwayat Event" as UC_EventHistory
+        usecase "Laporan Event" as UC_EventReport
+        usecase "Kirim Notifikasi Peserta" as UC_EventNotif
+    }
+
+    ' ====================================
+    ' AKTIVITAS KONSERVASI USECASES
+    ' ====================================
+    package "Aktivitas Konservasi" {
+        usecase "Lihat Program Konservasi" as UC_ListActivity
+        usecase "Lihat Detail Aktivitas" as UC_DetailActivity
+        usecase "Daftar Menjadi Relawan" as UC_RegisterVolunteer
+        usecase "Batalkan Volunteer" as UC_CancelVolunteer
+        usecase "Catat Jam Volunteer" as UC_RecordHours
+        usecase "Lihat Dampak Konservasi" as UC_ImpactActivity
+        usecase "Dapatkan Sertifikat Relawan" as UC_CertificateVolunteer
+        usecase "Buat Aktivitas Konservasi" as UC_CreateActivity
+        usecase "Edit Aktivitas" as UC_EditActivity
+        usecase "Kelola Relawan" as UC_ManageVolunteer
+        usecase "Laporan Dampak" as UC_ImpactReport
+        usecase "Setujui/Tolak Relawan" as UC_ApproveVolunteer
+    }
+
+    ' ====================================
+    ' KONTEN EDUKATIF USECASES
+    ' ====================================
+    package "Konten Edukatif" {
+        usecase "Lihat Konten Edukatif" as UC_ListContent
+        usecase "Baca Artikel" as UC_ReadArticle
+        usecase "Tonton Video" as UC_WatchVideo
+        usecase "Baca Jurnal" as UC_ReadJournal
+        usecase "Lihat Infografis" as UC_ViewInfographic
+        usecase "Kirim Konten" as UC_SubmitContent
+        usecase "Validasi Konten" as UC_ValidateContent
+        usecase "Publikasikan Konten" as UC_PublishContent
+        usecase "Tolak Konten" as UC_RejectContent
+        usecase "Edit Konten" as UC_EditContent
+        usecase "Hapus Konten" as UC_DeleteContent
+        usecase "Kelola Validasi" as UC_ManageValidation
+    }
+
+    ' ====================================
+    ' LAPORAN LINGKUNGAN USECASES
+    ' ====================================
+    package "Laporan Monitoring Lingkungan" {
+        usecase "Lihat Laporan" as UC_ListReport
+        usecase "Lihat Detail Laporan" as UC_DetailReport
+        usecase "Buat Laporan Baru" as UC_CreateReport
+        usecase "Upload Foto Laporan" as UC_UploadPhoto
+        usecase "Kirim Laporan" as UC_SubmitReport
+        usecase "Kelola Status Laporan" as UC_ManageReportStatus
+        usecase "Investigasi Laporan" as UC_InvestigateReport
+        usecase "Catat Tindakan" as UC_RecordAction
+        usecase "Tandai Selesai" as UC_CloseReport
+        usecase "Analitik Laporan" as UC_AnalyticsReport
+        usecase "Laporan Bulanan" as UC_MonthlyReport
+    }
+
+    ' ====================================
+    ' MANAJEMEN PENGGUNA USECASES
+    ' ====================================
+    package "Manajemen Pengguna" {
+        usecase "Registrasi Akun" as UC_Register
+        usecase "Login" as UC_Login
+        usecase "Logout" as UC_Logout
+        usecase "Edit Profil" as UC_EditProfile
+        usecase "Upload Avatar" as UC_UploadAvatar
+        usecase "Ubah Password" as UC_ChangePassword
+        usecase "Lihat Riwayat Aktivitas" as UC_ActivityHistory
+        usecase "Kelola Pengguna" as UC_ManageUsers
+        usecase "Assign Role" as UC_AssignRole
+        usecase "Hapus Pengguna" as UC_DeleteUser
+        usecase "Reset Password" as UC_ResetPassword
+        usecase "Login OAuth Google" as UC_OAuthLogin
+    }
+
+    ' ====================================
+    ' ANALYTICS & REPORTING USECASES
+    ' ====================================
+    package "Analytics & Reporting" {
+        usecase "Dashboard Admin" as UC_Dashboard
+        usecase "Laporan Kunjungan" as UC_VisitReport
+        usecase "Statistik Pengguna" as UC_UserStats
+        usecase "Statistik Event" as UC_EventStats
+        usecase "Statistik Konservasi" as UC_ConservationStats
+        usecase "Export Data" as UC_ExportData
+        usecase "Grafik Analitik" as UC_AnalyticsChart
+        usecase "Performa Tur" as UC_TourPerformance
+    }
+
+    ' ====================================
+    ' SISTEM NOTIFIKASI USECASES
+    ' ====================================
+    package "Sistem Notifikasi" {
+        usecase "Terima Notifikasi" as UC_ReceiveNotif
+        usecase "Email Notifikasi" as UC_EmailNotif
+        usecase "Kelola Pengaturan Notifikasi" as UC_NotifSettings
+        usecase "Lihat History Notifikasi" as UC_NotifHistory
+    }
+
+}
+
+' ====================================
+' TOURIST / WISATAWAN RELATIONSHIPS
+' ====================================
+
+tourist --> UC_ListDest
+tourist --> UC_DetailDest
+tourist --> UC_GaleriDest
+tourist --> UC_MapDest
+
+tourist --> UC_ListTour
+tourist --> UC_OpenTour
+tourist --> UC_NavHotspot
+tourist --> UC_AudioGuide
+tourist --> UC_InfoHotspot
+tourist --> UC_ProgressTour
+tourist --> UC_CertificateTour
+
+tourist --> UC_ListEvent
+tourist --> UC_DetailEvent
+tourist --> UC_RegisterEvent
+tourist --> UC_CancelEventReg
+tourist --> UC_EventHistory
+
+tourist --> UC_ListActivity
+tourist --> UC_DetailActivity
+tourist --> UC_RegisterVolunteer
+tourist --> UC_CancelVolunteer
+tourist --> UC_RecordHours
+tourist --> UC_ImpactActivity
+tourist --> UC_CertificateVolunteer
+
+tourist --> UC_ListContent
+tourist --> UC_ReadArticle
+tourist --> UC_WatchVideo
+tourist --> UC_ReadJournal
+tourist --> UC_ViewInfographic
+tourist --> UC_SubmitContent
+
+tourist --> UC_ListReport
+tourist --> UC_DetailReport
+tourist --> UC_CreateReport
+tourist --> UC_UploadPhoto
+tourist --> UC_SubmitReport
+
+tourist --> UC_Register
+tourist --> UC_Login
+tourist --> UC_Logout
+tourist --> UC_EditProfile
+tourist --> UC_UploadAvatar
+tourist --> UC_ChangePassword
+tourist --> UC_ActivityHistory
+tourist --> UC_OAuthLogin
+
+tourist --> UC_ReceiveNotif
+tourist --> UC_NotifSettings
+
+' ====================================
+' STAKEHOLDER RELATIONSHIPS
+' ====================================
+
+stakeholder --> UC_ListDest
+stakeholder --> UC_DetailDest
+stakeholder --> UC_AddDest
+stakeholder --> UC_EditDest
+stakeholder --> UC_GaleriDest
+
+stakeholder --> UC_CreateTour
+stakeholder --> UC_EditTour
+stakeholder --> UC_AddHotspot
+stakeholder --> UC_UploadPanorama
+stakeholder --> UC_SetAudio
+stakeholder --> UC_ListTour
+stakeholder --> UC_OpenTour
+
+stakeholder --> UC_CreateEvent
+stakeholder --> UC_EditEvent
+stakeholder --> UC_CancelEvent
+stakeholder --> UC_VerifyAttendance
+stakeholder --> UC_ListEvent
+stakeholder --> UC_EventHistory
+stakeholder --> UC_EventReport
+stakeholder --> UC_EventNotif
+
+stakeholder --> UC_CreateActivity
+stakeholder --> UC_EditActivity
+stakeholder --> UC_ListActivity
+stakeholder --> UC_ManageVolunteer
+stakeholder --> UC_ApproveVolunteer
+stakeholder --> UC_ImpactReport
+
+stakeholder --> UC_SubmitContent
+stakeholder --> UC_ListContent
+stakeholder --> UC_EditContent
+
+stakeholder --> UC_ListReport
+stakeholder --> UC_DetailReport
+stakeholder --> UC_CreateReport
+stakeholder --> UC_SubmitReport
+stakeholder --> UC_ManageReportStatus
+stakeholder --> UC_InvestigateReport
+stakeholder --> UC_RecordAction
+stakeholder --> UC_CloseReport
+
+stakeholder --> UC_Register
+stakeholder --> UC_Login
+stakeholder --> UC_Logout
+stakeholder --> UC_EditProfile
+stakeholder --> UC_ActivityHistory
+
+stakeholder --> UC_ReceiveNotif
+stakeholder --> UC_EmailNotif
+
+' ====================================
+' ADMIN RELATIONSHIPS
+' ====================================
+
+admin --> UC_Dashboard
+admin --> UC_VisitReport
+admin --> UC_UserStats
+admin --> UC_EventStats
+admin --> UC_ConservationStats
+admin --> UC_ExportData
+admin --> UC_AnalyticsChart
+
+admin --> UC_ListDest
+admin --> UC_AddDest
+admin --> UC_EditDest
+admin --> UC_DeleteDest
+admin --> UC_StatusDest
+admin --> UC_AnalyticsDestI
+admin --> UC_UploadAsset
+admin --> UC_ManageGallery
+
+admin --> UC_ListTour
+admin --> UC_CreateTour
+admin --> UC_EditTour
+admin --> UC_DeleteDest
+admin --> UC_TourPerformance
+
+admin --> UC_ListEvent
+admin --> UC_CreateEvent
+admin --> UC_EditEvent
+admin --> UC_CancelEvent
+admin --> UC_VerifyAttendance
+admin --> UC_EventReport
+
+admin --> UC_ListActivity
+admin --> UC_ManageVolunteer
+admin --> UC_ApproveVolunteer
+
+admin --> UC_ListContent
+admin --> UC_ValidateContent
+admin --> UC_PublishContent
+admin --> UC_RejectContent
+admin --> UC_EditContent
+admin --> UC_DeleteContent
+admin --> UC_ManageValidation
+
+admin --> UC_ListReport
+admin --> UC_ManageReportStatus
+admin --> UC_InvestigateReport
+admin --> UC_RecordAction
+admin --> UC_CloseReport
+admin --> UC_AnalyticsReport
+admin --> UC_MonthlyReport
+
+admin --> UC_ManageUsers
+admin --> UC_AssignRole
+admin --> UC_DeleteUser
+admin --> UC_ResetPassword
+
+admin --> UC_ReceiveNotif
+admin --> UC_NotifSettings
+
+' ====================================
+' INCLUDE RELATIONSHIPS (SHARED LOGIC)
+' ====================================
+
+UC_SubmitContent -.-> UC_ValidateContent : include
+
+UC_RegisterEvent -.-> UC_ReceiveNotif : include
+
+UC_RegisterVolunteer -.-> UC_ApproveVolunteer : include
+UC_RegisterVolunteer -.-> UC_ReceiveNotif : include
+
+UC_CreateReport -.-> UC_UploadPhoto : include
+UC_SubmitReport -.-> UC_ReceiveNotif : include
+
+UC_OpenTour -.-> UC_NavHotspot : include
+UC_NavHotspot -.-> UC_InfoHotspot : include
+
+UC_CreateEvent -.-> UC_EventNotif : include
+UC_CancelEvent -.-> UC_EventNotif : include
+
+UC_EditProfile -.-> UC_UploadAvatar : include
+
+UC_ManageReportStatus -.-> UC_RecordAction : include
+UC_InvestigateReport -.-> UC_RecordAction : include
+
+' ====================================
+' EXTEND RELATIONSHIPS (OPTIONAL)
+' ====================================
+
+UC_Register -.-> UC_OAuthLogin : extend
+
+UC_ProgressTour -.-> UC_CertificateTour : extend
+
+UC_CertificateVolunteer -.-> UC_ActivityHistory : extend
+
+UC_ImpactReport -.-> UC_AnalyticsReport : extend
+
+UC_EventReport -.-> UC_AnalyticsChart : extend
+
+@enduml

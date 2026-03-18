@@ -1,0 +1,155 @@
+@startuml State_Diagram
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+
+state "Tourism Event Status Flow" as EventFlow {
+    [*] --> draft
+    
+    draft --> pending_validation : Submit for approval
+    draft --> [*] : Delete
+    
+    pending_validation --> published : Admin approves
+    pending_validation --> draft : Admin rejects/requests changes
+    pending_validation --> [*] : Delete
+    
+    published --> ongoing : Event date starts
+    published --> cancelled : Stakeholder cancels
+    
+    ongoing --> completed : Event date ends
+    ongoing --> cancelled : Stakeholder cancels
+    
+    completed --> [*] : Archive
+    
+    cancelled --> [*] : Archive
+}
+
+state "Conservation Activity Status Flow" as ActivityFlow {
+    [*] --> draft
+    
+    draft --> pending_validation : Submit for approval
+    draft --> [*] : Delete
+    
+    pending_validation --> published : Admin approves
+    pending_validation --> draft : Admin rejects/requests changes
+    
+    published --> ongoing : Activity date starts
+    
+    ongoing --> completed : Activity date ends & results added
+    ongoing --> cancelled : Stakeholder cancels
+    
+    completed --> [*] : Archive
+    
+    cancelled --> [*] : Archive
+}
+
+state "Content Validation Status Flow" as ValidationFlow {
+    [*] --> draft
+    
+    draft --> pending_validation : Stakeholder submits
+    
+    pending_validation --> published : Validator approves
+    pending_validation --> rejected : Validator rejects
+    pending_validation --> changes_requested : Validator requests changes
+    
+    rejected --> draft : Creator revises
+    changes_requested --> pending_validation : Creator resubmits with changes
+    
+    published --> archived : Remove from display
+    
+    archived --> [*]
+}
+
+state "Destination Status Flow" as DestinationFlow {
+    [*] --> draft
+    
+    draft --> published : Admin publishes
+    draft --> [*] : Delete
+    
+    published --> featured : Promote to featured
+    published --> archived : Archive destination
+    
+    featured --> published : Remove from featured
+    featured --> archived : Archive destination
+    
+    archived --> [*] : Permanently delete (optional)
+}
+
+state "Virtual Tour Status Flow" as TourFlow {
+    [*] --> draft
+    
+    draft --> published : Admin publishes
+    draft --> [*] : Delete
+    
+    published --> archived : Archive tour
+    
+    archived --> [*] : Delete
+}
+
+state "Notification Status Flow" as NotificationFlow {
+    [*] --> unread
+    
+    unread --> read : User views notification
+    
+    read --> deleted : User deletes
+    unread --> deleted : User deletes without reading
+    
+    deleted --> [*] : Purge from system
+}
+
+state "Environmental Report Status Flow" as ReportFlow {
+    [*] --> submitted
+    
+    submitted --> under_review : Assigned to reviewer
+    
+    under_review --> monitoring : Assessment ongoing
+    under_review --> concern : Issue identified
+    
+    monitoring --> concern : Concern detected
+    monitoring --> resolved : Resolved
+    
+    concern --> critical : Escalated to critical
+    concern --> resolved : Resolution actions taken
+    
+    critical --> concern : De-escalated
+    critical --> resolved : Crisis resolved
+    
+    resolved --> [*] : Archived
+}
+
+note right of EventFlow
+  Event Status Lifecycle
+  Draft → Validation → Published
+  → Ongoing → Completed/Cancelled
+end note
+
+note right of ActivityFlow
+  Activity Status Lifecycle
+  Similar to event flow but
+  focused on volunteer activities
+end note
+
+note right of ValidationFlow
+  Content Validation Workflow
+  Can be rejected and resubmitted
+  Multiple validation cycles possible
+end note
+
+note right of TourFlow
+  Virtual Tour Status
+  Simple publish/archive flow
+end note
+
+note right of NotificationFlow
+  User notification status
+  Read/unread tracking
+end note
+
+note right of ReportFlow
+  Environmental Report Status
+  Assessment → Monitoring
+  → Concern → Critical/Resolved
+end note
+
+@enduml

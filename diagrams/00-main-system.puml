@@ -1,0 +1,376 @@
+@startuml Smart_Ecotourism_Main_System
+!define DIRECTION top to bottom
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #F0F8FF
+skinparam classBorderColor #1E90FF
+skinparam arrowColor #1E90FF
+skinparam fontName Arial
+skinparam fontSize 11
+
+' ============================================
+' ACTORS
+' ============================================
+:Tourist: as tourist
+:Admin: as admin
+:Stakeholder: as stakeholder
+
+' ============================================
+' AUTHENTICATION LAYER
+' ============================================
+rectangle "🔐 AUTHENTICATION" {
+    (Register) as uc_register
+    (Login) as uc_login
+    (Logout) as uc_logout
+    (Reset Password) as uc_reset_pwd
+    (Google OAuth) as uc_google_oauth
+}
+
+' ============================================
+' ADMIN MANAGEMENT LAYER
+' ============================================
+rectangle "👨‍💼 ADMIN MANAGEMENT" {
+    (Admin Dashboard) as uc_admin_dash
+    
+    rectangle "Destination Management" {
+        (Manage Destinations) as uc_manage_dest
+        (Create Destination) as uc_create_dest
+        (Edit Destination) as uc_edit_dest
+        (Delete Destination) as uc_delete_dest
+    }
+    
+    rectangle "Virtual Tour Management" {
+        (Manage Virtual Tours) as uc_manage_tours
+        (Create Tour) as uc_create_tour
+        (Edit Tour) as uc_edit_tour
+        (Upload 3D Model) as uc_upload_3d
+    }
+    
+    rectangle "Content Management" {
+        (Manage Educational Content) as uc_manage_edu
+        (Create Content) as uc_create_content
+        (Edit Content) as uc_edit_content
+    }
+    
+    rectangle "User Management" {
+        (Manage Users) as uc_manage_users
+        (View Users) as uc_view_users
+        (Edit User Role) as uc_edit_role
+    }
+}
+
+' ============================================
+' TOURIST FEATURES LAYER
+' ============================================
+rectangle "🌍 TOURIST FEATURES" {
+    
+    rectangle "Exploration" {
+        (Browse Destinations) as uc_browse_dest
+        (View Destination List) as uc_view_dest_list
+        (Search Destinations) as uc_search_dest
+        (Filter & Sort) as uc_filter_sort
+        
+        (View Destination Detail) as uc_view_dest_detail
+        (View Images) as uc_view_images
+        (View on Map) as uc_view_map
+    }
+    
+    rectangle "Virtual Tours" {
+        (Experience Virtual Tour) as uc_virt_tour
+        (Load 3D Model) as uc_load_3d
+        (Navigate 360°) as uc_navigate_360
+        (Interact Hotspots) as uc_hotspots
+        (Mark Complete) as uc_mark_complete
+    }
+    
+    rectangle "Educational Content" {
+        (View Educational Content) as uc_view_edu
+        (Read Articles) as uc_read_articles
+        (Watch Videos) as uc_watch_videos
+        (Filter Content) as uc_filter_content
+    }
+    
+    rectangle "Events & Activities" {
+        (Browse Events) as uc_browse_events
+        (View Event Detail) as uc_view_event_detail
+        (Register Event) as uc_register_event
+        
+        (Browse Activities) as uc_browse_activities
+        (View Activity Detail) as uc_view_activity_detail
+        (Register Volunteer) as uc_register_volunteer
+    }
+    
+    rectangle "Environmental Reports" {
+        (View Reports) as uc_view_reports
+        (View Report Detail) as uc_view_report_detail
+    }
+    
+    rectangle "Personal" {
+        (Tourist Dashboard) as uc_tourist_dash
+        (View Profile) as uc_view_profile
+        (View Tour History) as uc_tour_history
+        (View Event History) as uc_event_history
+        (View Badges) as uc_view_badges
+        
+        (Update Profile) as uc_update_profile
+        (Edit Personal Info) as uc_edit_info
+        (Change Avatar) as uc_change_avatar
+    }
+    
+    rectangle "Map & Discovery" {
+        (Interactive Map) as uc_interactive_map
+        (View Markers) as uc_view_markers
+        (Click Detail) as uc_click_detail
+    }
+}
+
+' ============================================
+' STAKEHOLDER FEATURES LAYER
+' ============================================
+rectangle "🤝 STAKEHOLDER FEATURES" {
+    
+    (Stakeholder Dashboard) as uc_stake_dash
+    
+    rectangle "Event Management" {
+        (Create Event) as uc_create_event
+        (Fill Event Form) as uc_fill_event_form
+        (Select Destination) as uc_select_dest_event
+        (Set Date & Time) as uc_set_datetime
+        
+        (Edit Event) as uc_edit_event
+        (Delete Event) as uc_delete_event
+    }
+    
+    rectangle "Activity Management" {
+        (Create Activity) as uc_create_activity
+        (Fill Activity Form) as uc_fill_activity_form
+        (Set Goals) as uc_set_goals
+        (Upload Images) as uc_upload_images
+        
+        (Update Activity Progress) as uc_update_activity
+        (Complete Activity) as uc_complete_activity
+        (Add Results) as uc_add_results
+    }
+    
+    rectangle "Environmental Reports" {
+        (Create Report) as uc_create_report
+        (Report Observations) as uc_report_obs
+        (Upload Evidence) as uc_upload_evidence
+        (Publish Report) as uc_publish_report
+    }
+    
+    rectangle "Validation & Review" {
+        (Content Validation) as uc_validation
+        (View Pending) as uc_view_pending
+        (Review Content) as uc_review_content
+        (Approve Content) as uc_approve_content
+        (Reject Content) as uc_reject_content
+        
+        (Validation History) as uc_validation_hist
+    }
+    
+    rectangle "Data Export" {
+        (Export Reports) as uc_export
+        (Export Events) as uc_export_events
+        (Export Activities) as uc_export_activities
+        (Select Filters) as uc_select_filters
+    }
+    
+    rectangle "Destination Management" {
+        (Manage Destinations) as uc_manage_dest_stake
+        (View Destinations) as uc_view_dest_stake
+        (Request Updates) as uc_request_updates
+    }
+}
+
+' ============================================
+' SHARED FEATURES LAYER
+' ============================================
+rectangle "🌐 SHARED FEATURES" {
+    (Global Search) as uc_search
+    (Advanced Filter & Sort) as uc_adv_filter
+    
+    (Notification System) as uc_notifications
+    (In-App Notifications) as uc_inapp_notif
+    (Email Notifications) as uc_email_notif
+    
+    (Responsive Design) as uc_responsive
+    (Mobile View) as uc_mobile_view
+    (Desktop View) as uc_desktop_view
+    
+    (Error Handling) as uc_error_handling
+}
+
+' ============================================
+' RELATIONSHIPS - AUTHENTICATION
+' ============================================
+tourist --> uc_register
+tourist --> uc_login
+admin --> uc_login
+stakeholder --> uc_login
+
+uc_register --|> uc_login : extends
+uc_login --> uc_logout
+uc_login --|> uc_browse_dest : extends
+uc_login --|> uc_register_event : extends
+
+uc_google_oauth --> uc_login : includes
+uc_reset_pwd --> uc_login : includes
+
+' ============================================
+' RELATIONSHIPS - ADMIN
+' ============================================
+admin --> uc_admin_dash
+admin --> uc_manage_dest
+admin --> uc_manage_tours
+admin --> uc_manage_edu
+admin --> uc_manage_users
+
+uc_admin_dash --> uc_view_users : includes
+
+uc_manage_dest --> uc_create_dest : includes
+uc_manage_dest --> uc_edit_dest : includes
+uc_manage_dest --> uc_delete_dest : includes
+
+uc_manage_tours --> uc_create_tour : includes
+uc_manage_tours --> uc_edit_tour : includes
+uc_manage_tours --> uc_upload_3d : includes
+
+uc_manage_edu --> uc_create_content : includes
+uc_manage_edu --> uc_edit_content : includes
+
+uc_manage_users --> uc_view_users : includes
+uc_manage_users --> uc_edit_role : includes
+
+' ============================================
+' RELATIONSHIPS - TOURIST EXPLORATION
+' ============================================
+tourist --> uc_browse_dest
+tourist --> uc_view_dest_detail
+tourist --> uc_virt_tour
+tourist --> uc_view_edu
+tourist --> uc_interactive_map
+tourist --> uc_browse_events
+tourist --> uc_browse_activities
+tourist --> uc_view_reports
+
+uc_browse_dest --> uc_view_dest_list : includes
+uc_browse_dest --> uc_search_dest : includes
+uc_browse_dest --> uc_filter_sort : includes
+
+uc_view_dest_detail --> uc_view_images : includes
+uc_view_dest_detail --> uc_view_map : includes
+
+uc_virt_tour --> uc_load_3d : includes
+uc_virt_tour --> uc_navigate_360 : includes
+uc_virt_tour --> uc_hotspots : includes
+uc_virt_tour --> uc_mark_complete : includes
+
+uc_view_edu --> uc_read_articles : includes
+uc_view_edu --> uc_watch_videos : includes
+uc_view_edu --> uc_filter_content : includes
+
+uc_interactive_map --> uc_view_markers : includes
+uc_interactive_map --> uc_click_detail : includes
+
+uc_browse_events --> uc_view_event_detail : includes
+uc_browse_activities --> uc_view_activity_detail : includes
+
+uc_view_reports --> uc_view_report_detail : includes
+
+' ============================================
+' RELATIONSHIPS - TOURIST ENGAGEMENT
+' ============================================
+tourist --> uc_register_event
+tourist --> uc_register_volunteer
+tourist --> uc_tourist_dash
+
+uc_register_event --> uc_view_event_detail : includes
+uc_register_volunteer --> uc_view_activity_detail : includes
+
+uc_tourist_dash --> uc_view_profile : includes
+uc_tourist_dash --> uc_tour_history : includes
+uc_tourist_dash --> uc_event_history : includes
+uc_tourist_dash --> uc_view_badges : includes
+
+uc_tourist_dash --> uc_update_profile : extends
+uc_update_profile --> uc_edit_info : includes
+uc_update_profile --> uc_change_avatar : includes
+
+' ============================================
+' RELATIONSHIPS - STAKEHOLDER
+' ============================================
+stakeholder --> uc_stake_dash
+stakeholder --> uc_create_event
+stakeholder --> uc_create_activity
+stakeholder --> uc_create_report
+stakeholder --> uc_validation
+stakeholder --> uc_export
+stakeholder --> uc_manage_dest_stake
+
+uc_stake_dash --> uc_view_pending : includes
+
+uc_create_event --> uc_fill_event_form : includes
+uc_create_event --> uc_select_dest_event : includes
+uc_create_event --> uc_set_datetime : includes
+
+uc_edit_event --> uc_delete_event : extends
+
+uc_create_activity --> uc_fill_activity_form : includes
+uc_create_activity --> uc_set_goals : includes
+uc_create_activity --> uc_upload_images : includes
+
+uc_update_activity --> uc_complete_activity : includes
+uc_update_activity --> uc_add_results : includes
+
+uc_create_report --> uc_report_obs : includes
+uc_create_report --> uc_upload_evidence : includes
+uc_create_report --> uc_publish_report : includes
+
+uc_validation --> uc_view_pending : includes
+uc_validation --> uc_review_content : includes
+uc_validation --> uc_approve_content : includes
+uc_validation --> uc_reject_content : includes
+
+uc_approve_content --> uc_validation_hist : extends
+uc_reject_content --> uc_validation_hist : extends
+
+uc_export --> uc_export_events : includes
+uc_export --> uc_export_activities : includes
+uc_export --> uc_select_filters : includes
+
+uc_manage_dest_stake --> uc_view_dest_stake : includes
+uc_manage_dest_stake --> uc_request_updates : includes
+
+' ============================================
+' RELATIONSHIPS - SHARED FEATURES
+' ============================================
+tourist --> uc_search : uses
+admin --> uc_search : uses
+stakeholder --> uc_search : uses
+
+tourist --> uc_notifications : uses
+admin --> uc_notifications : uses
+stakeholder --> uc_notifications : uses
+
+uc_search --> uc_adv_filter : includes
+uc_notifications --> uc_inapp_notif : includes
+uc_notifications --> uc_email_notif : includes
+
+uc_responsive --> uc_mobile_view : includes
+uc_responsive --> uc_desktop_view : includes
+
+' ============================================
+' CROSS-CUTTING RELATIONSHIPS
+' ============================================
+uc_browse_dest --> uc_search : uses
+uc_browse_events --> uc_search : uses
+uc_browse_activities --> uc_search : uses
+uc_view_edu --> uc_search : uses
+
+uc_register_event --> uc_notifications : includes
+uc_register_volunteer --> uc_notifications : includes
+uc_create_event --> uc_notifications : includes
+uc_create_activity --> uc_notifications : includes
+uc_validation --> uc_notifications : includes
+
+@enduml

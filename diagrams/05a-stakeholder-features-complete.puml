@@ -1,0 +1,340 @@
+@startuml Stakeholder Features Complete
+!define DIRECTION top to bottom
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #E8F5E9
+skinparam classBorderColor #00695C
+skinparam arrowColor #00695C
+skinparam fontName Arial
+skinparam fontSize 11
+
+title Stakeholder Features - Complete Use Case Diagram\nPemangku Kepentingan (NGO/Operator) - Fitur Lengkap
+
+' ============================================
+' ACTORS
+' ============================================
+:Stakeholder: as stakeholder
+:NGO: as ngo
+:Tour Operator: as operator
+
+' ============================================
+' AUTHENTICATION
+' ============================================
+rectangle "🔐 AUTENTIKASI STAKEHOLDER" {
+    (Pendaftaran Akun Stakeholder) as uc_stakeholder_register
+    (Masuk ke Portal Stakeholder) as uc_stakeholder_login
+    (Masuk dengan Google OAuth) as uc_stakeholder_google
+    (Reset Password) as uc_stakeholder_reset
+    (Keluar dari Portal) as uc_stakeholder_logout
+    (Verifikasi Akun Stakeholder) as uc_verify_account
+}
+
+' ============================================
+' STAKEHOLDER DASHBOARD
+' ============================================
+rectangle "📊 DASBOR PEMANGKU KEPENTINGAN" {
+    (Lihat Dashboard Stakeholder) as uc_stakeholder_dashboard
+    (Lihat Statistik Aktivitas) as uc_view_stats
+    (Lihat Pending Validations) as uc_pending_validations
+    (Quick Access) as uc_quick_actions
+}
+
+' ============================================
+' EVENT MANAGEMENT
+' ============================================
+rectangle "🎪 MANAJEMEN ACARA WISATA" {
+    rectangle "CRUD Events" {
+        (Lihat Daftar Acara) as uc_view_events
+        (Buat Acara Baru) as uc_create_event
+        (Edit Acara) as uc_edit_event
+        (Hapus Acara) as uc_delete_event
+    }
+    
+    rectangle "Event Details" {
+        (Isi Form Acara) as uc_fill_event_form
+        (Pilih Destinasi) as uc_select_destination
+        (Atur Tanggal & Waktu) as uc_set_datetime
+        (Upload Gambar) as uc_upload_images
+    }
+    
+    rectangle "Event Operations" {
+        (Submit untuk Validasi) as uc_submit_event
+        (Lihat Registrasi Peserta) as uc_view_registrations
+        (Lihat Daftar Peserta) as uc_view_participants
+        (Export Peserta) as uc_export_participants
+    }
+}
+
+' ============================================
+' ACTIVITY MANAGEMENT
+' ============================================
+rectangle "🌱 MANAJEMEN AKTIVITAS KONSERVASI" {
+    rectangle "CRUD Activities" {
+        (Lihat Daftar Aktivitas) as uc_view_activities
+        (Buat Aktivitas Baru) as uc_create_activity
+        (Edit Aktivitas) as uc_edit_activity
+        (Hapus Aktivitas) as uc_delete_activity
+    }
+    
+    rectangle "Activity Details" {
+        (Isi Form Aktivitas) as uc_fill_activity_form
+        (Atur Tujuan/Goals) as uc_set_goals
+        (Tentukan Kategori) as uc_set_category
+        (Upload Gambar) as uc_upload_activity_images
+    }
+    
+    rectangle "Activity Management" {
+        (Submit untuk Validasi) as uc_submit_activity
+        (Update Progress) as uc_update_progress
+        (Lihat Volunteer Terdaftar) as uc_view_volunteers
+        (Tandai Selesai) as uc_complete_activity
+        (Tambah Hasil/Outcomes) as uc_add_results
+        (Export Volunteer List) as uc_export_volunteers
+    }
+}
+
+' ============================================
+' ENVIRONMENTAL REPORTS
+' ============================================
+rectangle "🌍 LAPORAN LINGKUNGAN" {
+    rectangle "Report Management" {
+        (Lihat Daftar Laporan) as uc_view_reports
+        (Buat Laporan Baru) as uc_create_report
+        (Edit Laporan) as uc_edit_report
+    }
+    
+    rectangle "Report Details" {
+        (Pilih Destinasi) as uc_select_dest_report
+        (Isi Deskripsi Kondisi) as uc_fill_report_desc
+        (Upload Foto Evidence) as uc_upload_report_photos
+        (Isi Rekomendasi) as uc_fill_recommendations
+        (Set Status Report) as uc_set_report_status
+    }
+    
+    rectangle "Report Operations" {
+        (Submit Laporan) as uc_submit_report
+        (Update Laporan) as uc_update_report
+        (View Public Laporan) as uc_view_public_report
+    }
+}
+
+' ============================================
+' DESTINATION MANAGEMENT
+' ============================================
+rectangle "🏞️ MANAJEMEN DESTINASI" {
+    (Lihat Destinasi Terkait) as uc_view_stakeholder_dests
+    (Request Update Destinasi) as uc_request_dest_update
+    (Suggest Features) as uc_suggest_features
+    (Lihat Events di Destinasi) as uc_view_dest_events
+}
+
+' ============================================
+' CONTENT VALIDATION (Validator Role)
+' ============================================
+rectangle "✅ VALIDASI KONTEN (Validator)" {
+    rectangle "Validation Interface" {
+        (Lihat Pending Validation) as uc_val_view_pending
+        (Review Konten) as uc_val_review
+        (Lihat Submission Info) as uc_val_submission_info
+    }
+    
+    rectangle "Validation Actions" {
+        (Approve Konten) as uc_val_approve
+        (Reject Konten) as uc_val_reject
+        (Request Changes) as uc_val_request_changes
+    }
+    
+    rectangle "Validation History" {
+        (Lihat History Validasi) as uc_val_history
+        (View Approval Rate) as uc_val_stats
+    }
+}
+
+' ============================================
+' ANALYTICS & REPORTING
+' ============================================
+rectangle "📈 ANALITIK & REPORTING" {
+    rectangle "Analytics Views" {
+        (Lihat Analytics Events) as uc_analytics_events
+        (Lihat Analytics Activities) as uc_analytics_activities
+        (Lihat Analytics Reports) as uc_analytics_reports
+        (Lihat Community Impact) as uc_view_impact
+    }
+    
+    rectangle "Export & Download" {
+        (Export Events Data) as uc_export_events
+        (Export Activities Data) as uc_export_activities
+        (Export Reports Data) as uc_export_reports
+        (Generate PDF Report) as uc_generate_pdf
+    }
+}
+
+' ============================================
+' SHARED FEATURES
+' ============================================
+rectangle "🔄 FITUR BERSAMA" {
+    (Search Global) as uc_search_global
+    (Filter & Sort Data) as uc_filter_sort
+    (Terima Notifikasi) as uc_notifications
+    (Responsive Design) as uc_responsive
+    (Error Handling) as uc_error_handling
+}
+
+' ============================================
+' RELATIONSHIPS - Authentication
+' ============================================
+stakeholder --> uc_stakeholder_register : register
+ngo --> uc_stakeholder_register : register
+operator --> uc_stakeholder_register : register
+uc_stakeholder_register --> uc_verify_account : pending
+uc_verify_account --> uc_stakeholder_login : after approval
+stakeholder --> uc_stakeholder_login : login
+uc_stakeholder_login --> uc_stakeholder_dashboard : <<include>>
+stakeholder --> uc_stakeholder_logout : logout
+
+' ============================================
+' RELATIONSHIPS - Dashboard
+' ============================================
+stakeholder --> uc_stakeholder_dashboard : manage
+uc_stakeholder_dashboard --> uc_view_stats : <<include>>
+uc_stakeholder_dashboard --> uc_pending_validations : <<include>>
+uc_stakeholder_dashboard --> uc_quick_actions : <<include>>
+
+' ============================================
+' RELATIONSHIPS - Events
+' ============================================
+stakeholder --> uc_view_events : manage events
+uc_view_events --> uc_create_event : create
+uc_view_events --> uc_edit_event : update
+uc_view_events --> uc_delete_event : delete
+
+uc_create_event --> uc_fill_event_form : <<include>>
+uc_fill_event_form --> uc_select_destination : <<include>>
+uc_fill_event_form --> uc_set_datetime : <<include>>
+uc_fill_event_form --> uc_upload_images : <<include>>
+uc_create_event --> uc_submit_event : action
+
+uc_edit_event --> uc_fill_event_form : <<extend>>
+uc_edit_event --> uc_submit_event : <<extend>>
+
+uc_view_events --> uc_view_registrations : <<extend>>
+uc_view_registrations --> uc_view_participants : <<include>>
+uc_view_registrations --> uc_export_participants : action
+
+' ============================================
+' RELATIONSHIPS - Activities
+' ============================================
+stakeholder --> uc_view_activities : manage activities
+uc_view_activities --> uc_create_activity : create
+uc_view_activities --> uc_edit_activity : update
+uc_view_activities --> uc_delete_activity : delete
+
+uc_create_activity --> uc_fill_activity_form : <<include>>
+uc_fill_activity_form --> uc_set_goals : <<include>>
+uc_fill_activity_form --> uc_set_category : <<include>>
+uc_fill_activity_form --> uc_upload_activity_images : <<include>>
+uc_create_activity --> uc_submit_activity : action
+
+uc_edit_activity --> uc_fill_activity_form : <<extend>>
+uc_edit_activity --> uc_submit_activity : <<extend>>
+
+uc_view_activities --> uc_update_progress : manage
+uc_update_progress --> uc_add_results : <<include>>
+uc_update_progress --> uc_complete_activity : action
+
+uc_view_activities --> uc_view_volunteers : view
+uc_view_volunteers --> uc_export_volunteers : action
+
+' ============================================
+' RELATIONSHIPS - Reports
+' ============================================
+stakeholder --> uc_view_reports : manage reports
+uc_view_reports --> uc_create_report : create
+uc_view_reports --> uc_edit_report : update
+
+uc_create_report --> uc_select_dest_report : <<include>>
+uc_create_report --> uc_fill_report_desc : <<include>>
+uc_create_report --> uc_upload_report_photos : <<include>>
+uc_create_report --> uc_fill_recommendations : <<include>>
+uc_create_report --> uc_set_report_status : <<include>>
+uc_create_report --> uc_submit_report : action
+
+uc_edit_report --> uc_update_report : action
+uc_view_reports --> uc_view_public_report : view
+
+' ============================================
+' RELATIONSHIPS - Destinations
+' ============================================
+stakeholder --> uc_view_stakeholder_dests : manage
+uc_view_stakeholder_dests --> uc_request_dest_update : action
+uc_view_stakeholder_dests --> uc_suggest_features : action
+uc_view_stakeholder_dests --> uc_view_dest_events : view
+
+' ============================================
+' RELATIONSHIPS - Validation (Validator)
+' ============================================
+stakeholder --> uc_val_view_pending : validate
+uc_val_view_pending --> uc_val_review : select
+uc_val_review --> uc_val_submission_info : <<include>>
+
+uc_val_review --> uc_val_approve : action
+uc_val_review --> uc_val_reject : action
+uc_val_review --> uc_val_request_changes : action
+
+stakeholder --> uc_val_history : track
+uc_val_history --> uc_val_stats : view
+
+' ============================================
+' RELATIONSHIPS - Analytics
+' ============================================
+stakeholder --> uc_analytics_events : analyze
+stakeholder --> uc_analytics_activities : analyze
+stakeholder --> uc_analytics_reports : analyze
+stakeholder --> uc_view_impact : view
+
+uc_analytics_events --> uc_export_events : export
+uc_analytics_activities --> uc_export_activities : export
+uc_analytics_reports --> uc_export_reports : export
+
+uc_export_events --> uc_generate_pdf : <<extend>>
+uc_export_activities --> uc_generate_pdf : <<extend>>
+uc_export_reports --> uc_generate_pdf : <<extend>>
+
+' ============================================
+' RELATIONSHIPS - Shared Features
+' ============================================
+uc_view_events --> uc_search_global : <<extend>>
+uc_view_activities --> uc_search_global : <<extend>>
+uc_view_reports --> uc_search_global : <<extend>>
+
+uc_view_events --> uc_filter_sort : <<extend>>
+uc_view_activities --> uc_filter_sort : <<extend>>
+uc_val_view_pending --> uc_filter_sort : <<extend>>
+
+uc_create_event --> uc_notifications : <<include>>
+uc_create_activity --> uc_notifications : <<include>>
+uc_submit_report --> uc_notifications : <<include>>
+uc_val_approve --> uc_notifications : <<include>>
+
+uc_stakeholder_dashboard --> uc_responsive : <<extend>>
+uc_view_events --> uc_error_handling : <<extend>>
+
+' ============================================
+' LEGEND
+' ============================================
+note bottom
+  🔐 Authentication: Blue - Stakeholder login & verification
+  📊 Dashboard: Orange - Overview & quick stats
+  🎪 Events: Pink - Tourism event management
+  🌱 Activities: Green - Conservation activity management
+  🌍 Reports: Brown - Environmental reporting
+  🏞️ Destinations: Teal - Destination relationship management
+  ✅ Validation: Purple - Content approval (validator role)
+  📈 Analytics: Gray - Data analysis & export
+  
+  Legend:
+  ➝ actor manages feature
+  ➡️ <<include>> - mandatory flow
+  ➡️ <<extend>> - optional/conditional flow
+end note
+
+@enduml

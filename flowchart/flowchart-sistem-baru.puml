@@ -1,0 +1,81 @@
+@startuml FlowchartSistemBaru
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam activity {
+  BackgroundColor White
+  BorderColor Black
+  FontName "Times New Roman"
+}
+skinparam arrow {
+  Color Black
+  FontName "Times New Roman"
+}
+
+start
+:Buka Smart
+Ecotourism Platform;
+if (User terdaftar?) then (Tidak)
+  :Klik Registrasi;
+  :Isi email, password,
+  nama, telepon;
+  :Verifikasi email;
+  :Login otomatis;
+else (Ya)
+  :Login manual
+  atau Google Auth;
+endif
+:Masuk ke dashboard;
+if (Pilih fitur?) then (Browse Destinasi)
+  :Lihat daftar destinasi;
+  :Filter berdasarkan
+  lokasi, rating;
+  :Lihat detail
+  dan galeri;
+elseif (Tur Virtual 3D) then
+  :Lihat tur virtual;
+  :Jelajahi panorama
+  360 derajat;
+  :Dengarkan audio
+  guide profesional;
+  :Progress dilacak;
+  :Dapatkan sertifikat;
+elseif (Event Wisata) then
+  :Lihat daftar event;
+  :Lihat detail event;
+  :Daftar event online;
+  :Terima notifikasi;
+  :Check-in di event;
+  :Dapatkan sertifikat;
+elseif (Aktivitas Konservasi) then
+  :Lihat program
+  konservasi;
+  :Daftar relawan;
+  :Catat jam kerja;
+  :Dapatkan sertifikat
+  relawan;
+elseif (Konten Edukatif) then
+  :Lihat konten
+  edukatif;
+  :Pilih format:
+  artikel, video,
+  jurnal, infografis;
+  :Baca atau tonton;
+elseif (Laporan Lingkungan) then
+  :Buat laporan
+  monitoring;
+  :Upload foto bukti;
+  :Kirim laporan;
+  :Admin investigasi;
+else (Profil Settings)
+  :Edit profil;
+  :Ubah password;
+  :Kelola notifikasi;
+endif
+:Sistem catat interaksi;
+:Database update
+real-time;
+:Admin monitoring;
+:End of session;
+stop
+@enduml

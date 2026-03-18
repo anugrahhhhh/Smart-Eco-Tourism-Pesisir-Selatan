@@ -1,0 +1,201 @@
+@startuml Content_Validation_Sequence
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+
+actor "Validator/Stakeholder" as V
+participant "Validation Controller" as VC
+participant "Content Model" as CM
+participant "Database" as DB
+participant "Notification Service" as NS
+participant "Email Service" as ES
+
+V -> VC: GET /stakeholder/validation
+activate VC
+
+VC -> CM: Fetch pending content
+activate CM
+CM -> DB: SELECT * FROM tourism_events 
+note right of DB
+  WHERE status='pending_validation'
+  UNION SELECT * FROM conservation_activities...
+end note
+activate DB
+DB --> CM: List of pending content
+deactivate DB
+CM --> VC: Content collection
+deactivate CM
+
+VC --> V: Display validation queue
+deactivate VC
+
+V -> VC: GET /stakeholder/validation/{content_id}
+activate VC
+
+VC -> CM: Fetch content by ID
+activate CM
+CM -> DB: SELECT * FROM content_table WHERE id=?
+activate DB
+DB --> CM: Content record with all details
+deactivate DB
+CM --> VC: Content object
+deactivate CM
+
+VC -> VC: Load validation history
+note right of VC
+  Get previous validation
+  attempts and feedback
+end note
+
+VC --> V: Display content for review
+deactivate VC
+
+V -> V: Review content details
+note right of V
+  Check:
+  - Completeness
+  - Data accuracy
+  - Policy compliance
+  - Quality standards
+end note
+
+V -> VC: POST /stakeholder/validation/{content_id}/approve
+activate VC
+
+alt Approve Action
+  VC -> CM: Update content status
+  activate CM
+  CM -> DB: UPDATE tourism_events 
+  note right of DB
+    SET status='published',
+    validated_at=NOW(),
+    validator_id=?
+  end note
+  activate DB
+  DB --> CM: Updated
+  deactivate DB
+  CM --> VC: Updated content
+  deactivate CM
+  
+  VC -> NS: Send approval notification
+  activate NS
+  
+  NS -> ES: Send email to creator
+  activate ES
+  note right of ES
+    Email: Content approved
+    Include: Approval message,
+    content link
+  end note
+  ES --> NS: Email queued
+  deactivate ES
+  
+  NS -> NS: Create in-app notification
+  NS -> NS: Create dashboard notification
+  VC <- NS: Notification sent
+  deactivate NS
+  
+  VC --> V: 200 OK - Content approved
+  deactivate VC
+  
+else Reject Action
+  V -> VC: POST /stakeholder/validation/{content_id}/reject
+  activate VC
+  
+  V -> VC: Provide rejection reason
+  
+  VC -> CM: Update content status
+  activate CM
+  CM -> DB: UPDATE tourism_events 
+  note right of DB
+    SET status='rejected',
+    rejection_reason=?,
+    validated_at=NOW(),
+    validator_id=?
+  end note
+  activate DB
+  DB --> CM: Updated
+  deactivate DB
+  CM --> VC: Updated content
+  deactivate CM
+  
+  VC -> NS: Send rejection notification
+  activate NS
+  
+  NS -> ES: Send email to creator
+  activate ES
+  note right of ES
+    Email: Content rejected
+    Include: Rejection reason,
+    feedback, resubmit link
+  end note
+  ES --> NS: Email queued
+  deactivate ES
+  
+  NS -> NS: Create in-app notification
+  VC <- NS: Notification sent
+  deactivate NS
+  
+  VC --> V: 200 OK - Content rejected
+  deactivate VC
+  
+else Request Changes Action
+  V -> VC: POST /stakeholder/validation/{content_id}/request-changes
+  activate VC
+  
+  V -> VC: Provide required changes list
+  
+  VC -> CM: Update content status
+  activate CM
+  CM -> DB: UPDATE tourism_events 
+  note right of DB
+    SET status='changes_requested',
+    requested_changes=?,
+    validated_at=NOW(),
+    validator_id=?
+  end note
+  activate DB
+  DB --> CM: Updated
+  deactivate DB
+  CM --> VC: Updated content
+  deactivate CM
+  
+  VC -> NS: Send request notification
+  activate NS
+  
+  NS -> ES: Send email to creator
+  activate ES
+  note right of ES
+    Email: Changes requested
+    Include: Required changes,
+    feedback, edit link
+  end note
+  ES --> NS: Email queued
+  deactivate ES
+  
+  NS -> NS: Create in-app notification
+  VC <- NS: Notification sent
+  deactivate NS
+  
+  VC --> V: 200 OK - Changes requested
+  deactivate VC
+end
+
+V -> VC: GET /stakeholder/validation/history
+activate VC
+
+VC -> CM: Fetch validation history
+activate CM
+CM -> DB: SELECT * FROM validation_logs
+activate DB
+DB --> CM: Validation records
+deactivate DB
+CM --> VC: Validation history
+deactivate CM
+
+VC --> V: Display history with filters
+deactivate VC
+
+@enduml

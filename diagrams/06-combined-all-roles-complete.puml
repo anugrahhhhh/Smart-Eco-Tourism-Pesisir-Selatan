@@ -1,0 +1,288 @@
+@startuml Smart Ecotourism - Complete System
+!define DIRECTION left to right
+skinparam backgroundColor #FAFAFA
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #333333
+skinparam arrowColor #555555
+skinparam fontName Segoe UI
+skinparam fontSize 11
+skinparam linetype ortho
+skinparam padding 20
+skinparam defaultFontColor #333333
+
+title Smart Ecotourism Platform\n**Sistem Lengkap Semua Role** | Complete System with All Roles
+
+' ============================================
+' ACTORS
+' ============================================
+:👤 Wisatawan: as tourist
+:👨‍💼 Administrator: as admin  
+:🤝 Stakeholder: as stakeholder
+
+' ============================================
+' TOURIST SECTION (LEFT)
+' ============================================
+package "👤 WISATAWAN - TOURIST" #E3F2FD {
+    package "🔐 Autentikasi" {
+        usecase "Daftar" as t_register
+        usecase "Login" as t_login
+        usecase "OAuth Google" as t_oauth
+    }
+    
+    package "🌍 Jelajah & Temukan" {
+        usecase "Browse Destinasi" as t_browse
+        usecase "Detail Destinasi" as t_detail
+        usecase "Peta Interaktif" as t_map
+    }
+    
+    package "🎮 Tur Virtual 3D" {
+        usecase "Mulai Tur 3D" as t_tour
+        usecase "Interact Hotspot" as t_hotspot
+        usecase "Tandai Selesai" as t_complete
+    }
+    
+    package "📚 Konten Edukatif" {
+        usecase "Browse Konten" as t_edu
+        usecase "Baca/Tonton" as t_consume
+    }
+    
+    package "🎪 Event & Volunteer" {
+        usecase "Daftar Event" as t_event
+        usecase "Jadi Relawan" as t_volunteer
+    }
+    
+    package "👤 Dashboard Personal" {
+        usecase "Lihat Dashboard" as t_dashboard
+        usecase "Edit Profil" as t_profile
+        usecase "Lihat Badges" as t_badges
+    }
+}
+
+' ============================================
+' ADMIN SECTION (CENTER)
+' ============================================
+package "👨‍💼 ADMINISTRATOR - ADMIN" #FFF3E0 {
+    package "🔐 Autentikasi Admin" {
+        usecase "Login Panel" as a_login
+        usecase "Logout" as a_logout
+    }
+    
+    package "📊 Dashboard & Monitoring" {
+        usecase "View Dashboard" as a_dash
+        usecase "Lihat Statistik" as a_stats
+        usecase "Activity Log" as a_logs
+    }
+    
+    package "🏞️ Kelola Destinasi" {
+        usecase "Buat Destinasi" as a_create_dest
+        usecase "Edit Destinasi" as a_edit_dest
+        usecase "Hapus Destinasi" as a_delete_dest
+        usecase "Publikasi/Archive" as a_publish
+    }
+    
+    package "🎮 Kelola Tur Virtual" {
+        usecase "Buat Tur" as a_create_tour
+        usecase "Upload 3D Model" as a_upload_3d
+        usecase "Manage Hotspot" as a_hotspot
+        usecase "Edit Tur" as a_edit_tour
+    }
+    
+    package "📚 Kelola Konten" {
+        usecase "Buat Konten" as a_create_content
+        usecase "Edit Konten" as a_edit_content
+        usecase "Publikasi Konten" as a_publish_content
+    }
+    
+    package "👥 Manajemen User" {
+        usecase "View User" as a_users
+        usecase "Edit Role" as a_edit_role
+        usecase "Deactivate" as a_deactivate
+    }
+    
+    package "✅ Validasi Konten" {
+        usecase "Review Content" as a_review
+        usecase "Approve/Reject" as a_approve
+    }
+}
+
+' ============================================
+' STAKEHOLDER SECTION (RIGHT)
+' ============================================
+package "🤝 PEMANGKU KEPENTINGAN - STAKEHOLDER" #E8F5E9 {
+    package "🔐 Autentikasi Stakeholder" {
+        usecase "Daftar Organisasi" as s_register
+        usecase "Login" as s_login
+        usecase "Verifikasi Akun" as s_verify
+    }
+    
+    package "📊 Dashboard Stakeholder" {
+        usecase "Lihat Dashboard" as s_dash
+        usecase "Lihat Statistik" as s_stats
+    }
+    
+    package "🎪 Kelola Event Wisata" {
+        usecase "Buat Event" as s_event
+        usecase "Edit Event" as s_edit_event
+        usecase "View Pendaftar" as s_view_part
+        usecase "Export Peserta" as s_export_part
+    }
+    
+    package "🌱 Aktivitas Konservasi" {
+        usecase "Buat Aktivitas" as s_activity
+        usecase "Edit Aktivitas" as s_edit_activity
+        usecase "Update Progress" as s_progress
+        usecase "Tandai Selesai" as s_finish_activity
+        usecase "Lihat Volunteer" as s_volunteers
+    }
+    
+    package "🌍 Laporan Lingkungan" {
+        usecase "Buat Laporan" as s_report
+        usecase "Edit Laporan" as s_edit_report
+        usecase "Submit Laporan" as s_submit_report
+    }
+    
+    package "📈 Analytics & Export" {
+        usecase "View Analytics" as s_analytics
+        usecase "Export Data" as s_export
+    }
+    
+    package "✅ Validator Role" {
+        usecase "Review Content" as s_review
+        usecase "Approve/Reject" as s_val_approve
+    }
+}
+
+' ============================================
+' SHARED FEATURES (BOTTOM)
+' ============================================
+package "🔄 FITUR BERSAMA SEMUA ROLE - SHARED FEATURES" #F5F5F5 {
+    usecase "🔍 Search Global" as share_search
+    usecase "🔽 Filter & Sort" as share_filter
+    usecase "🔔 Notifikasi" as share_notif
+    usecase "📱 Responsive Design" as share_responsive
+    usecase "⚠️ Error Handling" as share_error
+}
+
+' ============================================
+' TOURIST RELATIONSHIPS
+' ============================================
+tourist --> t_register : register
+tourist --> t_login : login
+t_register ..> t_login : <<include>>
+t_login --> t_browse : <<include>>
+
+tourist --> t_browse : browse
+t_browse --> t_detail : select
+t_detail --> t_tour : experience
+t_tour --> t_hotspot : interact
+t_tour --> t_complete : finalize
+
+t_browse --> t_map : navigate
+tourist --> t_edu : learn
+t_edu --> t_consume : access
+
+tourist --> t_event : participate
+tourist --> t_volunteer : volunteer
+
+tourist --> t_dashboard : manage
+t_dashboard --> t_profile : update
+t_dashboard --> t_badges : view
+
+t_browse -.-> share_search
+t_browse -.-> share_filter
+t_event -.-> share_notif
+t_dashboard -.-> share_responsive
+
+' ============================================
+' ADMIN RELATIONSHIPS
+' ============================================
+admin --> a_login : login
+a_login --> a_dash : <<include>>
+admin --> a_logout : logout
+
+admin --> a_users : manage
+a_users --> a_edit_role : update
+
+admin --> a_create_dest : create
+a_create_dest --> a_publish : publish
+admin --> a_edit_dest : update
+admin --> a_delete_dest : delete
+
+admin --> a_create_tour : manage
+a_create_tour --> a_upload_3d : <<include>>
+a_create_tour --> a_hotspot : <<include>>
+admin --> a_edit_tour : update
+
+admin --> a_create_content : manage
+a_create_content --> a_publish_content : <<include>>
+admin --> a_edit_content : update
+
+admin --> a_review : validate
+a_review --> a_approve : action
+
+a_users -.-> share_search
+a_users -.-> share_filter
+a_approve -.-> share_notif
+a_dash -.-> share_responsive
+
+' ============================================
+' STAKEHOLDER RELATIONSHIPS
+' ============================================
+stakeholder --> s_register : register
+stakeholder --> s_login : login
+s_register --> s_verify : pending
+s_verify --> s_login : after_approval
+s_login --> s_dash : <<include>>
+
+stakeholder --> s_event : create
+s_event --> s_view_part : manage
+s_view_part --> s_export_part : export
+
+stakeholder --> s_activity : create
+s_activity --> s_progress : update
+s_progress --> s_finish_activity : complete
+s_activity --> s_volunteers : manage
+
+stakeholder --> s_report : create
+s_report --> s_submit_report : submit
+
+stakeholder --> s_analytics : analyze
+s_analytics --> s_export : export
+
+stakeholder --> s_review : validate
+s_review --> s_val_approve : action
+
+s_event -.-> share_search
+s_activity -.-> share_filter
+s_submit_report -.-> share_notif
+s_dash -.-> share_responsive
+
+' ============================================
+' LEGEND
+' ============================================
+note right
+  **📊 STRUKTUR SISTEM:**
+  
+  🔵 **WISATAWAN** (Kiri)
+  Menjelajahi destinasi, tur virtual,
+  konten edukatif, event, volunteer
+  
+  🟠 **ADMINISTRATOR** (Tengah)
+  Kelola sistem, destinasi, konten,
+  user, dan validasi
+  
+  🟢 **STAKEHOLDER** (Kanan)
+  Event/aktivitas, laporan lingkungan,
+  analytics, dan validasi konten
+  
+  ⚪ **FITUR BERSAMA** (Bawah)
+  Search, filter, notifikasi, responsive,
+  error handling untuk semua role
+  
+  **SIMBOL:**
+  ➝ mengakses/menggunakan
+  ➡️ <<include>> flow utama
+  ─..─ fitur bersama
+end note
+
+@enduml

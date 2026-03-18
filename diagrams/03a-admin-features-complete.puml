@@ -1,0 +1,317 @@
+@startuml Admin Features Complete
+!define DIRECTION top to bottom
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #FFF3E0
+skinparam classBorderColor #E65100
+skinparam arrowColor #E65100
+skinparam fontName Arial
+skinparam fontSize 11
+
+title Administrator Features - Complete Use Case Diagram\nAdministrator - Fitur Lengkap
+
+' ============================================
+' ACTOR
+' ============================================
+:Administrator: as admin
+:Super Admin: as superadmin
+
+' ============================================
+' AUTHENTICATION
+' ============================================
+rectangle "🔐 AUTENTIKASI ADMIN" {
+    (Pendaftaran Admin) as uc_admin_register
+    (Masuk ke Panel Admin) as uc_admin_login
+    (Masuk dengan Google OAuth) as uc_admin_google
+    (Reset Password Admin) as uc_admin_reset
+    (Keluar dari Panel) as uc_admin_logout
+}
+
+' ============================================
+' ADMIN DASHBOARD
+' ============================================
+rectangle "📊 DASBOR ADMINISTRATOR" {
+    (Lihat Dashboard Admin) as uc_admin_dashboard
+    (Lihat Statistik Sistem) as uc_view_stats
+    (Lihat Activity Log) as uc_view_activity_log
+    (Lihat Pending Validations) as uc_pending_validations
+}
+
+' ============================================
+' DESTINATION MANAGEMENT
+' ============================================
+rectangle "🏞️ MANAJEMEN DESTINASI" {
+    rectangle "CRUD Destinasi" {
+        (Lihat Daftar Destinasi) as uc_view_dest_list
+        (Buat Destinasi Baru) as uc_create_dest
+        (Edit Destinasi) as uc_edit_dest
+        (Hapus Destinasi) as uc_delete_dest
+    }
+    
+    rectangle "Operasi Destinasi" {
+        (Publish Destinasi) as uc_publish_dest
+        (Archive Destinasi) as uc_archive_dest
+        (Kelola Gambar Destinasi) as uc_manage_dest_images
+        (Assign Kategori) as uc_assign_category
+    }
+}
+
+' ============================================
+' VIRTUAL TOUR MANAGEMENT
+' ============================================
+rectangle "🎮 MANAJEMEN TUR VIRTUAL 3D" {
+    rectangle "CRUD Tours" {
+        (Lihat Daftar Tur) as uc_view_tour_list
+        (Buat Tur Virtual) as uc_create_tour
+        (Edit Tur Virtual) as uc_edit_tour
+        (Hapus Tur Virtual) as uc_delete_tour
+    }
+    
+    rectangle "Tour Content" {
+        (Upload Model 3D) as uc_upload_3d
+        (Manajemen Tour Spots) as uc_manage_spots
+        (Add Hotspot Info) as uc_add_hotspot
+        (Add Audio Guide) as uc_add_audio
+        (Preview Tur) as uc_preview_tour
+    }
+}
+
+' ============================================
+' EDUCATIONAL CONTENT MANAGEMENT
+' ============================================
+rectangle "📚 MANAJEMEN KONTEN EDUKATIF" {
+    rectangle "CRUD Content" {
+        (Lihat Daftar Konten) as uc_view_content_list
+        (Buat Konten Edukatif) as uc_create_content
+        (Edit Konten) as uc_edit_content
+        (Hapus Konten) as uc_delete_content
+    }
+    
+    rectangle "Content Types" {
+        (Buat Artikel) as uc_create_article
+        (Upload Video) as uc_upload_video
+        (Buat Konten Interaktif) as uc_create_interactive
+    }
+    
+    rectangle "Content Management" {
+        (Publish Konten) as uc_publish_content
+        (Assign Tags) as uc_assign_tags
+        (Link Destinasi) as uc_link_destination
+        (Set Difficulty Level) as uc_set_difficulty
+    }
+}
+
+' ============================================
+' USER MANAGEMENT
+' ============================================
+rectangle "👥 MANAJEMEN PENGGUNA" {
+    rectangle "View Users" {
+        (Lihat Daftar User) as uc_view_users
+        (Lihat Detail User) as uc_view_user_detail
+        (Filter User) as uc_filter_users
+        (Search User) as uc_search_users
+    }
+    
+    rectangle "User Operations" {
+        (Edit Role User) as uc_edit_user_role
+        (Assign Admin Role) as uc_assign_admin
+        (Assign Stakeholder Role) as uc_assign_stakeholder
+        (Deactivate User) as uc_deactivate_user
+        (Reactivate User) as uc_reactivate_user
+    }
+    
+    rectangle "User Monitoring" {
+        (Lihat Activity User) as uc_user_activity
+        (Lihat Login History) as uc_login_history
+        (View Submissions) as uc_view_submissions
+    }
+}
+
+' ============================================
+' CONTENT VALIDATION
+' ============================================
+rectangle "✅ VALIDASI KONTEN" {
+    rectangle "Validation Tasks" {
+        (Lihat Pending Validation) as uc_view_pending
+        (Review Konten) as uc_review_content
+        (View Submission Info) as uc_submission_info
+        (View Validation History) as uc_validation_history
+    }
+    
+    rectangle "Validation Actions" {
+        (Approve Konten) as uc_approve_content
+        (Reject Konten) as uc_reject_content
+        (Request Changes) as uc_request_changes
+    }
+}
+
+' ============================================
+' SYSTEM MANAGEMENT
+' ============================================
+rectangle "⚙️ MANAJEMEN SISTEM" {
+    rectangle "System Settings" {
+        (Lihat System Settings) as uc_view_settings
+        (Update Settings) as uc_update_settings
+        (Manage Site Config) as uc_manage_config
+    }
+    
+    rectangle "System Monitoring" {
+        (Lihat System Health) as uc_system_health
+        (View Error Logs) as uc_view_errors
+        (View Performance) as uc_view_performance
+    }
+}
+
+' ============================================
+' SHARED FEATURES
+' ============================================
+rectangle "🔄 FITUR BERSAMA" {
+    (Search Global) as uc_search_global
+    (Filter & Sort Data) as uc_filter_sort
+    (Terima Notifikasi) as uc_notifications
+    (Responsive Design) as uc_responsive
+    (Error Handling) as uc_error_handling
+}
+
+' ============================================
+' RELATIONSHIPS - Authentication
+' ============================================
+admin --> uc_admin_login : login
+superadmin --> uc_admin_login : login
+uc_admin_login --> uc_admin_dashboard : <<include>>
+admin --> uc_admin_logout : logout
+
+' ============================================
+' RELATIONSHIPS - Dashboard
+' ============================================
+admin --> uc_admin_dashboard : manage
+uc_admin_dashboard --> uc_view_stats : <<include>>
+uc_admin_dashboard --> uc_view_activity_log : <<include>>
+uc_admin_dashboard --> uc_pending_validations : <<include>>
+
+' ============================================
+' RELATIONSHIPS - Destinations
+' ============================================
+admin --> uc_view_dest_list : manage destinations
+uc_view_dest_list --> uc_search_users : <<include>>
+uc_view_dest_list --> uc_filter_users : <<include>>
+uc_view_dest_list --> uc_create_dest : create
+uc_view_dest_list --> uc_edit_dest : update
+uc_view_dest_list --> uc_delete_dest : delete
+uc_view_dest_list --> uc_publish_dest : <<extend>>
+uc_view_dest_list --> uc_archive_dest : <<extend>>
+
+uc_create_dest --> uc_manage_dest_images : <<include>>
+uc_create_dest --> uc_assign_category : <<include>>
+uc_edit_dest --> uc_manage_dest_images : <<extend>>
+
+' ============================================
+' RELATIONSHIPS - Virtual Tours
+' ============================================
+admin --> uc_view_tour_list : manage tours
+uc_view_tour_list --> uc_create_tour : create
+uc_view_tour_list --> uc_edit_tour : update
+uc_view_tour_list --> uc_delete_tour : delete
+uc_view_tour_list --> uc_preview_tour : <<extend>>
+
+uc_create_tour --> uc_upload_3d : <<include>>
+uc_create_tour --> uc_manage_spots : <<include>>
+uc_manage_spots --> uc_add_hotspot : <<include>>
+uc_manage_spots --> uc_add_audio : <<extend>>
+
+uc_edit_tour --> uc_upload_3d : <<extend>>
+uc_edit_tour --> uc_manage_spots : <<extend>>
+
+' ============================================
+' RELATIONSHIPS - Educational Content
+' ============================================
+admin --> uc_view_content_list : manage content
+uc_view_content_list --> uc_create_content : create
+uc_view_content_list --> uc_edit_content : update
+uc_view_content_list --> uc_delete_content : delete
+
+uc_create_content --> uc_create_article : <<extend>>
+uc_create_content --> uc_upload_video : <<extend>>
+uc_create_content --> uc_create_interactive : <<extend>>
+
+uc_create_content --> uc_assign_tags : <<include>>
+uc_create_content --> uc_link_destination : <<include>>
+uc_create_content --> uc_publish_content : <<include>>
+uc_create_content --> uc_set_difficulty : <<include>>
+
+' ============================================
+' RELATIONSHIPS - User Management
+' ============================================
+superadmin --> uc_view_users : manage users
+uc_view_users --> uc_filter_users : <<include>>
+uc_view_users --> uc_search_users : <<include>>
+uc_view_users --> uc_view_user_detail : select
+
+uc_view_user_detail --> uc_edit_user_role : manage
+uc_edit_user_role --> uc_assign_admin : <<extend>>
+uc_edit_user_role --> uc_assign_stakeholder : <<extend>>
+uc_edit_user_role --> uc_deactivate_user : <<extend>>
+uc_edit_user_role --> uc_reactivate_user : <<extend>>
+
+uc_view_user_detail --> uc_user_activity : view
+uc_view_user_detail --> uc_login_history : view
+uc_view_user_detail --> uc_view_submissions : view
+
+' ============================================
+' RELATIONSHIPS - Content Validation
+' ============================================
+admin --> uc_view_pending : validate
+uc_view_pending --> uc_review_content : select
+uc_review_content --> uc_submission_info : <<include>>
+uc_review_content --> uc_validation_history : <<include>>
+
+uc_review_content --> uc_approve_content : action
+uc_review_content --> uc_reject_content : action
+uc_review_content --> uc_request_changes : action
+
+' ============================================
+' RELATIONSHIPS - System Management
+' ============================================
+superadmin --> uc_view_settings : configure
+uc_view_settings --> uc_update_settings : modify
+uc_view_settings --> uc_manage_config : modify
+superadmin --> uc_system_health : monitor
+uc_system_health --> uc_view_errors : <<include>>
+uc_system_health --> uc_view_performance : <<include>>
+
+' ============================================
+' RELATIONSHIPS - Shared Features
+' ============================================
+uc_view_dest_list --> uc_search_global : <<extend>>
+uc_view_dest_list --> uc_filter_sort : <<extend>>
+uc_view_tour_list --> uc_filter_sort : <<extend>>
+uc_view_content_list --> uc_filter_sort : <<extend>>
+uc_view_users --> uc_filter_sort : <<extend>>
+uc_view_pending --> uc_search_global : <<extend>>
+
+uc_approve_content --> uc_notifications : <<include>>
+uc_reject_content --> uc_notifications : <<include>>
+uc_assign_admin --> uc_notifications : <<include>>
+
+uc_view_users --> uc_responsive : <<extend>>
+uc_view_dest_list --> uc_error_handling : <<extend>>
+
+' ============================================
+' LEGEND
+' ============================================
+note bottom
+  🔐 Authentication: Green - Admin-only login
+  📊 Dashboard: Blue - System overview & stats
+  🏞️ Destinations: Orange - Location management
+  🎮 Virtual Tours: Purple - 3D experience creation
+  📚 Educational: Brown - Learning content
+  👥 Users: Pink - User role management
+  ✅ Validation: Green - Content approval workflow
+  ⚙️ System: Gray - Settings & monitoring
+  
+  Legend:
+  ➝ actor manages feature
+  ➡️ <<include>> - mandatory flow
+  ➡️ <<extend>> - optional/conditional flow
+end note
+
+@enduml

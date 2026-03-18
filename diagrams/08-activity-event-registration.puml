@@ -1,0 +1,72 @@
+@startuml Event_Registration_Flow
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+skinparam activityStartColor #66BB6A
+skinparam activityEndColor #EF5350
+
+start
+:Tourist browse events;
+:View event list page;
+:Tourist select event;
+:Access event detail page;
+:System fetch event details;
+:Display event information;
+:Show event title, date, location;
+:Show expected participants count;
+:Show current participant count;
+:Tourist logged in?;
+decision "Tourist authenticated?"
+  if "No" then
+    :Display "Login required" message;
+    :Show login link;
+    :Tourist login;
+  else
+  endif
+:Tourist review event details;
+:Tourist click "Register" button;
+:System check event capacity;
+decision "Event at capacity?"
+  if "Yes" then
+    :Display "Event is full" message;
+    :Suggest alternative events;
+    stop
+  else
+  endif
+:System check if already registered;
+decision "Already registered?"
+  if "Yes" then
+    :Display "Already registered" message;
+    stop
+  else
+  endif
+:System show confirmation dialog;
+:Tourist confirm registration;
+:Create EventParticipant record;
+:Link tourist to event;
+:Increment actual_participants count;
+:Update event status;
+:Send confirmation notification;
+:Send email confirmation;
+:Send in-app notification;
+:Notify event organizer;
+:Send new participant alert to stakeholder;
+:Redirect to confirmation page;
+:Display registration success message;
+:Show event details in dashboard;
+:Tourist can view event in "My Events";
+:Tourist can modify/cancel registration (future);
+stop
+
+note right
+  Use Cases Covered:
+  - UC-3.5: Tourist Register for Events
+  - Event Capacity Management
+  - Duplicate Registration Prevention
+  - Multi-channel Notifications
+  - Dashboard Integration
+end note
+
+@enduml

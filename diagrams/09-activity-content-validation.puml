@@ -1,0 +1,81 @@
+@startuml Content_Validation_Flow
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+skinparam activityStartColor #66BB6A
+skinparam activityEndColor #EF5350
+
+start
+:Stakeholder create content;
+:Fill event/activity/report form;
+:Provide all required information;
+:Submit form;
+:System validate input;
+decision "Input valid?"
+  if "No" then
+    :Display validation errors;
+    repeat :Edit and resubmit;
+    back to "System validate input"
+  else
+  endif
+:System save content as "draft";
+:System update status to "pending_validation";
+:Notify validator/admin;
+:Send validation notification;
+:Content appears in validation queue;
+:Validator access validation interface;
+:Validator view pending content list;
+:View content status: pending_validation;
+:Validator select content to review;
+:Validator view content detail;
+:Validator review all information;
+:Validator check data completeness;
+:Validator assess quality;
+:Validator check for policy compliance;
+:Validator have 3 decision options;
+:Validator option 1: Approve;
+:Validator option 2: Reject with feedback;
+:Validator option 3: Request changes;
+decision "Validator Decision?"
+  if "Approve" then
+    :Update content status to "published";
+    :Notify content creator;
+    :Send approval notification;
+    :Content now visible to tourists;
+    :Add to dashboard for creator;
+    :Record in validation history;
+  else if "Reject" then
+    :Update content status to "rejected";
+    :Prepare rejection message;
+    :Include specific feedback;
+    :Notify content creator;
+    :Send rejection email;
+    :Creator can revise and resubmit;
+    :Resubmitted content goes to queue again;
+  else if "Request Changes" then
+    :Update status to "changes_requested";
+    :Include required changes list;
+    :Notify content creator;
+    :Send request feedback;
+    :Creator must edit and resubmit;
+    :Resubmitted goes to validation again;
+  else
+  endif
+:Record validation decision;
+:Update validation history;
+:Timestamp validation action;
+:Validation workflow complete;
+stop
+
+note right
+  Use Cases Covered:
+  - UC-4.2: Create Event (validation flow)
+  - UC-4.5: Create Activity (validation flow)
+  - UC-4.7: Create Report (validation flow)
+  - UC-4.9: Content Validation Interface
+  - UC-4.10: Validation History
+end note
+
+@enduml

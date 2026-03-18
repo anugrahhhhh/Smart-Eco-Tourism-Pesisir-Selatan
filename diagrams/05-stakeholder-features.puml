@@ -1,0 +1,194 @@
+@startuml Stakeholder_Features
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+
+actor "Stakeholder" as S
+
+rectangle "Stakeholder Features" {
+    usecase "UC-4.1: Stakeholder Dashboard" as StakeholderDash
+    usecase "UC-4.1.1: View Statistics" as ViewStats
+    usecase "UC-4.1.2: See Recent Activity" as RecentActivity
+    usecase "UC-4.1.3: View Pending Validations" as PendingValidation
+    
+    usecase "UC-4.2: Create Tourism Event" as CreateEvent
+    usecase "UC-4.2.1: Fill Event Form" as FillEventForm
+    usecase "UC-4.2.2: Select Destination" as SelectDestEvent
+    usecase "UC-4.2.3: Set Date & Time" as SetDateTime
+    usecase "UC-4.2.4: Submit for Validation" as SubmitEvent
+    usecase "UC-4.2.5: Track Status" as TrackEventStatus
+    
+    usecase "UC-4.3: Edit Event" as EditEvent
+    usecase "UC-4.3.1: Update Event Info" as UpdateEventInfo
+    usecase "UC-4.3.2: Notify Participants" as NotifyParticipants
+    usecase "UC-4.3.3: Update Status" as UpdateEventStatus
+    
+    usecase "UC-4.4: Delete Event" as DeleteEvent
+    usecase "UC-4.4.1: Confirm Delete" as ConfirmDeleteEvent
+    usecase "UC-4.4.2: Notify Participants" as NotifyDeleteEvent
+    
+    usecase "UC-4.5: Create Conservation Activity" as CreateActivity
+    usecase "UC-4.5.1: Fill Activity Form" as FillActivityForm
+    usecase "UC-4.5.2: Select Category" as SelectCategory
+    usecase "UC-4.5.3: Set Goals" as SetGoals
+    usecase "UC-4.5.4: Upload Images" as UploadActImages
+    usecase "UC-4.5.5: Submit for Validation" as SubmitActivity
+    
+    usecase "UC-4.6: Update Activity Progress" as UpdateActivity
+    usecase "UC-4.6.1: Complete Activity" as CompleteActivity
+    usecase "UC-4.6.2: Add Results" as AddResults
+    usecase "UC-4.6.3: Upload Evidence" as UploadEvidence
+    usecase "UC-4.6.4: Notify Volunteers" as NotifyVolunteers
+    
+    usecase "UC-4.7: Create Environmental Report" as CreateReport
+    usecase "UC-4.7.1: Select Destination" as SelectDestReport
+    usecase "UC-4.7.2: Report Observations" as ReportObservations
+    usecase "UC-4.7.3: Set Status" as SetReportStatus
+    usecase "UC-4.7.4: Upload Evidence Photos" as UploadReportPhotos
+    usecase "UC-4.7.5: Publish Report" as PublishReport
+    
+    usecase "UC-4.8: Manage Stakeholder Destinations" as ManageDestStake
+    usecase "UC-4.8.1: View Related Destinations" as ViewRelatedDest
+    usecase "UC-4.8.2: Request Updates" as RequestUpdates
+    usecase "UC-4.8.3: Suggest Features" as SuggestFeatures
+    
+    usecase "UC-4.9: Content Validation Interface" as Validation
+    usecase "UC-4.9.1: View Pending Content" as ViewPendingContent
+    usecase "UC-4.9.2: Review Content" as ReviewContent
+    usecase "UC-4.9.3: Approve Content" as ApproveContent
+    usecase "UC-4.9.4: Reject Content" as RejectContent
+    usecase "UC-4.9.5: Request Changes" as RequestChanges
+    usecase "UC-4.9.6: Send Feedback" as SendFeedback
+    
+    usecase "UC-4.10: Validation History" as ValidationHistory
+    usecase "UC-4.10.1: View Approved Items" as ViewApproved
+    usecase "UC-4.10.2: View Rejected Items" as ViewRejected
+    usecase "UC-4.10.3: Filter by Date" as FilterByDate
+    usecase "UC-4.10.4: Filter by Type" as FilterByType
+    
+    usecase "UC-4.11: Export Reports" as ExportData
+    usecase "UC-4.11.1: Export Events" as ExportEvents
+    usecase "UC-4.11.2: Export Activities" as ExportActivities
+    usecase "UC-4.11.3: Export Reports" as ExportReports
+    usecase "UC-4.11.4: Select Filters" as SelectFilters
+    usecase "UC-4.11.5: Generate File" as GenerateFile
+    
+    usecase "Validate Input Data" as ValidateData
+    usecase "Generate Notifications" as GenNotif
+    usecase "Update Content Status" as UpdateContentStatus
+}
+
+S --> StakeholderDash
+S --> CreateEvent
+S --> EditEvent
+S --> DeleteEvent
+S --> CreateActivity
+S --> UpdateActivity
+S --> CreateReport
+S --> ManageDestStake
+S --> Validation
+S --> ValidationHistory
+S --> ExportData
+
+StakeholderDash --> ViewStats : includes
+StakeholderDash --> RecentActivity : includes
+StakeholderDash --> PendingValidation : includes
+
+CreateEvent --> FillEventForm : includes
+CreateEvent --> SelectDestEvent : includes
+CreateEvent --> SetDateTime : includes
+CreateEvent --> SubmitEvent : includes
+CreateEvent --> TrackEventStatus : includes
+CreateEvent --> ValidateData : includes
+
+FillEventForm --> ValidateData : includes
+SubmitEvent --> UpdateContentStatus : includes
+SubmitEvent --> GenNotif : includes
+
+EditEvent --> UpdateEventInfo : includes
+EditEvent --> NotifyParticipants : includes
+EditEvent --> UpdateEventStatus : includes
+EditEvent --> ValidateData : includes
+
+DeleteEvent --> ConfirmDeleteEvent : includes
+DeleteEvent --> NotifyDeleteEvent : includes
+
+CreateActivity --> FillActivityForm : includes
+CreateActivity --> SelectCategory : includes
+CreateActivity --> SetGoals : includes
+CreateActivity --> UploadActImages : includes
+CreateActivity --> SubmitActivity : includes
+CreateActivity --> ValidateData : includes
+
+SubmitActivity --> UpdateContentStatus : includes
+SubmitActivity --> GenNotif : includes
+
+UpdateActivity --> CompleteActivity : includes
+UpdateActivity --> AddResults : includes
+UpdateActivity --> UploadEvidence : includes
+UpdateActivity --> NotifyVolunteers : includes
+UpdateActivity --> UpdateContentStatus : includes
+
+CreateReport --> SelectDestReport : includes
+CreateReport --> ReportObservations : includes
+CreateReport --> SetReportStatus : includes
+CreateReport --> UploadReportPhotos : includes
+CreateReport --> PublishReport : includes
+CreateReport --> ValidateData : includes
+
+PublishReport --> GenNotif : includes
+
+ManageDestStake --> ViewRelatedDest : includes
+ManageDestStake --> RequestUpdates : includes
+ManageDestStake --> SuggestFeatures : includes
+
+Validation --> ViewPendingContent : includes
+Validation --> ReviewContent : includes
+Validation --> ApproveContent : includes
+Validation --> RejectContent : includes
+Validation --> RequestChanges : includes
+
+ApproveContent --> SendFeedback : includes
+ApproveContent --> UpdateContentStatus : includes
+ApproveContent --> GenNotif : includes
+
+RejectContent --> SendFeedback : includes
+RejectContent --> UpdateContentStatus : includes
+RejectContent --> GenNotif : includes
+
+RequestChanges --> SendFeedback : includes
+
+ValidationHistory --> ViewApproved : includes
+ValidationHistory --> ViewRejected : includes
+ValidationHistory --> FilterByDate : includes
+ValidationHistory --> FilterByType : includes
+
+ExportData --> ExportEvents : includes
+ExportData --> ExportActivities : includes
+ExportData --> ExportReports : includes
+ExportData --> SelectFilters : includes
+ExportData --> GenerateFile : includes
+
+note right of CreateEvent
+  Create tourism events
+  for attracting tourists
+end note
+
+note right of CreateActivity
+  Create conservation
+  activities for volunteers
+end note
+
+note right of Validation
+  Approve/reject
+  user submitted content
+end note
+
+note right of ExportData
+  Export data to PDF/Excel
+  for reporting and analysis
+end note
+
+@enduml

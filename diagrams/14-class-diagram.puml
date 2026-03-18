@@ -1,0 +1,318 @@
+@startuml Class_Diagram
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #333333
+skinparam arrowColor #555555
+skinparam fontName Segoe UI
+skinparam fontSize 11
+
+title Smart Ecotourism Platform - Class Diagram
+
+class User {
+    - id: int
+    - name: string
+    - email: string
+    - password: string (hashed)
+    - google_id: string
+    - roles: array
+    - phone: string
+    - address: string
+    - avatar: string
+    - email_verified_at: timestamp
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + getRole(): string
+    + hasRole(role): bool
+    + hasAnyRole(...roles): bool
+    + addRole(role): void
+    + removeRole(role): void
+    + isAdmin(): bool
+    + isTourist(): bool
+    + isStakeholder(): bool
+    + completedTours(): belongsToMany
+}
+
+class Destination {
+    - id: int
+    - name: string
+    - slug: string
+    - description: string
+    - full_description: string
+    - location: string
+    - latitude: decimal(8)
+    - longitude: decimal(8)
+    - thumbnail: string
+    - gallery: array
+    - status: enum
+    - view_count: int
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + assets(): hasMany
+    + virtualTours(): hasMany
+    + tourismEvents(): hasMany
+    + conservationActivities(): hasMany
+    + educationalContents(): hasMany
+    + reports(): hasMany
+    + incrementViewCount(): void
+}
+
+class VirtualTour {
+    - id: int
+    - destination_id: int (FK)
+    - name: string
+    - slug: string
+    - description: string
+    - thumbnail: string
+    - duration: int
+    - difficulty: string
+    - status: enum
+    - completion_count: int
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + destination(): belongsTo
+    + tourSpots(): hasMany
+    + completedBy(): belongsToMany
+    + incrementCompletionCount(): void
+}
+
+class TourSpot {
+    - id: int
+    - virtual_tour_id: int (FK)
+    - name: string
+    - order: int
+    - description: string
+    - panorama_image: string
+    - position_x: decimal(2)
+    - position_y: decimal(2)
+    - position_z: decimal(2)
+    - hotspots: array
+    - audio_guide: string
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + virtualTour(): belongsTo
+}
+
+class EducationalContent {
+    - id: int
+    - destination_id: int (FK)
+    - title: string
+    - slug: string
+    - type: enum
+    - content: text
+    - video_url: string
+    - journal_url: string
+    - thumbnail: string
+    - status: enum
+    - view_count: int
+    - submitted_by_id: int (FK)
+    - validated_by_id: int (FK)
+    - validation_status: enum
+    - validation_notes: text
+    - validated_at: timestamp
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + destination(): belongsTo
+    + submittedBy(): belongsTo
+    + validatedBy(): belongsTo
+    + incrementViewCount(): void
+}
+
+class TourismEvent {
+    - id: int
+    - destination_id: int (FK)
+    - stakeholder_id: int (FK)
+    - title: string
+    - description: string
+    - start_date: datetime
+    - end_date: datetime
+    - location: string
+    - status: enum
+    - expected_participants: int
+    - actual_participants: int
+    - outcomes: text
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + destination(): belongsTo
+    + stakeholder(): belongsTo
+    + participants(): hasMany
+}
+
+class EventParticipant {
+    - id: int
+    - user_id: int (FK)
+    - tourism_event_id: int (FK)
+    - status: enum
+    - registered_at: datetime
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + user(): belongsTo
+    + event(): belongsTo
+}
+
+class ConservationActivity {
+    - id: int
+    - destination_id: int (FK)
+    - stakeholder_id: int (FK)
+    - title: string
+    - description: string
+    - category: string
+    - status: enum
+    - start_date: datetime
+    - end_date: datetime
+    - volunteers_count: int
+    - results: text
+    - image: string
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + destination(): belongsTo
+    + stakeholder(): belongsTo
+    + volunteers(): hasMany
+}
+
+class Volunteer {
+    - id: int
+    - user_id: int (FK)
+    - conservation_activity_id: int (FK)
+    - status: enum
+    - motivation: text
+    - hours_contributed: int
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + user(): belongsTo
+    + activity(): belongsTo
+}
+
+class EnvironmentalReport {
+    - id: int
+    - destination_id: int (FK)
+    - stakeholder_id: int (FK)
+    - report_type: string
+    - description: string
+    - impact: string
+    - severity: enum
+    - status: enum
+    - image: string
+    - reported_at: datetime
+    - resolved_at: datetime
+    - action_taken: text
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + destination(): belongsTo
+    + stakeholder(): belongsTo
+}
+
+class Asset {
+    - id: int
+    - destination_id: int (FK)
+    - name: string
+    - type: string
+    - file_path: string
+    - file_type: string
+    - file_size: int
+    - description: string
+    - metadata: array
+    - created_at: timestamp
+    - updated_at: timestamp
+    --
+    + destination(): belongsTo
+}
+
+User "1" -- "*" TourismEvent : "organizes (Stakeholder)"
+User "1" -- "*" ConservationActivity : "organizes (Stakeholder)"
+User "1" -- "*" EnvironmentalReport : "submits (Stakeholder)"
+User "1" -- "*" EventParticipant : "joins"
+User "1" -- "*" Volunteer : "participates"
+User "1" -- "*" EducationalContent : "submits/validates"
+User "1" -- "*" VirtualTour : "completes (M2M)"
+
+Destination "1" -- "*" Asset : "contains"
+Destination "1" -- "*" VirtualTour : "has"
+Destination "1" -- "*" TourismEvent : "hosts"
+Destination "1" -- "*" ConservationActivity : "has"
+Destination "1" -- "*" EducationalContent : "related to"
+Destination "1" -- "*" EnvironmentalReport : "has"
+
+VirtualTour "1" -- "*" TourSpot : "contains"
+
+TourismEvent "1" -- "*" EventParticipant : "has"
+
+ConservationActivity "1" -- "*" Volunteer : "recruits"
+
+EducationalContent "*" -- "1" User : "submitted_by"
+EducationalContent "*" -- "1" User : "validated_by"
+
+note right of User
+  **Role-Based Access Control (RBAC)**
+  - roles: ['tourist'], ['admin'], ['stakeholder']
+  - Methods for role management
+  - Notification support (Notifiable)
+end note
+
+note right of Destination
+  **Main Tourism Entity**
+  - Geo-location tracking
+  - Gallery management
+  - Central hub for all features
+  - View count statistics
+end note
+
+note right of VirtualTour
+  **Immersive 3D Experience**
+  - Multiple tour spots
+  - Completion tracking
+  - Difficulty levels
+  - Duration information
+end note
+
+note right of TourSpot
+  **Interactive Hotspot**
+  - 3D positioning
+  - Panoramic images
+  - Audio guides
+  - Dynamic hotspots
+end note
+
+note right of EducationalContent
+  **Learning Resources**
+  - Type: article or video
+  - Validation workflow
+  - Multi-media support
+  - View tracking
+end note
+
+note right of TourismEvent
+  **Event Management**
+  - Stakeholder-organized
+  - Participant tracking
+  - Date scheduling
+  - Outcomes recording
+end note
+
+note right of ConservationActivity
+  **Environmental Programs**
+  - Volunteer coordination
+  - Progress tracking
+  - Categorized activities
+  - Results documentation
+end note
+
+note right of EnvironmentalReport
+  **Environmental Monitoring**
+  - Report classification
+  - Impact assessment
+  - Severity levels
+  - Action tracking
+end note
+
+@enduml

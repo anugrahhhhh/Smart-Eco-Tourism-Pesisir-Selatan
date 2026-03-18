@@ -1,0 +1,65 @@
+@startuml FlowchartSistemLama
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam activity {
+  BackgroundColor White
+  BorderColor Black
+  FontName "Times New Roman"
+}
+skinparam arrow {
+  Color Black
+  FontName "Times New Roman"
+}
+
+start
+:Wisatawan cari informasi;
+:Pilih sumber informasi;
+if (Sumber info) then (Instagram)
+  :Lihat Instagram
+  travel influencer;
+  :Info dari caption;
+  :Tidak lengkap;
+elseif (Baliho) then
+  :L ihat billboard;
+  :Info terbatas;
+elseif (Rekomendasi) then
+  :Dengar dari teman;
+  :Info subjektif;
+elseif (Blog) then
+  :Cari di Google;
+  :Info outdated;
+else (Agen Travel)
+  :Hubungi agen;
+  :Ada biaya;
+endif
+:Kumpulkan info
+dari berbagai sumber;
+if (Info lengkap?) then (Tidak)
+  :Cari sumber lain;
+  :Buang waktu;
+  :Proses lambat;
+else (Ya)
+  :Dapat info dasar;
+  :Cek ketersediaan event;
+  if (Ada event?) then (Tidak)
+    :Datang langsung;
+    :Bayar di tempat;
+  else (Ya)
+    :Hubungi via WA;
+    :Tunggu respon;
+    :Booking manual;
+    :Transfer bank;
+  endif
+  :Persiapan perjalanan;
+  :Kunjungi destinasi;
+  :Pengalaman wisata;
+  if (Puas?) then (Ya)
+    :Share Instagram;
+  else (Tidak)
+    :Tidak rekomendasikan;
+  endif
+endif
+:Selesai;
+stop
+@enduml

@@ -1,0 +1,157 @@
+@startuml SmartEcotourismUseCaseDiagram_Stakeholder
+!define DIRECTION left to right
+skinparam backgroundColor #FEFEFE
+skinparam actorBackgroundColor #E1FFE1
+skinparam usecaseBackgroundColor #FFF9C4
+skinparam usecaseBorderColor #333333
+skinparam arrowColor #555555
+skinparam fontName "Segoe UI"
+skinparam fontSize 10
+
+title Smart Ecotourism Platform - Use Case Diagram (STAKEHOLDER/PEMANGKU KEPENTINGAN)
+
+' ====================================
+' ACTOR
+' ====================================
+
+actor PemangkuKepentingan as stakeholder
+
+' ====================================
+' SYSTEM BOUNDARY
+' ====================================
+
+rectangle "Smart Ecotourism Platform" {
+
+    ' ====================================
+    ' DESTINASI WISATA USECASES
+    ' ====================================
+    package "Manajemen Destinasi" {
+        usecase "Kelola Destinasi" as UC_ManageDest
+        usecase "Lihat Detail & Galeri" as UC_DetailDest
+    }
+
+    ' ====================================
+    ' TUR VIRTUAL 3D USECASES
+    ' ====================================
+    package "Tur Virtual 3D" {
+        usecase "Kelola Tur Virtual" as UC_ManageTour
+        usecase "Buka & Jelajahi Tur" as UC_OpenTour
+    }
+
+    ' ====================================
+    ' ACARA WISATA USECASES
+    ' ====================================
+    package "Manajemen Acara Wisata" {
+        usecase "Kelola Event" as UC_ManageEvent
+        usecase "Verifikasi Kehadiran" as UC_VerifyAttendance
+    }
+
+    ' ====================================
+    ' AKTIVITAS KONSERVASI USECASES
+    ' ====================================
+    package "Aktivitas Konservasi" {
+        usecase "Kelola Aktivitas Konservasi" as UC_ManageActivity
+        usecase "Kelola Relawan" as UC_ManageVolunteer
+    }
+
+    ' ====================================
+    ' KONTEN EDUKATIF USECASES
+    ' ====================================
+    package "Konten Edukatif" {
+        usecase "Kelola Konten Edukatif" as UC_ManageContent
+        usecase "Validasi Konten" as UC_ValidateContent
+    }
+
+    ' ====================================
+    ' LAPORAN MONITORING LINGKUNGAN USECASES
+    ' ====================================
+    package "Laporan Monitoring Lingkungan" {
+        usecase "Kelola Laporan" as UC_ManageReport
+        usecase "Catat Tindakan Laporan" as UC_RecordAction
+    }
+
+    ' ====================================
+    ' MANAJEMEN PENGGUNA USECASES
+    ' ====================================
+    package "Manajemen Pengguna" {
+        usecase "Autentikasi & Profil" as UC_AuthProfile
+    }
+
+    ' ====================================
+    ' SISTEM NOTIFIKASI USECASES
+    ' ====================================
+    package "Sistem Notifikasi" {
+        usecase "Kelola Notifikasi" as UC_NotifSettings
+    }
+
+}
+
+' ====================================
+' STAKEHOLDER RELATIONSHIPS
+' ====================================
+
+stakeholder --> UC_ListDest
+stakeholder --> UC_DetailDest
+stakeholder --> UC_AddDest
+stakeholder --> UC_EditDest
+stakeholder --> UC_GaleriDest
+
+stakeholder --> UC_CreateTour
+stakeholder --> UC_EditTour
+stakeholder --> UC_AddHotspot
+stakeholder --> UC_UploadPanorama
+stakeholder --> UC_SetAudio
+stakeholder --> UC_ListTour
+stakeholder --> UC_OpenTour
+
+stakeholder --> UC_CreateEvent
+stakeholder --> UC_EditEvent
+stakeholder --> UC_CancelEvent
+stakeholder --> UC_VerifyAttendance
+stakeholder --> UC_ListEvent
+stakeholder --> UC_EventHistory
+stakeholder --> UC_EventReport
+stakeholder --> UC_EventNotif
+
+stakeholder --> UC_CreateActivity
+stakeholder --> UC_EditActivity
+stakeholder --> UC_ListActivity
+stakeholder --> UC_ManageVolunteer
+stakeholder --> UC_ApproveVolunteer
+stakeholder --> UC_ImpactReport
+
+stakeholder --> UC_SubmitContent
+stakeholder --> UC_ListContent
+stakeholder --> UC_EditContent
+
+stakeholder --> UC_ListReport
+stakeholder --> UC_DetailReport
+stakeholder --> UC_CreateReport
+stakeholder --> UC_SubmitReport
+stakeholder --> UC_ManageReportStatus
+stakeholder --> UC_InvestigateReport
+stakeholder --> UC_RecordAction
+stakeholder --> UC_CloseReport
+
+stakeholder --> UC_Register
+stakeholder --> UC_Login
+stakeholder --> UC_Logout
+stakeholder --> UC_EditProfile
+stakeholder --> UC_ActivityHistory
+
+stakeholder --> UC_ReceiveNotif
+stakeholder --> UC_EmailNotif
+
+' ====================================
+' INCLUDE RELATIONSHIPS
+' ====================================
+
+UC_SubmitContent -.-> UC_ValidateContent : include
+
+UC_CreateEvent -.-> UC_EventNotif : include
+UC_CancelEvent -.-> UC_EventNotif : include
+
+UC_ManageReportStatus -.-> UC_RecordAction : include
+UC_InvestigateReport -.-> UC_RecordAction : include
+
+@enduml

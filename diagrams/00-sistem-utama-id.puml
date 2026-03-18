@@ -1,0 +1,395 @@
+@startuml Sistem_Ekowisata_Cerdas
+!define DIRECTION top to bottom
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #F0F8FF
+skinparam classBorderColor #1E90FF
+skinparam arrowColor #1E90FF
+skinparam fontName Arial
+skinparam fontSize 11
+
+' ============================================
+' AKTOR
+' ============================================
+:Wisatawan: as turis
+:Administrator: as admin
+:Pemangku Kepentingan: as stakeholder
+
+' ============================================
+' LAPISAN AUTENTIKASI
+' ============================================
+rectangle "🔐 AUTENTIKASI & OTORISASI" {
+    (Daftar Akun) as uc_daftar
+    (Masuk) as uc_masuk
+    (Keluar) as uc_keluar
+    (Reset Kata Sandi) as uc_reset_pwd
+    (Login Google OAuth) as uc_google_oauth
+}
+
+' ============================================
+' LAPISAN MANAJEMEN ADMIN
+' ============================================
+rectangle "👨‍💼 MANAJEMEN ADMINISTRATOR" {
+    (Dasbor Admin) as uc_admin_dash
+    
+    rectangle "Manajemen Destinasi" {
+        (Kelola Destinasi) as uc_kelola_dest
+        (Buat Destinasi) as uc_buat_dest
+        (Edit Destinasi) as uc_edit_dest
+        (Hapus Destinasi) as uc_hapus_dest
+    }
+    
+    rectangle "Manajemen Tur Virtual" {
+        (Kelola Tur 3D) as uc_kelola_tour
+        (Buat Tur) as uc_buat_tour
+        (Edit Tur) as uc_edit_tour
+        (Unggah Model 3D) as uc_upload_3d
+    }
+    
+    rectangle "Manajemen Konten" {
+        (Kelola Konten Edukatif) as uc_kelola_edu
+        (Buat Konten) as uc_buat_konten
+        (Edit Konten) as uc_edit_konten
+    }
+    
+    rectangle "Manajemen Pengguna" {
+        (Kelola Pengguna) as uc_kelola_user
+        (Lihat Daftar Pengguna) as uc_lihat_user
+        (Edit Peran Pengguna) as uc_edit_peran
+    }
+}
+
+' ============================================
+' LAPISAN FITUR WISATAWAN
+' ============================================
+rectangle "🌍 FITUR WISATAWAN" {
+    
+    rectangle "Penjelajahan" {
+        (Jelajahi Destinasi) as uc_jelajahi_dest
+        (Lihat Daftar Destinasi) as uc_lihat_daftar_dest
+        (Cari Destinasi) as uc_cari_dest
+        (Filter & Urutkan) as uc_filter_urutkan
+        
+        (Lihat Detail Destinasi) as uc_lihat_detail
+        (Lihat Galeri Gambar) as uc_lihat_gambar
+        (Lihat di Peta) as uc_lihat_peta
+    }
+    
+    rectangle "Tur Virtual 3D" {
+        (Alami Tur Virtual) as uc_tur_virtual
+        (Muat Model 3D) as uc_muat_3d
+        (Navigasi 360°) as uc_navigasi_360
+        (Interaksi dengan Hotspot) as uc_hotspot
+        (Tandai Selesai) as uc_tandai_selesai
+    }
+    
+    rectangle "Konten Edukatif" {
+        (Lihat Konten Edukatif) as uc_lihat_edu
+        (Baca Artikel) as uc_baca_artikel
+        (Tonton Video) as uc_tonton_video
+        (Filter Konten) as uc_filter_edu
+    }
+    
+    rectangle "Acara & Aktivitas" {
+        (Jelajahi Acara) as uc_jelajahi_acara
+        (Lihat Detail Acara) as uc_lihat_detail_acara
+        (Daftar Acara) as uc_daftar_acara
+        
+        (Jelajahi Aktivitas) as uc_jelajahi_aktivitas
+        (Lihat Detail Aktivitas) as uc_lihat_detail_aktivitas
+        (Daftar Relawan) as uc_daftar_relawan
+    }
+    
+    rectangle "Laporan Lingkungan" {
+        (Lihat Laporan) as uc_lihat_laporan
+        (Lihat Detail Laporan) as uc_lihat_detail_laporan
+    }
+    
+    rectangle "Profil Personal" {
+        (Dasbor Wisatawan) as uc_dasbor_wisata
+        (Lihat Profil) as uc_lihat_profil
+        (Riwayat Tur) as uc_riwayat_tur
+        (Riwayat Acara) as uc_riwayat_acara
+        (Lihat Lencana) as uc_lihat_lencana
+        
+        (Perbarui Profil) as uc_perbarui_profil
+        (Edit Info Pribadi) as uc_edit_info
+        (Ganti Avatar) as uc_ganti_avatar
+    }
+    
+    rectangle "Peta & Penemuan" {
+        (Peta Interaktif) as uc_peta_interaktif
+        (Lihat Penanda) as uc_lihat_penanda
+        (Klik Detail) as uc_klik_detail
+    }
+}
+
+' ============================================
+' LAPISAN FITUR PEMANGKU KEPENTINGAN
+' ============================================
+rectangle "🤝 FITUR PEMANGKU KEPENTINGAN" {
+    
+    (Dasbor Pemangku Kepentingan) as uc_dasbor_stakeholder
+    
+    rectangle "Manajemen Acara" {
+        (Buat Acara) as uc_buat_acara
+        (Isi Formulir Acara) as uc_isi_form_acara
+        (Pilih Destinasi) as uc_pilih_dest_acara
+        (Atur Tanggal & Waktu) as uc_atur_waktu
+        
+        (Edit Acara) as uc_edit_acara
+        (Hapus Acara) as uc_hapus_acara
+    }
+    
+    rectangle "Manajemen Aktivitas" {
+        (Buat Aktivitas) as uc_buat_aktivitas
+        (Isi Formulir Aktivitas) as uc_isi_form_aktivitas
+        (Atur Tujuan) as uc_atur_tujuan
+        (Unggah Gambar) as uc_unggah_gambar
+        
+        (Perbarui Kemajuan) as uc_update_aktivitas
+        (Selesaikan Aktivitas) as uc_selesai_aktivitas
+        (Tambah Hasil) as uc_tambah_hasil
+    }
+    
+    rectangle "Laporan Lingkungan" {
+        (Buat Laporan) as uc_buat_laporan
+        (Laporkan Observasi) as uc_lapor_observasi
+        (Unggah Bukti) as uc_unggah_bukti
+        (Publikasikan Laporan) as uc_publikasi_laporan
+    }
+    
+    rectangle "Validasi & Review" {
+        (Validasi Konten) as uc_validasi_konten
+        (Lihat Konten Tertunda) as uc_lihat_tertunda
+        (Tinjau Konten) as uc_tinjau_konten
+        (Setujui Konten) as uc_setujui_konten
+        (Tolak Konten) as uc_tolak_konten
+        
+        (Riwayat Validasi) as uc_riwayat_validasi
+    }
+    
+    rectangle "Ekspor Data" {
+        (Ekspor Laporan) as uc_ekspor_laporan
+        (Ekspor Acara) as uc_ekspor_acara
+        (Ekspor Aktivitas) as uc_ekspor_aktivitas
+        (Pilih Filter) as uc_pilih_filter
+    }
+    
+    rectangle "Manajemen Destinasi" {
+        (Kelola Destinasi) as uc_kelola_dest_stakeholder
+        (Lihat Destinasi) as uc_lihat_dest_stakeholder
+        (Minta Pembaruan) as uc_minta_update
+    }
+}
+
+' ============================================
+' LAPISAN FITUR BERSAMA
+' ============================================
+rectangle "🌐 FITUR BERSAMA (SEMUA PENGGUNA)" {
+    (Pencarian Global) as uc_cari_global
+    (Filter & Urutkan Lanjutan) as uc_filter_lanjutan
+    
+    (Sistem Notifikasi) as uc_notifikasi
+    (Notifikasi In-App) as uc_notif_inapp
+    (Notifikasi Email) as uc_notif_email
+    
+    (Desain Responsif) as uc_responsif
+    (Tampilan Mobile) as uc_mobile_view
+    (Tampilan Desktop) as uc_desktop_view
+    
+    (Penanganan Kesalahan) as uc_error_handling
+}
+
+' ============================================
+' RELASI - AUTENTIKASI
+' ============================================
+turis --> uc_daftar
+turis --> uc_masuk
+admin --> uc_masuk
+stakeholder --> uc_masuk
+
+uc_daftar --|> uc_masuk : meluas
+uc_masuk --> uc_keluar
+uc_masuk --|> uc_jelajahi_dest : meluas
+
+uc_google_oauth --> uc_masuk : termasuk
+uc_reset_pwd --> uc_masuk : termasuk
+
+' ============================================
+' RELASI - ADMIN
+' ============================================
+admin --> uc_admin_dash
+admin --> uc_kelola_dest
+admin --> uc_kelola_tour
+admin --> uc_kelola_edu
+admin --> uc_kelola_user
+
+uc_admin_dash --> uc_lihat_user : termasuk
+
+uc_kelola_dest --> uc_buat_dest : termasuk
+uc_kelola_dest --> uc_edit_dest : termasuk
+uc_kelola_dest --> uc_hapus_dest : termasuk
+
+uc_kelola_tour --> uc_buat_tour : termasuk
+uc_kelola_tour --> uc_edit_tour : termasuk
+uc_kelola_tour --> uc_upload_3d : termasuk
+
+uc_kelola_edu --> uc_buat_konten : termasuk
+uc_kelola_edu --> uc_edit_konten : termasuk
+
+uc_kelola_user --> uc_lihat_user : termasuk
+uc_kelola_user --> uc_edit_peran : termasuk
+
+' ============================================
+' RELASI - PENJELAJAHAN WISATAWAN
+' ============================================
+turis --> uc_jelajahi_dest
+turis --> uc_lihat_detail
+turis --> uc_tur_virtual
+turis --> uc_lihat_edu
+turis --> uc_peta_interaktif
+turis --> uc_jelajahi_acara
+turis --> uc_jelajahi_aktivitas
+turis --> uc_lihat_laporan
+
+uc_jelajahi_dest --> uc_lihat_daftar_dest : termasuk
+uc_jelajahi_dest --> uc_cari_dest : termasuk
+uc_jelajahi_dest --> uc_filter_urutkan : termasuk
+
+uc_lihat_detail --> uc_lihat_gambar : termasuk
+uc_lihat_detail --> uc_lihat_peta : termasuk
+
+uc_tur_virtual --> uc_muat_3d : termasuk
+uc_tur_virtual --> uc_navigasi_360 : termasuk
+uc_tur_virtual --> uc_hotspot : termasuk
+uc_tur_virtual --> uc_tandai_selesai : termasuk
+
+uc_lihat_edu --> uc_baca_artikel : termasuk
+uc_lihat_edu --> uc_tonton_video : termasuk
+uc_lihat_edu --> uc_filter_edu : termasuk
+
+uc_peta_interaktif --> uc_lihat_penanda : termasuk
+uc_peta_interaktif --> uc_klik_detail : termasuk
+
+uc_jelajahi_acara --> uc_lihat_detail_acara : termasuk
+uc_jelajahi_aktivitas --> uc_lihat_detail_aktivitas : termasuk
+
+uc_lihat_laporan --> uc_lihat_detail_laporan : termasuk
+
+' ============================================
+' RELASI - KETERLIBATAN WISATAWAN
+' ============================================
+turis --> uc_daftar_acara
+turis --> uc_daftar_relawan
+turis --> uc_dasbor_wisata
+
+uc_daftar_acara --> uc_lihat_detail_acara : termasuk
+uc_daftar_relawan --> uc_lihat_detail_aktivitas : termasuk
+
+uc_dasbor_wisata --> uc_lihat_profil : termasuk
+uc_dasbor_wisata --> uc_riwayat_tur : termasuk
+uc_dasbor_wisata --> uc_riwayat_acara : termasuk
+uc_dasbor_wisata --> uc_lihat_lencana : termasuk
+
+uc_dasbor_wisata --> uc_perbarui_profil : meluas
+uc_perbarui_profil --> uc_edit_info : termasuk
+uc_perbarui_profil --> uc_ganti_avatar : termasuk
+
+' ============================================
+' RELASI - PEMANGKU KEPENTINGAN
+' ============================================
+stakeholder --> uc_dasbor_stakeholder
+stakeholder --> uc_buat_acara
+stakeholder --> uc_buat_aktivitas
+stakeholder --> uc_buat_laporan
+stakeholder --> uc_validasi_konten
+stakeholder --> uc_ekspor_laporan
+stakeholder --> uc_kelola_dest_stakeholder
+
+uc_dasbor_stakeholder --> uc_lihat_tertunda : termasuk
+
+uc_buat_acara --> uc_isi_form_acara : termasuk
+uc_buat_acara --> uc_pilih_dest_acara : termasuk
+uc_buat_acara --> uc_atur_waktu : termasuk
+
+uc_edit_acara --> uc_hapus_acara : meluas
+
+uc_buat_aktivitas --> uc_isi_form_aktivitas : termasuk
+uc_buat_aktivitas --> uc_atur_tujuan : termasuk
+uc_buat_aktivitas --> uc_unggah_gambar : termasuk
+
+uc_update_aktivitas --> uc_selesai_aktivitas : termasuk
+uc_update_aktivitas --> uc_tambah_hasil : termasuk
+
+uc_buat_laporan --> uc_lapor_observasi : termasuk
+uc_buat_laporan --> uc_unggah_bukti : termasuk
+uc_buat_laporan --> uc_publikasi_laporan : termasuk
+
+uc_validasi_konten --> uc_lihat_tertunda : termasuk
+uc_validasi_konten --> uc_tinjau_konten : termasuk
+uc_validasi_konten --> uc_setujui_konten : termasuk
+uc_validasi_konten --> uc_tolak_konten : termasuk
+
+uc_setujui_konten --> uc_riwayat_validasi : meluas
+uc_tolak_konten --> uc_riwayat_validasi : meluas
+
+uc_ekspor_laporan --> uc_ekspor_acara : termasuk
+uc_ekspor_laporan --> uc_ekspor_aktivitas : termasuk
+uc_ekspor_laporan --> uc_pilih_filter : termasuk
+
+uc_kelola_dest_stakeholder --> uc_lihat_dest_stakeholder : termasuk
+uc_kelola_dest_stakeholder --> uc_minta_update : termasuk
+
+' ============================================
+' RELASI - FITUR BERSAMA
+' ============================================
+turis --> uc_cari_global : menggunakan
+admin --> uc_cari_global : menggunakan
+stakeholder --> uc_cari_global : menggunakan
+
+turis --> uc_notifikasi : menggunakan
+admin --> uc_notifikasi : menggunakan
+stakeholder --> uc_notifikasi : menggunakan
+
+uc_cari_global --> uc_filter_lanjutan : termasuk
+uc_notifikasi --> uc_notif_inapp : termasuk
+uc_notifikasi --> uc_notif_email : termasuk
+
+uc_responsif --> uc_mobile_view : termasuk
+uc_responsif --> uc_desktop_view : termasuk
+
+' ============================================
+' RELASI LINTAS FITUR
+' ============================================
+uc_jelajahi_dest --> uc_cari_global : menggunakan
+uc_jelajahi_acara --> uc_cari_global : menggunakan
+uc_jelajahi_aktivitas --> uc_cari_global : menggunakan
+uc_lihat_edu --> uc_cari_global : menggunakan
+
+uc_daftar_acara --> uc_notifikasi : termasuk
+uc_daftar_relawan --> uc_notifikasi : termasuk
+uc_buat_acara --> uc_notifikasi : termasuk
+uc_buat_aktivitas --> uc_notifikasi : termasuk
+uc_validasi_konten --> uc_notifikasi : termasuk
+
+note bottom
+  **SISTEM EKOWISATA CERDAS**
+  
+  Total Use Case: 95+
+  Total Aktor: 3 (Wisatawan, Admin, Pemangku Kepentingan)
+  Total Fitur: 50+
+  
+  Fitur Utama:
+  ✓ Manajemen Destinasi Ekowisata
+  ✓ Tur Virtual 3D Interaktif
+  ✓ Manajemen Acara & Aktivitas
+  ✓ Program Relawan Konservasi
+  ✓ Monitoring Lingkungan
+  ✓ Sistem Validasi Konten
+  ✓ Ekspor Data Analitik
+  ✓ Notifikasi Multi-Channel
+  ✓ Desain Responsif
+  ✓ Otentikasi Google OAuth
+end note
+
+@enduml

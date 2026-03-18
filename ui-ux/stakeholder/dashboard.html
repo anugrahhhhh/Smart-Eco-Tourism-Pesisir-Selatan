@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stakeholder Dashboard - Smart Eco-Tourism</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark" style="background: #6366f1;">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-diagram-3"></i> Stakeholder Portal</a>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="list-group sticky-top mt-4">
+                    <a href="dashboard.html" class="list-group-item list-group-item-action active">Dashboard</a>
+                    <a href="events.html" class="list-group-item list-group-item-action">Events</a>
+                    <a href="activities.html" class="list-group-item list-group-item-action">Activities</a>
+                    <a href="reports.html" class="list-group-item list-group-item-action">Reports</a>
+                    <a href="destinations.html" class="list-group-item list-group-item-action">Destinations</a>
+                    <a href="validation.html" class="list-group-item list-group-item-action">Validation</a>
+                    <a href="export.html" class="list-group-item list-group-item-action">Export</a>
+                </div>
+            </div>
+
+            <div class="col-md-9 mt-4">
+                <h1 class="mb-4">Dashboard Stakeholder</h1>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-calendar-event-fill" style="font-size: 2rem; color: #6366f1;"></i>
+                                <h6 class="mt-3">Events</h6>
+                                <h3>8</h3>
+                                <small class="text-muted">Total events</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-leaf-fill" style="font-size: 2rem; color: #10b981;"></i>
+                                <h6 class="mt-3">Activities</h6>
+                                <h3>12</h3>
+                                <small class="text-muted">Conservation activities</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-file-earmark-text-fill" style="font-size: 2rem; color: #f59e0b;"></i>
+                                <h6 class="mt-3">Reports</h6>
+                                <h3>24</h3>
+                                <small class="text-muted">Environmental reports</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <i class="bi bi-check-circle-fill" style="font-size: 2rem; color: #10b981;"></i>
+                                <h6 class="mt-3">Validation</h6>
+                                <h3>15</h3>
+                                <small class="text-muted">Pending validation</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">Event Participants</h5>
+                            </div>
+                            <div class="card-body">
+                                <small class="text-muted">Jumlah peserta berdasarkan event:</small>
+                                <div class="mt-3">
+                                    <div class="mb-2">
+                                        <strong>Eksplorasi Komodo:</strong> 8/20
+                                        <div class="progress mt-1">
+                                            <div class="progress-bar" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong>Hutan Kalimantan:</strong> 5/15
+                                        <div class="progress mt-1">
+                                            <div class="progress-bar" style="width: 33%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">Activity Volunteers</h5>
+                            </div>
+                            <div class="card-body">
+                                <small class="text-muted">Jumlah relawan aktif:</small>
+                                <div class="mt-3">
+                                    <div class="mb-2">
+                                        <strong>Penanaman Pohon:</strong> 24 relawan
+                                        <div class="progress mt-1">
+                                            <div class="progress-bar bg-success" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong>Pembersihan Pantai:</strong> 15 relawan
+                                        <div class="progress mt-1">
+                                            <div class="progress-bar bg-success" style="width: 50%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

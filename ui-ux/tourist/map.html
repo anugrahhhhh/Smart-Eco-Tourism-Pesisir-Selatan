@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Interaktif - Smart Eco-Tourism</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        #map { width: 100%; height: 600px; background: #e0e0e0; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home.html"><i class="bi bi-globe2"></i> Eco-Tourism</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="map.html">Peta</a></li>
+                    <li class="nav-item"><a class="nav-link" href="auth.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container">
+            <h1 class="mb-4">Peta Interaktif Destinasi Wisata</h1>
+            <div id="map">
+                <p class="text-muted">Peta Interaktif (Integrasi Leaflet/Mapbox)</p>
+            </div>
+            
+            <div class="row g-4 mt-5">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="bi bi-geo-fill text-danger"></i> Komodo</h5>
+                            <p class="small text-muted">Nusa Tenggara Timur</p>
+                            <p class="small">Taman Nasional dengan spesies komodo endemik.</p>
+                            <button class="btn btn-primary btn-sm">Lihat Destinasi</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="bi bi-geo-fill text-success"></i> Kalimantan</h5>
+                            <p class="small text-muted">Kalimantan Timur</p>
+                            <p class="small">Hutan tropis dengan keanekaragaman hayati tinggi.</p>
+                            <button class="btn btn-primary btn-sm">Lihat Destinasi</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="bi bi-geo-fill text-info"></i> Bunaken</h5>
+                            <p class="small text-muted">Sulawesi Utara</p>
+                            <p class="small">Taman laut dengan terumbu karang indah.</p>
+                            <button class="btn btn-primary btn-sm">Lihat Destinasi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2024 Smart Eco-Tourism VR.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

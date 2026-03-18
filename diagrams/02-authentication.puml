@@ -1,0 +1,86 @@
+@startuml Authentication_System
+!define DIRECTION top to bottom
+skinparam backgroundColor #FEFEFE
+skinparam classBackgroundColor #F3F3F3
+skinparam classBorderColor #555555
+skinparam arrowColor #555555
+
+actor "Guest User" as GU
+actor "Tourist" as T
+actor "Admin" as A
+actor "Stakeholder" as S
+actor "Google OAuth" as GO
+
+rectangle "Authentication & Authorization" {
+    usecase "UC-1.1: Register as Tourist" as Register
+    usecase "UC-1.2: User Login" as Login
+    usecase "UC-1.3: Admin Login" as AdminLogin
+    usecase "UC-1.4: Stakeholder Login" as StakeholderLogin
+    usecase "UC-1.5: Google OAuth Login" as GoogleLogin
+    usecase "UC-1.6: Logout" as Logout
+    usecase "UC-1.7: Forgot Password" as ForgotPassword
+    
+    usecase "Validate Credentials" as ValidateCredentials
+    usecase "Check User Role" as CheckRole
+    usecase "Generate Session Token" as GenToken
+    usecase "Hash Password" as HashPass
+    usecase "Verify Google Token" as VerifyGoogle
+    usecase "Create User Account" as CreateAccount
+}
+
+GU --> Register
+GU --> Login
+GU --> AdminLogin
+GU --> StakeholderLogin
+GU --> GoogleLogin
+GU --> ForgotPassword
+
+T --> Logout
+A --> Logout
+S --> Logout
+
+Register --> CreateAccount : includes
+Register --> HashPass : includes
+Register --|> Login : extends
+
+Login --> ValidateCredentials : includes
+Login --> CheckRole : includes
+Login --> GenToken : includes
+Login --|> Logout : extends
+
+AdminLogin --> ValidateCredentials : includes
+AdminLogin --> CheckRole : includes
+AdminLogin --> GenToken : includes
+
+StakeholderLogin --> ValidateCredentials : includes
+StakeholderLogin --> CheckRole : includes
+StakeholderLogin --> GenToken : includes
+
+GoogleLogin --> VerifyGoogle : includes
+GoogleLogin --> ValidateCredentials : includes
+GoogleLogin --> CreateAccount : includes
+GoogleLogin --> GenToken : includes
+
+ForgotPassword --> ValidateCredentials : includes
+ForgotPassword --> HashPass : includes
+
+Logout --> GenToken : removes
+
+note right of ValidateCredentials
+  Check email & password
+  against database
+end note
+
+note right of CheckRole
+  Determine user role:
+  - tourist
+  - admin
+  - stakeholder
+end note
+
+note right of GenToken
+  Create session or JWT
+  for authenticated access
+end note
+
+@enduml
